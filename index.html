@@ -99,6 +99,12 @@
   .choice, .num-btn{font-family:inherit;min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--peach);background:#fff;color:var(--rose);cursor:pointer}
   .choice{padding:8px 14px;border-radius:999px;color:var(--deep)}
   .choice[aria-pressed="true"], .num-btn[aria-pressed="true"]{background:var(--rose);color:#fff;border-color:var(--rose)}
+  .pref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:0 0 8px}
+  .pref-tile{font-family:inherit;text-align:left;min-height:64px;padding:12px 14px;border-radius:16px;border:2px solid var(--peach);background:#fff;color:var(--deep);cursor:pointer;line-height:1.35}
+  .pref-tile[aria-pressed="true"]{background:var(--rose);color:#fff;border-color:var(--rose)}
+  .write-on{margin-top:12px;min-height:148px;border-radius:12px;background-color:#fffdf8;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,rgba(90,21,48,.2) 28px);background-position:0 14px;border:2px dashed rgba(90,21,48,.35)}
+  .mode-bg .write-on{background-color:#fff8ee;border-color:rgba(255,255,255,.9);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mode-ink .write-on{background-color:#fff;border:1.5px dashed var(--rose)}
   fieldset.rank-set, .pair{border:2px solid var(--peach);border-radius:16px;margin:0 0 16px;padding:12px 14px}
   legend{color:var(--deep);font-weight:bold;padding:0 6px}
   .rank-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--peach)}
@@ -190,6 +196,7 @@
     #step-preview .no-print{display:none !important}
     #card-sheet{display:grid !important;grid-template-columns:1fr 1fr !important;gap:5mm !important}
     .pcard{break-inside:avoid;page-break-inside:avoid;box-shadow:none !important;min-height:0}
+    .write-on{min-height:46mm !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .mode-bg .pcard{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 </style>
@@ -773,6 +780,27 @@
     { title: "Robe and Coffee", body: "A morning idea: one robe, two coffees, and the news can wait. Who would you both say gets the first sip?" },
     { title: "The Door Stays Shut", body: "A bolder evening for the two of you: phones off, the door shut, and the night kept just for you both. What would you both want that night to include?" }
   ];
+  var SPICY_PREFS = [
+    { id: "lingerie", q: "Do you like wearing lingerie?", title: "A Lingerie Suggestion", body: "A playful suggestion for the two of you: lingerie, if it feels fun for you both. Would you both be curious, and what would you want to leave out?" },
+    { id: "naked", q: "Do you like being naked?", title: "Nothing On", body: "A playful suggestion for the two of you: time with nothing on, only if that feels easy and private. Would you both be curious, and what would you want to leave out?" },
+    { id: "water", q: "Do you like the water?", title: "Time in the Water", body: "A playful suggestion for the two of you: time in the water, from a warm bath to a swim. Would you both be curious, and what would you want to leave out?" },
+    { id: "skinny", q: "Do you like the idea of skinny dipping?", title: "A Skinny Dip Idea", body: "A playful suggestion for the two of you: skinny dipping somewhere you would not be seen, if you both feel brave. Would you both be curious, and what would you want to leave out?" },
+    { id: "spanking", q: "Do you like the idea of spanking?", title: "A Playful Spank", body: "A playful suggestion for the two of you: a light, playful spank, only after you both say yes. Would you both be curious, and what would you want to leave out?" },
+    { id: "massage", q: "Do you like massage and slow teasing?", title: "A Slow Tease", body: "A playful suggestion for the two of you: a slow massage that turns into teasing, with nowhere to rush. Would you both be curious, and what would you want to leave out?" },
+    { id: "blindfold", q: "Do you like the idea of blindfolds and sensory play?", title: "A Sensory Idea", body: "A playful suggestion for the two of you: a blindfold or another sensory game, if you both feel safe. Would you both be curious, and what would you want to leave out?" },
+    { id: "hotel", q: "Do you like the idea of a hotel getaway?", title: "A Hotel Suggestion", body: "A playful suggestion for the two of you: a hotel getaway with the afternoon kept free. Would you both be curious, and what would you want to leave out?" },
+    { id: "dares", q: "Do you like playful dares?", title: "A Dare Suggestion", body: "A playful suggestion for the two of you: a dare you invent together and can both laugh about. Would you both be curious, and what would you want to leave out?" },
+    { id: "morning", q: "Do you like morning intimacy?", title: "A Morning Suggestion", body: "A playful suggestion for the two of you: a slow, intimate morning before anyone has to be anywhere. Would you both be curious, and what would you want to leave out?" },
+    { id: "whisper", q: "Do you like whispering fantasies?", title: "A Whispered Suggestion", body: "A playful suggestion for the two of you: whispering a fantasy, with no need to act on it unless you both want to. Would you both be curious, and what would you want to leave out?" },
+    { id: "dressup", q: "Do you like dressing up for each other?", title: "Dressing Up", body: "A playful suggestion for the two of you: dressing up for each other, even if you stay in. Would you both be curious, and what would you want to leave out?" }
+  ];
+  var SPICY_BLANKS = [
+    { title: "Your Quiet Room", prompt: "A suggestion for a quiet room, door shut and the evening yours. What would you both write in below?" },
+    { title: "Your Water Idea", prompt: "A playful water setting, from a bath to a moonlit dip. What would you both want to add?" },
+    { title: "Your Late Night", prompt: "A suggestion for a late night in, unhurried and close. What idea would you both jot down?" },
+    { title: "Your Dare", prompt: "A cheeky dare you invent together, kept playful. What would you both write as the dare?" },
+    { title: "Your Own Spark", prompt: "A blank spark for a fantasy, a touch, or a plan. What would you both love to try, and how would you start?" }
+  ];
   var state = {
     step: 0,
     tier: "40",
@@ -784,6 +812,7 @@
     likes: { you: {}, partner: {} },
     rpCharacters: [],
     rpDisguises: [],
+    spicyPrefs: [],
     unlocked: false
   };
   // Public Stripe Payment Link URLs only. Leave blank until the live links exist.
@@ -892,7 +921,12 @@
     });
     document.getElementById("role-fields").innerHTML = role;
 
-    var spicy = "";
+    var spicy = '<h4 class="group-title">Tap what sounds like you</h4>';
+    spicy += '<p class="hint">Optional. These are about you. A tick never becomes a fact on a card. It becomes a playful suggestion and an open question for you both.</p><div class="pref-grid">';
+    SPICY_PREFS.forEach(function (pref) {
+      spicy += '<button type="button" class="pref-tile" data-action="spicy-pref" data-pref="' + esc(pref.id) + '" aria-pressed="false">' + esc(pref.q) + "</button>";
+    });
+    spicy += '</div><h4 class="group-title">Optional prompts</h4>';
     SPICY.forEach(function (item) {
       spicy += fieldHtml(item.id, item.q, "A scenario for the two of you");
     });
@@ -968,6 +1002,11 @@
       btn.setAttribute("aria-pressed", list.indexOf(btn.getAttribute("data-val")) >= 0 ? "true" : "false");
     });
   }
+  function paintSpicyPrefs() {
+    document.querySelectorAll('[data-action="spicy-pref"]').forEach(function (btn) {
+      btn.setAttribute("aria-pressed", state.spicyPrefs.indexOf(btn.getAttribute("data-pref")) >= 0 ? "true" : "false");
+    });
+  }
   function paintTier() {
     document.querySelectorAll("[data-tier-pick]").forEach(function (btn) {
       var on = btn.getAttribute("data-tier-pick") === state.tier;
@@ -1018,6 +1057,7 @@
     paintRanks();
     paintLikes();
     paintRolePicks();
+    paintSpicyPrefs();
     paintPronoun();
     paintTier();
     paintProgress();
@@ -1202,7 +1242,7 @@
     }
     if (state.step !== 0 || state.tier !== "40" || state.unlocked) return true;
     if (state.pronoun || state.pronounYou || state.pronounPartner) return true;
-    if (state.rpCharacters.length || state.rpDisguises.length) return true;
+    if (state.rpCharacters.length || state.rpDisguises.length || state.spicyPrefs.length) return true;
     var groups = ["loveYou", "lovePartner", "dateYou", "datePartner"];
     for (i = 0; i < groups.length; i++) {
       if (state.ranks[groups[i]] && Object.keys(state.ranks[groups[i]]).length) return true;
@@ -1232,7 +1272,8 @@
       likes: state.likes,
       fields: fields,
       rpCharacters: state.rpCharacters.slice(),
-      rpDisguises: state.rpDisguises.slice()
+      rpDisguises: state.rpDisguises.slice(),
+      spicyPrefs: state.spicyPrefs.slice()
     };
   }
   function readStore() {
@@ -1355,6 +1396,7 @@
       state.likes = emptyLikes();
       state.rpCharacters = [];
       state.rpDisguises = [];
+      state.spicyPrefs = [];
       document.querySelectorAll("#builder [data-field]").forEach(function (el) { el.value = ""; });
       var fields = draft.fields;
       Object.keys(fields).forEach(function (id) {
@@ -1394,6 +1436,7 @@
       }
       state.rpCharacters = restoreRoleList(draft.rpCharacters, ROLE_CHARACTERS);
       state.rpDisguises = restoreRoleList(draft.rpDisguises, ROLE_DISGUISES);
+      state.spicyPrefs = restoreRoleList(draft.spicyPrefs, SPICY_PREFS.map(function (pref) { return pref.id; }));
       var rawStep = draft.currentStep != null ? draft.currentStep : draft.step;
       var step = Number(rawStep);
       if (!(step >= 0 && step <= 5) || step !== Math.floor(step)) step = 0;
@@ -1525,6 +1568,7 @@
     state.likes = emptyLikes();
     state.rpCharacters = [];
     state.rpDisguises = [];
+    state.spicyPrefs = [];
     document.querySelectorAll("#builder [data-field]").forEach(function (el) { el.value = ""; });
     var emailEl = document.getElementById("f-email");
     if (emailEl) emailEl.value = savedEmail;
@@ -1564,6 +1608,15 @@
     if (at >= 0) list.splice(at, 1);
     else list.push(value);
     paintRolePicks();
+  }
+  function toggleSpicyPref(id) {
+    var allowed = false;
+    SPICY_PREFS.forEach(function (pref) { if (pref.id === id) allowed = true; });
+    if (!allowed) return;
+    var at = state.spicyPrefs.indexOf(id);
+    if (at >= 0) state.spicyPrefs.splice(at, 1);
+    else state.spicyPrefs.push(id);
+    paintSpicyPrefs();
   }
 
   function sunSign(iso) {
@@ -1614,6 +1667,21 @@
     }
     seen[body] = true;
     addCard(cards, "spicy", "Spicy Thoughts", item.title, body, "spicy", "initials", "For privacy, we only use the first letter of your name.");
+  }
+  function addBlankSpicyCard(cards, item, seen) {
+    var body = esc(item.prompt);
+    if (seen[body]) body = esc(item.prompt) + " What else would you both add?";
+    seen[body] = true;
+    cards.push({
+      kind: "spicy",
+      cat: "Spicy Thoughts",
+      title: item.title,
+      body: body,
+      tone: "spicy",
+      who: "initials",
+      foot: "For privacy, we only use the first letter of your name.",
+      writeOn: true
+    });
   }
   function addLabel(list, text) { list.push({ label: text }); }
 
@@ -1865,6 +1933,11 @@
     var seenSpicy = {};
     SPICY.forEach(function (item) { addSpicyCard(cards, item, seenSpicy); });
     if (state.tier === "60") SPICY_EXTRA.forEach(function (item) { addSpicyCard(cards, item, seenSpicy); });
+    SPICY_PREFS.forEach(function (pref) {
+      if (state.spicyPrefs.indexOf(pref.id) < 0) return;
+      addSpicyCard(cards, { title: pref.title, body: pref.body }, seenSpicy);
+    });
+    SPICY_BLANKS.forEach(function (item) { addBlankSpicyCard(cards, item, seenSpicy); });
 
     if (state.tier === "60") {
       addLabel(cards, "Deeper cards");
@@ -1945,6 +2018,7 @@
       var foot = card.foot ? '<p class="pfoot">' + card.foot + "</p>" : "";
       var body = card.kind === "rank" || (card.body && card.body.indexOf("<div class=\"prank\"") === 0) ? card.body : '<p class="pbody">' + card.body + "</p>";
       if (card.kind === "regular" && card.body.indexOf("<div class=\"prank\"") === 0) body = card.body;
+      if (card.writeOn) body = '<p class="pbody">' + card.body + '</p><div class="write-on" aria-label="Space to write your own idea"></div>';
       return '<article class="pcard" data-kind="' + card.kind + '" style="--c1:' + tone[0] + ';--c2:' + tone[1] + '">' +
         '<div class="ptop"><span class="pcat">' + esc(card.cat) + badge + '</span><span class="pnum">' + n + "</span></div>" +
         whoLine +
@@ -1998,6 +2072,9 @@
       writeStore();
     } else if (action === "role-pick") {
       toggleRolePick(el.getAttribute("data-group"), el.getAttribute("data-val"));
+      writeStore();
+    } else if (action === "spicy-pref") {
+      toggleSpicyPref(el.getAttribute("data-pref"));
       writeStore();
     } else if (action === "pronoun") {
       var next = el.getAttribute("data-val");
