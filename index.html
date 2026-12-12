@@ -836,6 +836,11 @@
   // as /?paid=1&tier=40 or /?paid=1&tier=60.
   var STRIPE_PAYMENT_LINKS = { "40": "", "60": "" };
   var PAY_UNLOCK_SHA256 = "8fde7f848f0d3887470830dfcf5485958ab95718172856862f945ad83fafbb90";
+  var PAY_UNLOCK_SHA256_LIST = [
+    PAY_UNLOCK_SHA256,
+    "bc757c6ccce0e8a5da88d6bb5968b3a735516582e5a8f0389f3c49103528304b",
+    "8bd10698229d26627eb039ac20f4537b62c6687ccb2892590bc7a3691659e892"
+  ];
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -2905,7 +2910,11 @@
       return Promise.resolve();
     }
     return sha256Hex(entered).then(function (hex) {
-      if (!sameHex(hex, PAY_UNLOCK_SHA256)) {
+      var accepted = 0;
+      for (var i = 0; i < PAY_UNLOCK_SHA256_LIST.length; i++) {
+        accepted |= sameHex(hex, PAY_UNLOCK_SHA256_LIST[i]) ? 1 : 0;
+      }
+      if (!accepted) {
         setTestMessage("That test code isn't recognised.");
         return;
       }
