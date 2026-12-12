@@ -87,7 +87,7 @@
   .mic-line{display:block}
   .mic-note{margin:6px 4px 0;color:var(--deep);font-size:.82rem}
   .mic-note:empty{display:none}
-  @media (prefers-reduced-motion: reduce){.mic-btn.listening{animation:none}}
+  @media (prefers-reduced-motion: reduce){.mic-btn.listening{animation:none}.met-years{transition:none}}
   ::placeholder{color:#b08996}
   :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   button.price{font-family:inherit;text-align:left;width:100%;cursor:pointer;color:inherit;display:block}
@@ -105,6 +105,19 @@
   .write-on{margin-top:12px;min-height:148px;border-radius:12px;background-color:#fffdf8;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,rgba(90,21,48,.2) 28px);background-position:0 14px;border:2px dashed rgba(90,21,48,.35)}
   .mode-bg .write-on{background-color:#fff8ee;border-color:rgba(255,255,255,.9);-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .mode-ink .write-on{background-color:#fff;border:1.5px dashed var(--rose)}
+  .role-note{margin:0 0 14px;padding:12px 14px;background:#fff4d8;border:2px solid var(--gold);border-radius:14px;color:var(--deep);font-weight:bold}
+  .role-layer{color:var(--rose);margin:16px 0 8px;font-size:1.05rem}
+  .role-tiles .choice{white-space:normal;text-align:center;line-height:1.25;height:auto;max-width:100%}
+  .partner-builder{margin:8px 0 22px;padding:16px 14px 8px;border:2px solid var(--peach);border-radius:18px;background:linear-gradient(180deg,#fff,#fff7f8)}
+  .met-years{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+  .met-years.open{grid-template-rows:1fr;margin-top:8px}
+  .met-years-inner{overflow:hidden}
+  .seed-list{display:flex;flex-direction:column;gap:10px;margin:0 0 8px}
+  .seed{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:2px solid var(--peach);border-radius:14px;background:#fff;cursor:pointer;min-height:44px}
+  .seed:has(input:checked){border-color:var(--rose);background:var(--blush)}
+  .seed input{width:22px;height:22px;margin-top:2px;accent-color:var(--rose);flex:0 0 auto}
+  .seed span{flex:1;line-height:1.4}
+  .role-ask{margin:0 0 4px;font-weight:bold;color:var(--deep)}
   fieldset.rank-set, .pair{border:2px solid var(--peach);border-radius:16px;margin:0 0 16px;padding:12px 14px}
   legend{color:var(--deep);font-weight:bold;padding:0 6px}
   .rank-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--peach)}
@@ -266,7 +279,6 @@
           <div class="showcase-slide" id="showcase-slide-4" role="tabpanel" aria-labelledby="showcase-tab-4">
             <article class="pcard" data-kind="role" data-showcase="role" style="--c1:#5a1530;--c2:#b0305a">
               <div class="ptop"><span class="pcat">Role Play</span><span class="pnum">5</span></div>
-              <p class="pwho">Mia &amp; Liam</p>
               <h3 class="pttl">Role Play 1</h3>
               <p class="pbody">Mia and Liam spot each other across a quiet bar and introduce themselves with names they have never shared. Mia says, &ldquo;Come sit with me.&rdquo; They take the next step together.</p>
             </article>
@@ -296,7 +308,7 @@
       <p class="amt">$40</p>
       <ul>
         <li>Over 60 personalised printable cards.</li>
-        <li>Including 4 Role Play cards.</li>
+        <li>Including 15 Role Play cards.</li>
         <li>Plus over 24 Spicy Thoughts bonus cards.</li>
       </ul>
       <a class="btn" href="#checkout" data-tier="40">Choose $40</a>
@@ -306,7 +318,7 @@
       <p class="amt">$60</p>
       <ul>
         <li>Over 120 personalised printable cards.</li>
-        <li>Including <strong class="extra">4 extra Role Play cards (8 total)</strong>.</li>
+        <li>Including <strong class="extra">15 extra Role Play cards (30 total)</strong>.</li>
         <li>Plus <strong class="extra">an extra 24 Spicy Thoughts bonus cards</strong>.</li>
         <li>Double the love for $60.</li>
       </ul>
@@ -322,7 +334,7 @@
     <div class="card"><h3>One-sided, full colour</h3><p>Beautiful coloured printable cards, ready to print at home.</p></div>
     <div class="card"><h3>Print with or without background</h3><p>Choose a full-colour background, or a lighter version that saves ink.</p></div>
     <div class="card"><h3>Personalised with your names where it matters and moments from your life.</h3><p>Cards show both your first names, so every card feels like it was written for you.</p></div>
-    <div class="card"><h3>Role Play cards</h3><p>The deck includes four role play cards. Each one is a short scene for the two of you using your names and the ideas you share.</p></div>
+    <div class="card"><h3>Role Play cards</h3><p>The $40 deck includes 15 Role Play cards. The $60 Double the love deck includes 15 extra Role Play cards (30 total). Each one is a short scene for the two of you, using your names and the ideas you share.</p></div>
     <div class="card"><h3>Spicy Thoughts bonus cards</h3><p>For privacy, these cards use only the first letter of your names. <span class="quote">"Get as naughty as you like, it's your cards."</span></p></div>
     <div class="card"><h3>A conversation, not a verdict</h3><p>Cards never speak for your partner. Your answers become ideas with an open question for you both.</p></div>
   </div>
@@ -353,12 +365,12 @@
           <button type="button" class="price tier-pick best" data-action="tier" data-tier-pick="40" aria-pressed="true">
             <span class="tag">Your deck</span>
             <span class="amt">$40</span>
-            <span class="tier-lines">Over 60 personalised printable cards.<br>Including 4 Role Play cards.<br>Plus over 24 Spicy Thoughts bonus cards.</span>
+            <span class="tier-lines">Over 60 personalised printable cards.<br>Including 15 Role Play cards.<br>Plus over 24 Spicy Thoughts bonus cards.</span>
           </button>
           <button type="button" class="price tier-pick" data-action="tier" data-tier-pick="60" aria-pressed="false">
             <span class="tag">Double the love</span>
             <span class="amt">$60</span>
-            <span class="tier-lines">Over 120 personalised printable cards.<br>Including <strong class="extra">4 extra Role Play cards (8 total)</strong>.<br>Plus <strong class="extra">an extra 24 Spicy Thoughts bonus cards</strong>.<br>Double the love for $60.</span>
+            <span class="tier-lines">Over 120 personalised printable cards.<br>Including <strong class="extra">15 extra Role Play cards (30 total)</strong>.<br>Plus <strong class="extra">an extra 24 Spicy Thoughts bonus cards</strong>.<br>Double the love for $60.</span>
           </button>
         </div>
         <p id="checkout-tier-selected" class="tier-selected">The $40 deck is selected.</p>
@@ -471,12 +483,12 @@
         <button type="button" class="price tier-pick best" data-action="tier" data-tier-pick="40" aria-pressed="true">
           <span class="tag">Your deck</span>
           <span class="amt">$40</span>
-          <span class="tier-lines">Over 60 personalised printable cards.<br>Including 4 Role Play cards.<br>Plus over 24 Spicy Thoughts bonus cards.</span>
+          <span class="tier-lines">Over 60 personalised printable cards.<br>Including 15 Role Play cards.<br>Plus over 24 Spicy Thoughts bonus cards.</span>
         </button>
         <button type="button" class="price tier-pick" data-action="tier" data-tier-pick="60" aria-pressed="false">
           <span class="tag">Double the love</span>
           <span class="amt">$60</span>
-          <span class="tier-lines">Over 120 personalised printable cards.<br>Including <strong class="extra">4 extra Role Play cards (8 total)</strong>.<br>Plus <strong class="extra">an extra 24 Spicy Thoughts bonus cards</strong>.<br>Double the love for $60.</span>
+          <span class="tier-lines">Over 120 personalised printable cards.<br>Including <strong class="extra">15 extra Role Play cards (30 total)</strong>.<br>Plus <strong class="extra">an extra 24 Spicy Thoughts bonus cards</strong>.<br>Double the love for $60.</span>
         </button>
       </div>
       <p id="tier-selected" class="tier-selected">The $40 deck is selected.</p>
@@ -511,7 +523,7 @@
 
     <div class="qstep panel" data-panel="3" hidden>
       <h3 tabindex="-1">Role Play</h3>
-      <p class="hint">Every scene is optional. Answer the ones that spark an idea. Both decks include 4 role play cards.</p>
+      <p class="hint">Every scene is optional. Answer the ones that spark an idea. The $40 deck includes 15 Role Play cards, and the $60 deck includes 30.</p>
       <div id="role-fields"></div>
       <div class="nav">
         <button type="button" class="btn ghost" data-action="back">Back</button>
@@ -672,59 +684,51 @@
   ];
   var LOVE = ["Words of affirmation", "Quality time", "Physical touch", "Acts of service", "Gifts"];
   var DATES = ["Dinner somewhere new", "A night in with a film", "Dancing or live music", "A picnic outdoors", "Cooking together at home"];
-  var ROLE_CHARACTERS = ["School teacher", "Naughty nurse", "Firefighter", "Detective", "Chef", "Pilot", "Rock star", "Cowboy", "Superhero", "Librarian", "Spy", "Military person", "Footballer", "Netball player", "Gardener", "Lifeguard", "Boss / CEO", "Artist", "Bartender", "Yoga instructor"];
+  var ROLE_CHARS_FEM = ["School teacher", "Naughty nurse", "Librarian", "Waitress", "Bar attendant", "Flight attendant", "Dancer", "Vet", "Barista", "Yoga instructor", "Netball player", "Artist", "Rock star", "Fashion designer", "Massage therapist", "Florist", "Personal trainer", "Lawyer", "Photographer", "Hotel concierge", "Chef", "Boss / CEO", "Bartender", "Lifeguard", "Gardener", "Spy"];
+  var ROLE_CHARS_MASC = ["Firefighter", "Detective", "Pilot", "Cowboy", "Superhero", "Military person", "Footballer", "Mechanic", "Builder", "DJ", "Athlete", "Tradie / Carpenter", "Surfer", "Policeman", "Doctor", "Race car driver", "Bodyguard", "Ranch hand", "Personal trainer", "Lawyer", "Chef", "Boss / CEO", "Bartender", "Lifeguard", "Gardener", "Spy"];
+  var ROLE_PERSONALITY = ["Playful", "Bold", "Shy", "Confident", "Mysterious", "Romantic", "Cheeky", "Charming", "Adventurous", "Flirty"];
+  var ROLE_OUTFITS = ["Glasses", "Wig", "Hat", "Sexy trench coat", "Long coat with sexy lingerie underneath", "Sexy lingerie", "Business suit", "Sexy dress", "Shabby clothes", "Sports clothes", "Uniform", "Leather jacket", "Silk robe", "Heels", "Casual jeans & tee", "Swimwear"];
   var ROLE_DISGUISES = ["Wearing a wig", "Dressing differently", "In disguise", "Fully known", "Fully unknown"];
+  var MET_KINDS = ["A stranger to you", "From your past", "From your present"];
+  var MET_YEARS = ["5 years", "10 years", "15 years", "20 years"];
+  var OUTFIT_PHRASE = {
+    "Glasses": "glasses",
+    "Wig": "a wig",
+    "Hat": "a hat",
+    "Sexy trench coat": "a sexy trench coat",
+    "Long coat with sexy lingerie underneath": "a long coat with sexy lingerie underneath",
+    "Sexy lingerie": "sexy lingerie",
+    "Business suit": "a business suit",
+    "Sexy dress": "a sexy dress",
+    "Shabby clothes": "shabby clothes",
+    "Sports clothes": "sports clothes",
+    "Uniform": "a uniform",
+    "Leather jacket": "a leather jacket",
+    "Silk robe": "a silk robe",
+    "Heels": "heels",
+    "Casual jeans & tee": "casual jeans and a tee",
+    "Swimwear": "swimwear"
+  };
   var ROLE = [
     { group: "Meeting places", id: "rp1", q: "You spot each other across a quiet bar as total strangers and introduce yourselves using fake names you've never shared before" },
-    { group: "Meeting places", id: "rp2", q: "You bump into each other at a train station after ten years apart" },
-    { group: "Meeting places", id: "rp3", q: "You meet at the beach just before sunset" },
-    { group: "Meeting places", id: "rp4", q: "You run into each other at the park on a sunny afternoon" },
-    { group: "Meeting places", id: "rp5", q: "You cross paths on a boat out on the water" },
-    { group: "Meeting places", id: "rp6", q: "You end up on the same tennis court" },
-    { group: "Meeting places", id: "rp7", q: "You meet on a golf course" },
-    { group: "Meeting places", id: "rp8", q: "You pass each other on a coastal walk" },
-    { group: "Meeting places", id: "rp9", q: "You share the last table at a tucked-away café and introduce yourselves with fake names for the afternoon" },
     { group: "Meeting places", id: "rp10", q: "You meet in a hotel lobby while waiting out a rainstorm, using made-up names and backstories" },
-    { group: "Everyday moments", id: "rp11", q: "You bump into each other in the grocery aisle reaching for the same treat" },
+    { group: "Meeting places", id: "rp9", q: "You share the last table at a tucked-away café and introduce yourselves with fake names for the afternoon" },
+    { group: "Meeting places", id: "rp5", q: "You cross paths on a boat out on the water" },
     { group: "Everyday moments", id: "rp12", q: "You sneak away together from a noisy dinner party" },
-    { group: "Everyday moments", id: "rp13", q: "One of you surprises the other at the end of a long workday" },
-    { group: "Everyday moments", id: "rp14", q: "You share a quiet coffee before the rest of the world wakes up" },
     { group: "Everyday moments", id: "rp15", q: "You get caught in a sudden downpour without an umbrella" },
-    { group: "Everyday moments", id: "rp16", q: "You swap roles for an evening and plan each other's night" },
-    { group: "Everyday moments", id: "rp17", q: "You slip a secret note into your partner's pocket or bag" },
     { group: "Everyday moments", id: "rp18", q: "You recreate your very first date from scratch" },
-    { group: "Travel", id: "rp19", q: "You sit next to each other on an overnight flight to somewhere new" },
+    { group: "Travel", id: "rp19", q: "You sitting next to someone on a six hour flight internationally to an exotic place. How do you get to know each other on the plane?" },
     { group: "Travel", id: "rp20", q: "You take a spontaneous weekend road trip with no map" },
-    { group: "Travel", id: "rp21", q: "You check into a tiny boutique hotel in a foreign city" },
-    { group: "Travel", id: "rp22", q: "You wander into a backstreet restaurant overseas" },
     { group: "Travel", id: "rp23", q: "You miss the last ferry on an island getaway" },
-    { group: "Travel", id: "rp24", q: "You wake up in a cabin in the mountains with snow outside" },
-    { group: "Travel", id: "rp25", q: "You get upgraded to a private suite on a holiday" },
-    { group: "Travel", id: "rp26", q: "You find a hidden lookout at sunrise on a trip" },
-    { group: "At-home", id: "rp27", q: "It is a rainy afternoon in with nowhere to be" },
-    { group: "At-home", id: "rp28", q: "It is a slow Sunday morning in bed" },
+    { group: "At-home", id: "rp24", q: "You wake up in a cabin in the mountains with snow outside" },
     { group: "At-home", id: "rp29", q: "The power goes out at home and you light every candle" },
-    { group: "At-home", id: "rp30", q: "You cook a late-night meal together in the kitchen with music playing" },
-    { group: "At-home", id: "rp31", q: "The house finally goes quiet for the night" },
-    { group: "At-home", id: "rp32", q: "You set up a living-room picnic on the floor" },
-    { group: "At-home", id: "rp33", q: "You have a whole evening with phones turned off" },
     { group: "At-home", id: "rp34", q: "You dance slowly in the lounge room with no one watching" },
     { group: "Playful", id: "rp35", q: "You pretend you have only just met tonight and give yourselves fake names" },
-    { group: "Playful", id: "rp36", q: "You invent a secret code word only the two of you understand" },
-    { group: "Playful", id: "rp37", q: "You make a cheeky bet where the winner picks tonight's plan" },
-    { group: "Playful", id: "rp38", q: "You dare each other to order something unexpected on date night" },
     { group: "Playful", id: "rp39", q: "You dress up like you are heading to a secret gala, swap fake names for the night, and answer only to the new one" },
-    { group: "Playful", id: "rp40", q: "You play truth or dare over a glass of wine" },
-    { group: "Playful", id: "rp41", q: "You spend an evening speaking only in compliments" },
-    { group: "Playful", id: "rp42", q: "You try a brand-new activity neither of you has done before" },
-    { group: "Cheeky and spicy", id: "rp43", q: "One of you steals a kiss when nobody is looking" },
-    { group: "Cheeky and spicy", id: "rp44", q: "You whisper a secret wish in your partner's ear at a crowded dinner" },
-    { group: "Cheeky and spicy", id: "rp45", q: "One of you arrives home early wearing a trench coat with nothing underneath" },
-    { group: "Cheeky and spicy", id: "rp46", q: "You decide to leave a party twenty minutes early" },
-    { group: "Cheeky and spicy", id: "rp47", q: "You set a ten-minute rule where only touch and whispers are allowed" },
-    { group: "Cheeky and spicy", id: "rp48", q: "One of you grants the other one wild wish for the night" },
-    { group: "Cheeky and spicy", id: "rp49", q: "You linger in the doorway before heading out" },
-    { group: "Cheeky and spicy", id: "rp50", q: "One of you arrives wearing a wig and a different outfit, fully in disguise" }
+    { group: "Playful", id: "rp37", q: "You make a cheeky bet where the winner picks tonight's plan" },
+    { group: "Cheeky & spicy", id: "rp45", q: "One of you arrives home early wearing a trench coat with nothing underneath" },
+    { group: "Cheeky & spicy", id: "rp47", q: "You set a ten-minute rule where only touch and whispers are allowed" },
+    { group: "Cheeky & spicy", id: "rp50", q: "One of you arrives wearing a wig and a different outfit, fully in disguise" }
   ];
   var SPICY = [
     { id: "q1", title: "Something You Both Love", q: "Describe something you absolutely love that you do with <span class=\"nm-pi\">your partner</span> (get real spicy)", fallback: "What's something you both love doing together?", tmpl: function (a) { return "Scenario idea: " + a + ", something to enjoy together. What would you both love about it?"; } },
@@ -810,8 +814,17 @@
     pronounPartner: "",
     ranks: { loveYou: {}, lovePartner: {}, dateYou: {}, datePartner: {} },
     likes: { you: {}, partner: {} },
-    rpCharacters: [],
-    rpDisguises: [],
+    rpCharactersYou: [],
+    rpCharactersPartner: [],
+    rpPersonalityYou: [],
+    rpPersonalityPartner: [],
+    rpOutfitYou: [],
+    rpOutfitPartner: [],
+    rpDisguisesYou: [],
+    rpDisguisesPartner: [],
+    rpMetBefore: [],
+    rpSelectedScenarios: [],
+    rpSceneNotes: {},
     spicyPrefs: [],
     unlocked: false
   };
@@ -894,31 +907,62 @@
     ranks += rankSet("datePartner", '<span class="nm-you">You</span>, rank the date nights you think <span class="nm-partner">your partner</span> would love.', DATES);
     document.getElementById("rank-root").innerHTML = ranks;
 
-    function chipRow(group, options) {
-      var html = '<div class="choice-row">';
+    function chipButtons(group, who, options) {
+      var html = "";
       options.forEach(function (label) {
-        html += '<button type="button" class="choice" data-action="role-pick" data-group="' + group + '" data-val="' + esc(label) + '" aria-pressed="false">' + esc(label) + "</button>";
+        var expanded = group === "met" && label === "From your past" ? ' aria-expanded="false" aria-controls="rp-met-years"' : "";
+        html += '<button type="button" class="choice" data-action="role-pick" data-group="' + group + '" data-who="' + (who || "") + '" data-val="' + esc(label) + '" aria-pressed="false"' + expanded + ">" + esc(label) + "</button>";
       });
-      return html + "</div>";
+      return html;
+    }
+    function chipRow(group, who, options) {
+      var chips = who ? ' data-role-chips="' + group + "-" + who + '"' : "";
+      return '<div class="choice-row role-tiles"' + chips + ">" + chipButtons(group, who, options) + "</div>";
+    }
+    function partnerBuilder(who) {
+      var headingId = who === "you" ? "rp-builder-you" : "rp-builder-partner";
+      var fallback = who === "you" ? "Character Builder for you" : "Character Builder for your partner";
+      var html = '<section class="partner-builder">';
+      html += '<h4 class="group-title" id="' + headingId + '">' + fallback + "</h4>";
+      html += '<h5 class="role-layer">Career / Character</h5>';
+      html += chipRow("characters", who, roleCharsFor(who));
+      html += '<h5 class="role-layer">Personality type</h5>';
+      html += chipRow("personality", who, ROLE_PERSONALITY);
+      html += '<h5 class="role-layer">What they\'re wearing</h5>';
+      html += chipRow("outfit", who, ROLE_OUTFITS);
+      html += '<h5 class="role-layer">Disguise</h5>';
+      html += chipRow("disguises", who, ROLE_DISGUISES);
+      if (who === "you") html += fieldHtml("rpFakeNameYou", 'Fake name you want to use <span class="opt">(optional)</span>', "Optional");
+      else html += fieldHtml("rpFakeNamePartner", 'Fake name for <span class="nm-partner">your partner</span> <span class="opt">(optional)</span>', "Optional");
+      return html + "</section>";
+    }
+    function seedBox(item) {
+      return '<label class="seed"><input type="checkbox" data-action="scenario" data-id="' + item.id + '"><span>' + esc(item.q) + "</span></label>";
     }
     var role = "";
-    role += '<h4 class="group-title">Character builder</h4>';
-    role += '<p class="like-cap">You can click on as many as you want and we can create roleplays for you.</p>';
-    role += chipRow("characters", ROLE_CHARACTERS);
-    role += fieldHtml("rpCustomCharacter", "Or type your own custom character", "Optional");
-    role += fieldHtml("rpCareerYou", "What is your career?", "Optional");
-    role += fieldHtml("rpCareerPartner", 'What is <span class="nm-partner">your partner</span>\'s career?', "Optional");
-    role += fieldHtml("rpPartnerMoney", '<span id="rp-money-label">What does your partner do for money?</span>', "Optional");
-    role += '<h4 class="group-title">Disguise</h4>';
-    role += chipRow("disguises", ROLE_DISGUISES);
+    role += '<p class="role-note">You can click on as many as you want — we\'ll mix your picks into your Role Play cards.</p>';
+    role += '<h4 class="group-title">Have you met before?</h4>';
+    role += chipRow("met", "", MET_KINDS);
+    role += '<div id="rp-met-years" class="met-years" aria-hidden="true"><div class="met-years-inner">';
+    role += '<h5 class="role-layer">How long ago?</h5>';
+    role += chipRow("met-year", "", MET_YEARS);
+    role += "</div></div>";
+    role += partnerBuilder("you");
+    role += partnerBuilder("partner");
+    role += '<p class="role-note">You can click on as many as you want</p>';
     var roleGroup = "";
     ROLE.forEach(function (item) {
       if (item.group !== roleGroup) {
+        if (roleGroup) role += "</div>";
         roleGroup = item.group;
         role += '<h4 class="group-title">' + esc(roleGroup) + "</h4>";
+        role += '<p class="role-ask">Is this something that you\'re interested in?</p>';
+        role += '<p class="hint">Tick the ones you\'d like us to build a role play around.</p>';
+        role += '<div class="seed-list">';
       }
-      role += fieldHtml(item.id, esc(item.q), "Optional");
+      role += seedBox(item);
     });
+    if (roleGroup) role += "</div>";
     document.getElementById("role-fields").innerHTML = role;
 
     var spicy = '<h4 class="group-title">Tap what sounds like you</h4>';
@@ -959,6 +1003,33 @@
     document.querySelectorAll(".nm-yi").forEach(function (el) { el.textContent = yi ? yi.charAt(0).toUpperCase() : "you"; });
     document.querySelectorAll(".nm-pi").forEach(function (el) { el.textContent = pi ? pi.charAt(0).toUpperCase() : "your partner"; });
     document.querySelectorAll(".nm-verb").forEach(function (el) { el.textContent = yi ? "does" : "do"; });
+    var youHead = document.getElementById("rp-builder-you");
+    if (youHead) youHead.textContent = builderHeading(yi, "Character Builder for you");
+    var partnerHead = document.getElementById("rp-builder-partner");
+    if (partnerHead) partnerHead.textContent = builderHeading(pi, "Character Builder for your partner");
+  }
+  function builderHeading(raw, fallback) {
+    var name = String(raw || "").replace(/\s+/g, " ").trim();
+    return name ? "Character Builder for " + name : fallback;
+  }
+  function roleCharsFor(who) {
+    var pronoun = who === "you" ? state.pronounYou : state.pronoun;
+    if (pronoun === "he") return ROLE_CHARS_MASC;
+    if (pronoun === "she") return ROLE_CHARS_FEM;
+    return who === "you" ? ROLE_CHARS_FEM : ROLE_CHARS_MASC;
+  }
+  function renderCharacterRow(who) {
+    var host = document.querySelector('[data-role-chips="characters-' + who + '"]');
+    if (!host) return;
+    var html = "";
+    roleCharsFor(who).forEach(function (label) {
+      html += '<button type="button" class="choice" data-action="role-pick" data-group="characters" data-who="' + who + '" data-val="' + esc(label) + '" aria-pressed="false">' + esc(label) + "</button>";
+    });
+    host.innerHTML = html;
+  }
+  function renderCharacterRows() {
+    renderCharacterRow("you");
+    renderCharacterRow("partner");
   }
   function paintRanks() {
     document.querySelectorAll(".num-btn").forEach(function (btn) {
@@ -987,24 +1058,49 @@
       var current = who === "you" ? state.pronounYou : state.pronoun;
       btn.setAttribute("aria-pressed", current === btn.getAttribute("data-val") ? "true" : "false");
     });
-    var money = document.getElementById("rp-money-label");
-    if (money) {
-      money.textContent = state.pronoun === "she"
-        ? "What does she do for money?"
-        : state.pronoun === "he"
-          ? "What does he do for money?"
-          : "What does your partner do for money?";
-    }
+  }
+  function roleStateKey(group, who) {
+    var suffix = who === "partner" ? "Partner" : "You";
+    if (group === "characters") return "rpCharacters" + suffix;
+    if (group === "personality") return "rpPersonality" + suffix;
+    if (group === "outfit") return "rpOutfit" + suffix;
+    if (group === "disguises") return "rpDisguises" + suffix;
+    return "";
+  }
+  function allowedRoleValues(group, who) {
+    if (group === "characters") return roleCharsFor(who === "partner" ? "partner" : "you");
+    if (group === "personality") return ROLE_PERSONALITY;
+    if (group === "outfit") return ROLE_OUTFITS;
+    if (group === "disguises") return ROLE_DISGUISES;
+    if (group === "met") return MET_KINDS;
+    if (group === "met-year") return MET_YEARS;
+    return [];
   }
   function paintRolePicks() {
     document.querySelectorAll('[data-action="role-pick"]').forEach(function (btn) {
-      var list = btn.getAttribute("data-group") === "disguises" ? state.rpDisguises : state.rpCharacters;
+      var group = btn.getAttribute("data-group");
+      var list = group === "met" || group === "met-year" ? state.rpMetBefore : (state[roleStateKey(group, btn.getAttribute("data-who"))] || []);
       btn.setAttribute("aria-pressed", list.indexOf(btn.getAttribute("data-val")) >= 0 ? "true" : "false");
     });
   }
   function paintSpicyPrefs() {
     document.querySelectorAll('[data-action="spicy-pref"]').forEach(function (btn) {
       btn.setAttribute("aria-pressed", state.spicyPrefs.indexOf(btn.getAttribute("data-pref")) >= 0 ? "true" : "false");
+    });
+  }
+  function paintMet() {
+    var open = state.rpMetBefore.indexOf("From your past") >= 0;
+    var box = document.getElementById("rp-met-years");
+    if (box) {
+      box.classList.toggle("open", open);
+      box.setAttribute("aria-hidden", open ? "false" : "true");
+    }
+    var pastBtn = document.querySelector('[data-action="role-pick"][data-group="met"][data-val="From your past"]');
+    if (pastBtn) pastBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function paintScenarios() {
+    document.querySelectorAll('[data-action="scenario"]').forEach(function (box) {
+      box.checked = state.rpSelectedScenarios.indexOf(box.getAttribute("data-id")) >= 0;
     });
   }
   function paintTier() {
@@ -1058,6 +1154,8 @@
     paintLikes();
     paintRolePicks();
     paintSpicyPrefs();
+    paintMet();
+    paintScenarios();
     paintPronoun();
     paintTier();
     paintProgress();
@@ -1242,7 +1340,7 @@
     }
     if (state.step !== 0 || state.tier !== "40" || state.unlocked) return true;
     if (state.pronoun || state.pronounYou || state.pronounPartner) return true;
-    if (state.rpCharacters.length || state.rpDisguises.length || state.spicyPrefs.length) return true;
+    if (state.spicyPrefs.length || state.rpCharactersYou.length || state.rpCharactersPartner.length || state.rpPersonalityYou.length || state.rpPersonalityPartner.length || state.rpOutfitYou.length || state.rpOutfitPartner.length || state.rpDisguisesYou.length || state.rpDisguisesPartner.length || state.rpMetBefore.length || state.rpSelectedScenarios.length) return true;
     var groups = ["loveYou", "lovePartner", "dateYou", "datePartner"];
     for (i = 0; i < groups.length; i++) {
       if (state.ranks[groups[i]] && Object.keys(state.ranks[groups[i]]).length) return true;
@@ -1271,8 +1369,19 @@
       ranks: state.ranks,
       likes: state.likes,
       fields: fields,
-      rpCharacters: state.rpCharacters.slice(),
-      rpDisguises: state.rpDisguises.slice(),
+      rpCharactersYou: state.rpCharactersYou.slice(),
+      rpCharactersPartner: state.rpCharactersPartner.slice(),
+      rpPersonalityYou: state.rpPersonalityYou.slice(),
+      rpPersonalityPartner: state.rpPersonalityPartner.slice(),
+      rpOutfitYou: state.rpOutfitYou.slice(),
+      rpOutfitPartner: state.rpOutfitPartner.slice(),
+      rpDisguisesYou: state.rpDisguisesYou.slice(),
+      rpDisguisesPartner: state.rpDisguisesPartner.slice(),
+      rpMetBefore: state.rpMetBefore.slice(),
+      rpSelectedScenarios: state.rpSelectedScenarios.slice(),
+      rpSceneNotes: state.rpSceneNotes || {},
+      rpCharacters: state.rpCharactersYou.concat(state.rpCharactersPartner),
+      rpDisguises: state.rpDisguisesYou.concat(state.rpDisguisesPartner),
       spicyPrefs: state.spicyPrefs.slice()
     };
   }
@@ -1365,6 +1474,50 @@
     });
     return next;
   }
+  function allRoleChars() {
+    var all = ROLE_CHARS_FEM.concat(ROLE_CHARS_MASC);
+    var next = [];
+    all.forEach(function (item) { if (next.indexOf(item) < 0) next.push(item); });
+    return next;
+  }
+  function restorePartnerRoles(draft) {
+    var chars = allRoleChars();
+    var hasNewChars = Array.isArray(draft.rpCharactersYou) || Array.isArray(draft.rpCharactersPartner);
+    if (hasNewChars) {
+      state.rpCharactersYou = restoreRoleList(draft.rpCharactersYou, chars);
+      state.rpCharactersPartner = restoreRoleList(draft.rpCharactersPartner, chars);
+    } else {
+      var oldChars = restoreRoleList(draft.rpCharacters, chars);
+      state.rpCharactersYou = oldChars.filter(function (item) { return ROLE_CHARS_FEM.indexOf(item) >= 0; });
+      state.rpCharactersPartner = oldChars.filter(function (item) { return ROLE_CHARS_MASC.indexOf(item) >= 0; });
+    }
+    var hasNewDisguises = Array.isArray(draft.rpDisguisesYou) || Array.isArray(draft.rpDisguisesPartner);
+    if (hasNewDisguises) {
+      state.rpDisguisesYou = restoreRoleList(draft.rpDisguisesYou, ROLE_DISGUISES);
+      state.rpDisguisesPartner = restoreRoleList(draft.rpDisguisesPartner, ROLE_DISGUISES);
+    } else {
+      state.rpDisguisesYou = restoreRoleList(draft.rpDisguises, ROLE_DISGUISES);
+      state.rpDisguisesPartner = [];
+    }
+    state.rpPersonalityYou = restoreRoleList(draft.rpPersonalityYou, ROLE_PERSONALITY);
+    state.rpPersonalityPartner = restoreRoleList(draft.rpPersonalityPartner, ROLE_PERSONALITY);
+    state.rpOutfitYou = restoreRoleList(draft.rpOutfitYou, ROLE_OUTFITS);
+    state.rpOutfitPartner = restoreRoleList(draft.rpOutfitPartner, ROLE_OUTFITS);
+    state.rpMetBefore = restoreRoleList(draft.rpMetBefore, MET_KINDS.concat(MET_YEARS));
+    var known = {};
+    ROLE.forEach(function (item) { known[item.id] = true; });
+    state.rpSelectedScenarios = restoreRoleList(draft.rpSelectedScenarios, Object.keys(known));
+    var notes = {};
+    var noteSrc = draft.rpSceneNotes && typeof draft.rpSceneNotes === "object" ? draft.rpSceneNotes : {};
+    var fieldSrc = draft.fields && typeof draft.fields === "object" ? draft.fields : {};
+    Object.keys(known).forEach(function (id) {
+      var fromNotes = typeof noteSrc[id] === "string" ? noteSrc[id] : "";
+      var fromFields = typeof fieldSrc[id] === "string" ? fieldSrc[id] : "";
+      var note = rolePlain(fromNotes || fromFields);
+      if (note) notes[id] = note;
+    });
+    state.rpSceneNotes = notes;
+  }
   function allowedPronoun(v) {
     return v === "" || v === "she" || v === "he" || v === "they";
   }
@@ -1394,8 +1547,17 @@
       state.unlocked = false;
       state.ranks = emptyRanks();
       state.likes = emptyLikes();
-      state.rpCharacters = [];
-      state.rpDisguises = [];
+      state.rpCharactersYou = [];
+      state.rpCharactersPartner = [];
+      state.rpPersonalityYou = [];
+      state.rpPersonalityPartner = [];
+      state.rpOutfitYou = [];
+      state.rpOutfitPartner = [];
+      state.rpDisguisesYou = [];
+      state.rpDisguisesPartner = [];
+      state.rpMetBefore = [];
+      state.rpSelectedScenarios = [];
+      state.rpSceneNotes = {};
       state.spicyPrefs = [];
       document.querySelectorAll("#builder [data-field]").forEach(function (el) { el.value = ""; });
       var fields = draft.fields;
@@ -1434,8 +1596,8 @@
           state.likes[who] = next;
         });
       }
-      state.rpCharacters = restoreRoleList(draft.rpCharacters, ROLE_CHARACTERS);
-      state.rpDisguises = restoreRoleList(draft.rpDisguises, ROLE_DISGUISES);
+      restorePartnerRoles(draft);
+      renderCharacterRows();
       state.spicyPrefs = restoreRoleList(draft.spicyPrefs, SPICY_PREFS.map(function (pref) { return pref.id; }));
       var rawStep = draft.currentStep != null ? draft.currentStep : draft.step;
       var step = Number(rawStep);
@@ -1566,8 +1728,17 @@
     state.pronounPartner = "";
     state.ranks = emptyRanks();
     state.likes = emptyLikes();
-    state.rpCharacters = [];
-    state.rpDisguises = [];
+    state.rpCharactersYou = [];
+    state.rpCharactersPartner = [];
+    state.rpPersonalityYou = [];
+    state.rpPersonalityPartner = [];
+    state.rpOutfitYou = [];
+    state.rpOutfitPartner = [];
+    state.rpDisguisesYou = [];
+    state.rpDisguisesPartner = [];
+    state.rpMetBefore = [];
+    state.rpSelectedScenarios = [];
+    state.rpSceneNotes = {};
     state.spicyPrefs = [];
     document.querySelectorAll("#builder [data-field]").forEach(function (el) { el.value = ""; });
     var emailEl = document.getElementById("f-email");
@@ -1577,6 +1748,7 @@
     var sheet = document.getElementById("card-sheet");
     if (sheet) sheet.innerHTML = "";
     setSaveStatus("");
+    renderCharacterRows();
     paintAll();
     persistSuspended = false;
     if (wasUnlocked) showStep(0, true);
@@ -1599,10 +1771,20 @@
     else state.likes[who][pair] = value;
     paintLikes();
   }
-  function toggleRolePick(group, value) {
-    var key = group === "disguises" ? "rpDisguises" : "rpCharacters";
-    var allowed = key === "rpDisguises" ? ROLE_DISGUISES : ROLE_CHARACTERS;
-    if (allowed.indexOf(value) < 0) return;
+  function toggleRolePick(group, who, value) {
+    if (group === "met" || group === "met-year") {
+      var allowedMet = allowedRoleValues(group, who);
+      if (allowedMet.indexOf(value) < 0) return;
+      var metAt = state.rpMetBefore.indexOf(value);
+      if (metAt >= 0) state.rpMetBefore.splice(metAt, 1);
+      else state.rpMetBefore.push(value);
+      paintRolePicks();
+      paintMet();
+      return;
+    }
+    var key = roleStateKey(group, who);
+    var allowed = allowedRoleValues(group, who);
+    if (!key || allowed.indexOf(value) < 0) return;
     var list = state[key];
     var at = list.indexOf(value);
     if (at >= 0) list.splice(at, 1);
@@ -1617,6 +1799,14 @@
     if (at >= 0) state.spicyPrefs.splice(at, 1);
     else state.spicyPrefs.push(id);
     paintSpicyPrefs();
+  }
+  function toggleScenario(id, on) {
+    var known = false;
+    ROLE.forEach(function (item) { if (item.id === id) known = true; });
+    if (!known) return;
+    var at = state.rpSelectedScenarios.indexOf(id);
+    if (on && at < 0) state.rpSelectedScenarios.push(id);
+    if (!on && at >= 0) state.rpSelectedScenarios.splice(at, 1);
   }
 
   function sunSign(iso) {
@@ -1720,71 +1910,160 @@
     if (/^You /i.test(q)) rest = lowerFirst(rest);
     return lead + rest;
   }
-  function roleBlend() {
-    var chars = state.rpCharacters.map(lowerFirst);
-    var custom = rolePlain(val("rpCustomCharacter"));
-    if (custom) chars.push(custom);
+  function articleFor(phrase) {
+    return /^[aeiou]/i.test(String(phrase || "")) ? "an" : "a";
+  }
+  function rotateList(list, n) {
+    if (!list || !list.length) return [];
+    var i = ((n % list.length) + list.length) % list.length;
+    return list.slice(i).concat(list.slice(0, i));
+  }
+  function castOf(who, spin) {
+    var suffix = who === "partner" ? "Partner" : "You";
+    var allowed = roleCharsFor(who);
     return {
-      chars: chars,
-      disguises: state.rpDisguises.map(lowerFirst),
-      careerYou: rolePlain(val("rpCareerYou")),
-      careerPartner: rolePlain(val("rpCareerPartner")),
-      money: rolePlain(val("rpPartnerMoney"))
+      chars: rotateList(state["rpCharacters" + suffix].filter(function (item) { return allowed.indexOf(item) >= 0; }), spin),
+      personality: rotateList(state["rpPersonality" + suffix].filter(function (item) { return ROLE_PERSONALITY.indexOf(item) >= 0; }), spin),
+      outfit: rotateList(state["rpOutfit" + suffix].filter(function (item) { return ROLE_OUTFITS.indexOf(item) >= 0; }), spin),
+      disguises: rotateList(state["rpDisguises" + suffix].filter(function (item) { return ROLE_DISGUISES.indexOf(item) >= 0; }), spin)
     };
   }
-  function castClause(blend) {
+  function portrait(nameHtml, cast) {
+    var chars = cast.chars.map(lowerFirst);
+    var traits = cast.personality.map(lowerFirst);
+    var outfits = cast.outfit.map(function (item) { return OUTFIT_PHRASE[item] || lowerFirst(item); });
+    var disguises = cast.disguises.map(lowerFirst);
+    if (!chars.length && !traits.length && !outfits.length && !disguises.length) return "";
+    var line = nameHtml + " plays";
+    if (chars.length) {
+      var described = (traits.length ? joinList(traits) + " " : "") + joinList(chars);
+      line += " " + articleFor(described) + " " + esc(described);
+    } else if (traits.length) {
+      line += " it " + esc(joinList(traits));
+    } else {
+      line += " along";
+    }
+    if (outfits.length) line += " in " + esc(joinList(outfits));
+    if (disguises.length) line += ", " + esc(joinList(disguises));
+    return line;
+  }
+  function metSentence() {
+    var picked = state.rpMetBefore;
     var bits = [];
-    if (blend.chars.length) bits.push("playing " + joinList(blend.chars));
-    if (blend.disguises.length) bits.push(joinList(blend.disguises));
-    return bits.join(", ");
+    if (picked.indexOf("A stranger to you") >= 0) bits.push("meeting as strangers");
+    if (picked.indexOf("From your past") >= 0) {
+      var years = MET_YEARS.filter(function (year) { return picked.indexOf(year) >= 0; });
+      if (years.length) bits.push("reconnecting after " + joinList(years));
+      else bits.push("finding each other again from the past");
+    }
+    if (picked.indexOf("From your present") >= 0) bits.push("crossing paths from their present");
+    if (!bits.length) return "";
+    return "They are " + joinList(bits) + ".";
   }
-  function spoken(nameHtml, answer) {
-    var a = rolePlain(answer);
-    if (!a) return "";
-    if (!/[.?!]$/.test(a)) a += ".";
-    return nameHtml + " says, " + quote(a);
+  function sceneAction(item) {
+    if (item.id === "rp19") return "sit next to each other on a six hour flight internationally to an exotic place and get to know each other on the plane";
+    return promptToScene(item.q);
   }
-  function togetherLine(blend, ye, pe) {
-    var bits = [];
-    if (blend.careerYou) bits.push(ye + " as " + esc(blend.careerYou));
-    if (blend.careerPartner) bits.push(pe + " as " + esc(blend.careerPartner));
-    if (blend.money) bits.push(pe + " doing " + esc(blend.money) + " for money");
-    if (!bits.length) return "They take the next step together.";
-    return "Together they take the next step, " + joinList(bits) + ".";
+  function selectedSeeds() {
+    var byId = {};
+    ROLE.forEach(function (item) { byId[item.id] = item; });
+    var next = [];
+    state.rpSelectedScenarios.forEach(function (id) { if (byId[id]) next.push(byId[id]); });
+    return next;
   }
-  function sceneSentence(ye, pe, scene, blend) {
-    var cast = castClause(blend);
-    var line = ye + " and " + pe + " " + esc(scene);
-    if (cast) line += ", " + esc(cast);
-    return line + ".";
+  function atItem(list, n) {
+    if (!list || !list.length) return "";
+    var i = ((n % list.length) + list.length) % list.length;
+    return list[i];
   }
-  function roleFallback(index, ye, pe, blend) {
-    var scenes = [
-      "meet across a quiet room and let the night begin",
-      "slip away for a moment that belongs only to them",
-      "share one slow dance when the house goes quiet",
-      "pause in the doorway and let the night wait",
-      "trade a secret look across a crowded room",
-      "steal the last quiet minute before the evening ends",
-      "begin the night as strangers who already know the spark",
-      "leave the party early and keep the rest of the night"
+  function plainCast(who) {
+    var suffix = who === "partner" ? "Partner" : "You";
+    var allowed = roleCharsFor(who);
+    return {
+      chars: state["rpCharacters" + suffix].filter(function (item) { return allowed.indexOf(item) >= 0; }),
+      personality: state["rpPersonality" + suffix].filter(function (item) { return ROLE_PERSONALITY.indexOf(item) >= 0; }),
+      outfit: state["rpOutfit" + suffix].filter(function (item) { return ROLE_OUTFITS.indexOf(item) >= 0; }),
+      disguises: state["rpDisguises" + suffix].filter(function (item) { return ROLE_DISGUISES.indexOf(item) >= 0; })
+    };
+  }
+  function spotlight(nameHtml, cast, n) {
+    var character = atItem(cast.chars, n);
+    var trait = atItem(cast.personality, n + 1);
+    var outfit = atItem(cast.outfit, n + 2);
+    var disguise = atItem(cast.disguises, n + 3);
+    if (!character && !trait && !outfit && !disguise) return "";
+    var line = nameHtml + " plays";
+    if (character || trait) {
+      var described = (trait ? lowerFirst(trait) + " " : "") + (character ? lowerFirst(character) : "this part");
+      line += " " + articleFor(described) + " " + esc(described);
+    } else {
+      line += " this part";
+    }
+    if (outfit) line += " in " + esc(OUTFIT_PHRASE[outfit] || lowerFirst(outfit));
+    if (disguise) line += ", " + esc(lowerFirst(disguise));
+    return line;
+  }
+  function fakeNameFor(who) {
+    return rolePlain(val(who === "partner" ? "rpFakeNamePartner" : "rpFakeNameYou"));
+  }
+  function fakeClause(nameHtml, who) {
+    var fake = fakeNameFor(who);
+    if (!fake) return "";
+    return nameHtml + " answers to " + esc(fake);
+  }
+  function sceneNoteLine(seed, speakerHtml) {
+    if (!seed || !state.rpSceneNotes) return "";
+    var note = rolePlain(state.rpSceneNotes[seed.id]);
+    if (!note) return "";
+    return speakerHtml + " says, " + quote(note);
+  }
+  function framedScene(action, pass, pairHtml) {
+    var frames = [
+      function () { return pairHtml + " " + esc(action) + "."; },
+      function () { return "This time they stay in it longer. " + pairHtml + " " + esc(action) + "."; },
+      function () { return pairHtml + " " + esc(action) + ", and neither of them breaks the scene."; },
+      function () { return "Later on, " + pairHtml + " " + esc(action) + ", and they let it run longer."; },
+      function () { return "They pick the moment back up. " + pairHtml + " " + esc(action) + "."; },
+      function () { return pairHtml + " " + esc(action) + ", switching who leads halfway through."; }
     ];
-    var lines = [
-      "Come sit with me",
-      "I like this version of us",
-      "Stay with me a little longer",
-      "This one is just for us",
-      "Tell me the name you are using tonight",
-      "I knew it was you",
-      "Keep the new names until sunrise",
-      "Don't let this scene end yet"
-    ];
-    var i = index < scenes.length ? index : scenes.length - 1;
-    var speaker = i % 2 === 0 ? ye : pe;
-    return sceneSentence(ye, pe, scenes[i], blend) + " " + spoken(speaker, lines[i]) + " " + togetherLine(blend, ye, pe);
+    return frames[pass % frames.length]();
   }
-  function roleCardFromPrompt(item, answer, speaker, ye, pe, blend) {
-    return sceneSentence(ye, pe, promptToScene(item.q), blend) + " " + spoken(speaker, answer) + " " + togetherLine(blend, ye, pe);
+  function roleMiniScene(index, ye, pe) {
+    var seeds = selectedSeeds();
+    var youCast = plainCast("you");
+    var partnerCast = plainCast("partner");
+    var youFirst = index % 2 === 0;
+    var aName = youFirst ? ye : pe;
+    var bName = youFirst ? pe : ye;
+    var aWho = youFirst ? "you" : "partner";
+    var bWho = youFirst ? "partner" : "you";
+    var aCast = youFirst ? youCast : partnerCast;
+    var bCast = youFirst ? partnerCast : youCast;
+    var seed = seeds.length ? seeds[index % seeds.length] : null;
+    var pass = seeds.length ? Math.floor(index / seeds.length) : index;
+    var pair = aName + " and " + bName;
+    var action = seed
+      ? framedScene(sceneAction(seed), pass, pair)
+      : framedScene("step into the characters, clothes, and disguises they actually chose", pass, pair);
+    var aSpot = spotlight(aName, aCast, index + pass);
+    var bSpot = spotlight(bName, bCast, index + pass + 2);
+    var aFake = fakeClause(aName, aWho);
+    var bFake = fakeClause(bName, bWho);
+    var fakes = [aFake, bFake].filter(Boolean);
+    var fakeText = fakes.length ? " " + fakes.join(", and ") + "." : "";
+    var met = metSentence();
+    var metLeads = ["", "Underneath it, ", "The relationship they chose: ", "Between them, ", "The history they picked: ", "What they are playing: "];
+    var metLead = metLeads[pass % metLeads.length];
+    var metBody = met && metLead ? met.charAt(0).toLowerCase() + met.slice(1) : met;
+    var metText = met ? " " + metLead + esc(metBody) : "";
+    var note = sceneNoteLine(seed, aName);
+    var noteText = note ? " " + note : "";
+    var spots = [aSpot, bSpot].filter(Boolean);
+    var spotText = spots.length ? " " + spots.join(". ") + "." : "";
+    if (!seed && !spotText && !metText && !fakeText) {
+      return pair + " still have this role play card waiting for the scenes and characters they tick.";
+    }
+    return action + metText + spotText + fakeText + noteText;
   }
 
   function buildCards() {
@@ -1914,19 +2193,9 @@
       pe + ", which parts did you hope " + ye + " would get right? " + ye + ", what surprised you about how " + pe + " sees you? Which one of these feels most like you two right now?");
 
     addLabel(cards, "Role Play");
-    var answered = [];
-    ROLE.forEach(function (item) {
-      var answer = rolePlain(val(item.id));
-      if (answer) answered.push({ item: item, answer: answer });
-    });
-    var blend = roleBlend();
-    var roleTotal = state.tier === "60" ? 8 : 4;
+    var roleTotal = state.tier === "60" ? 30 : 15;
     for (var ri = 0; ri < roleTotal; ri++) {
-      var picked = answered[ri];
-      var body = picked
-        ? roleCardFromPrompt(picked.item, picked.answer, ri % 2 === 0 ? ye : pe, ye, pe, blend)
-        : roleFallback(ri, ye, pe, blend);
-      addCard(cards, "role", "Role Play", "Role Play " + (ri + 1), body, "role", "names");
+      addCard(cards, "role", "Role Play", "Role Play " + (ri + 1), roleMiniScene(ri, ye, pe), "role", "names");
     }
 
     addLabel(cards, "Spicy Thoughts");
@@ -2004,16 +2273,16 @@
     var blurb = document.getElementById("preview-blurb");
     if (blurb) {
       blurb.textContent = state.tier === "60"
-        ? "A live preview of cards written from these answers, for the $60 deck. You can double your cards for an extra $20, with 4 extra Role Play cards (8 total), an extra 24 Spicy Thoughts bonus cards, and a deeper set of conversation cards in this preview."
-        : "A live preview of cards written from these answers, for the $40 deck, including 4 Role Play cards and over 24 Spicy Thoughts bonus cards. You can double your cards for an extra $20.";
+        ? "A live preview of cards written from these answers, for the $60 deck. You can double your cards for an extra $20, with 15 extra Role Play cards (30 total), an extra 24 Spicy Thoughts bonus cards, and a deeper set of conversation cards in this preview."
+        : "A live preview of cards written from these answers, for the $40 deck, including 15 Role Play cards and over 24 Spicy Thoughts bonus cards. You can double your cards for an extra $20.";
     }
     var n = 0;
     var html = buildCards().map(function (card) {
       if (card.label) return '<h4 class="sheet-label">' + esc(card.label) + "</h4>";
       n += 1;
       var tone = TONE[card.tone] || TONE.past;
-      var spicyCard = card.kind === "spicy" || card.who === "initials";
-      var whoLine = spicyCard ? "" : '<p class="pwho">' + esc(namesWho()) + "</p>";
+      var hideWho = card.kind === "role" || card.kind === "spicy" || card.who === "initials";
+      var whoLine = hideWho ? "" : '<p class="pwho">' + esc(namesWho()) + "</p>";
       var badge = card.deeper ? '<span class="badge">Deeper</span>' : "";
       var foot = card.foot ? '<p class="pfoot">' + card.foot + "</p>" : "";
       var body = card.kind === "rank" || (card.body && card.body.indexOf("<div class=\"prank\"") === 0) ? card.body : '<p class="pbody">' + card.body + "</p>";
@@ -2071,7 +2340,7 @@
       setLike(el.getAttribute("data-who"), el.getAttribute("data-pair"), el.getAttribute("data-val"));
       writeStore();
     } else if (action === "role-pick") {
-      toggleRolePick(el.getAttribute("data-group"), el.getAttribute("data-val"));
+      toggleRolePick(el.getAttribute("data-group"), el.getAttribute("data-who"), el.getAttribute("data-val"));
       writeStore();
     } else if (action === "spicy-pref") {
       toggleSpicyPref(el.getAttribute("data-pref"));
@@ -2085,6 +2354,8 @@
         state.pronounPartner = state.pronoun;
       }
       paintPronoun();
+      renderCharacterRows();
+      paintRolePicks();
       writeStore();
     } else if (action === "print-mode") {
       if (state.unlocked !== true) return;
@@ -2207,6 +2478,11 @@
   }
   function onAnswerEdit(e) {
     var t = e.target;
+    if (t && t.getAttribute && t.getAttribute("data-action") === "scenario") {
+      toggleScenario(t.getAttribute("data-id"), !!t.checked);
+      writeStore();
+      return;
+    }
     if (!t || !t.getAttribute || !t.getAttribute("data-field")) return;
     var type = (t.getAttribute("type") || "").toLowerCase();
     var tag = t.tagName;

@@ -30,6 +30,16 @@ function adaCraigDraft() {
     },
     rpCharacters: ["Firefighter", "Chef", "Detective", "Pilot"],
     rpDisguises: ["Wearing a wig", "In disguise"],
+    rpCharactersYou: ["School teacher", "Librarian", "Spy"],
+    rpCharactersPartner: ["Detective", "Cowboy", "Pilot"],
+    rpPersonalityYou: ["Playful", "Romantic", "Cheeky"],
+    rpPersonalityPartner: ["Mysterious", "Bold", "Charming"],
+    rpOutfitYou: ["Glasses", "Sexy dress", "Heels"],
+    rpOutfitPartner: ["Business suit", "Leather jacket", "Hat"],
+    rpDisguisesYou: ["Wearing a wig"],
+    rpDisguisesPartner: ["In disguise"],
+    rpMetBefore: ["A stranger to you", "From your past", "10 years"],
+    rpSelectedScenarios: ["rp19", "rp24", "rp1", "rp45", "rp35", "rp10"],
     fields: {
       email: SEED_EMAIL,
       you: "Ada",
@@ -66,6 +76,8 @@ function adaCraigDraft() {
       rpCareerYou: "landscape architect in Fitzroy",
       rpCareerPartner: "paramedic",
       rpPartnerMoney: "night shifts with Ambulance Victoria",
+      rpFakeNameYou: "Billie",
+      rpFakeNamePartner: "Tom",
       rp1: "I would be Billie, just in from a late shift, and he would be Tom, who says he is only passing through. We would talk for an hour before either of us told the truth.",
       rp2: "Ten years on, I would still know his walk before I knew his face. We would have a lot to catch up on, and nowhere else to be.",
       rp3: "Not a loud beach. A quieter stretch down the coast, towels on the sand, and no plan to leave before the light goes.",
@@ -343,6 +355,10 @@ async function handleGet(req, res) {
   var email = normalizeEmail(queryEmail(req));
   if (!isValidEmail(email)) {
     send(res, 200, { ok: false, error: "invalid_email" });
+    return;
+  }
+  if (isSeedEmail(email)) {
+    seedResponse(res);
     return;
   }
   if (!storeMode()) {
