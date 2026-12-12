@@ -1550,6 +1550,34 @@
     }
     return String((field && field.value) || value || "").trim();
   }
+  function subscribeContact(source, emailValue) {
+    try {
+      var raw = emailValue;
+      if (raw == null) {
+        var checkout = document.getElementById("checkout-email");
+        var field = document.getElementById("f-email");
+        var secure = document.getElementById("secure-email");
+        if (checkout && String(checkout.value || "").trim()) raw = checkout.value;
+        else if (field && String(field.value || "").trim()) raw = field.value;
+        else if (secure && String(secure.value || "").trim()) raw = secure.value;
+        else raw = "";
+      }
+      var email = normalizeEmail(raw);
+      if (!isValidEmail(email)) return;
+      fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email,
+          partner1: val("you"),
+          partner2: val("partner"),
+          tier: state.tier === "60" ? "60" : "40",
+          source: source || "site"
+        }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (err) {}
+  }
   function scheduleCloudSave() {
     if (persistSuspended || holdCloud || state.unlocked !== true) {
       if (!persistSuspended && state.unlocked !== true && cloudTimer) {
@@ -1813,6 +1841,7 @@
       setSaveStatus("Enter a valid email to restore saved progress");
       return;
     }
+    subscribeContact("restore", email);
     if (formHasAnswers()) {
       var replaceAnswers = false;
       try {
@@ -2994,13 +3023,13 @@
     paintTier();
     var note = document.getElementById("checkout-note");
     var link = stripeLinkFor(tier);
+    if (note) note.textContent = "";
+    var email = normalizeEmail(alignEmails());
+    subscribeContact("checkout", email);
     if (!link) {
-      if (note) note.textContent = "";
       openSecureCheckout();
       return;
     }
-    if (note) note.textContent = "";
-    var email = normalizeEmail(alignEmails());
     if (email) link.searchParams.set("prefilled_email", email);
     window.location.assign(link.toString());
   }
@@ -3146,6 +3175,7 @@
     }
     secureState.confirming = true;
     alignEmails();
+    subscribeContact("secure-checkout", secureEmail ? secureEmail.value : "");
     var complete = document.getElementById("secure-complete");
     var confirm = document.getElementById("secure-confirm");
     if (complete) {
@@ -3232,6 +3262,7 @@
       }
       if (input) input.value = "";
       setTestMessage("");
+      subscribeContact("test-code");
       unlockSelectedTier(true);
     });
   }
@@ -3243,6 +3274,7 @@
       if (note) note.textContent = "Enter the email you used at checkout, then restore.";
       return;
     }
+    subscribeContact("restore", email);
     if (note) note.textContent = "";
     var seq = beginRemoteRestore();
     fetchDraft(email, seq, false);
@@ -3259,6 +3291,7 @@
     if (window.history && history.replaceState) {
       history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + "#start");
     }
+    subscribeContact("paid");
     unlockSelectedTier(true);
   }
   function onAnswerEdit(e) {
@@ -3274,7 +3307,11 @@
     if (!(tag === "TEXTAREA" || type === "text" || type === "date" || type === "email")) return;
     if (t.getAttribute("data-field") === "email") alignEmails();
     if (t.getAttribute("data-field") === "you" || t.getAttribute("data-field") === "partner") paintNames();
-    var emailBlur = t.getAttribute("data-field") === "email" && (e.type === "blur" || e.type === "focusout");
+    var fieldId = t.getAttribute("data-field");
+    var blurred = e.type === "blur" || e.type === "focusout";
+    if (blurred && fieldId === "email") subscribeContact("questionnaire", t.value);
+    else if (blurred && (fieldId === "you" || fieldId === "partner")) subscribeContact("questionnaire");
+    var emailBlur = fieldId === "email" && blurred;
     if (emailBlur && isValidEmail(normalizeEmail(t.value)) && !formHasAnswers()) {
       writeStore();
       maybeAutoRestore();
@@ -3292,12 +3329,18 @@
       alignEmails();
       writeStore();
     });
+    checkoutEmail.addEventListener("blur", function () {
+      subscribeContact("checkout", checkoutEmail.value);
+    });
   }
   var secureEmailInput = document.getElementById("secure-email");
   if (secureEmailInput) {
     secureEmailInput.addEventListener("input", function () {
       alignEmails();
       writeStore();
+    });
+    secureEmailInput.addEventListener("blur", function () {
+      subscribeContact("secure-checkout", secureEmailInput.value);
     });
   }
   var testCodeInput = document.getElementById("test-code-input");
