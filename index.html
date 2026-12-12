@@ -267,7 +267,6 @@
           <div class="showcase-slide" id="showcase-slide-5" role="tabpanel" aria-labelledby="showcase-tab-5">
             <article class="pcard" data-kind="spicy" data-showcase="spicy" style="--c1:#3d1020;--c2:#7a2044">
               <div class="ptop"><span class="pcat">Spicy Thoughts</span><span class="pnum">6</span></div>
-              <p class="pwho">M &amp; L</p>
               <h3 class="pttl">A Setting for Two</h3>
               <p class="pbody">A setting for a spicy moment together: a quiet evening in, lights low and phones away. What would you both add to make it special?</p>
               <p class="pfoot">For privacy, we only use the first letter of your name.</p>
@@ -820,12 +819,6 @@
       t = t.replace(re, pair[1]);
     });
     return t;
-  }
-  function spicyWho() {
-    var a = val("you");
-    var b = val("partner");
-    if (!a && !b) return "Initials only";
-    return (a ? a.charAt(0).toUpperCase() : "\u2022") + " & " + (b ? b.charAt(0).toUpperCase() : "\u2022");
   }
   function namesWho() { return you() + " & " + partner(); }
   function emptyRanks() { return { loveYou: {}, lovePartner: {}, dateYou: {}, datePartner: {} }; }
@@ -1946,14 +1939,15 @@
       if (card.label) return '<h4 class="sheet-label">' + esc(card.label) + "</h4>";
       n += 1;
       var tone = TONE[card.tone] || TONE.past;
-      var who = card.who === "initials" ? spicyWho() : namesWho();
+      var spicyCard = card.kind === "spicy" || card.who === "initials";
+      var whoLine = spicyCard ? "" : '<p class="pwho">' + esc(namesWho()) + "</p>";
       var badge = card.deeper ? '<span class="badge">Deeper</span>' : "";
       var foot = card.foot ? '<p class="pfoot">' + card.foot + "</p>" : "";
       var body = card.kind === "rank" || (card.body && card.body.indexOf("<div class=\"prank\"") === 0) ? card.body : '<p class="pbody">' + card.body + "</p>";
       if (card.kind === "regular" && card.body.indexOf("<div class=\"prank\"") === 0) body = card.body;
       return '<article class="pcard" data-kind="' + card.kind + '" style="--c1:' + tone[0] + ';--c2:' + tone[1] + '">' +
         '<div class="ptop"><span class="pcat">' + esc(card.cat) + badge + '</span><span class="pnum">' + n + "</span></div>" +
-        '<p class="pwho">' + esc(who) + "</p>" +
+        whoLine +
         '<h3 class="pttl">' + esc(card.title) + "</h3>" +
         body + foot + "</article>";
     }).join("");
