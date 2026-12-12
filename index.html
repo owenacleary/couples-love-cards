@@ -168,7 +168,7 @@
       <p class="amt">$40</p>
       <ul>
         <li>Over 60 personalised printable cards.</li>
-        <li>Including 2 Role Play cards.</li>
+        <li>Including 4 Role Play cards.</li>
         <li>Plus over 14 Spicy Thoughts bonus cards.</li>
       </ul>
       <a class="btn" href="#start" data-tier="40">Choose $40</a>
@@ -178,7 +178,7 @@
       <p class="amt">$60</p>
       <ul>
         <li>Over 120 personalised printable cards.</li>
-        <li>Including <strong class="extra">2 extra Role Play cards (4 total)</strong>.</li>
+        <li>Including <strong class="extra">4 extra Role Play cards (8 total)</strong>.</li>
         <li>Plus <strong class="extra">an extra 14 Spicy Thoughts bonus cards</strong>.</li>
         <li>Double the love for $60.</li>
       </ul>
@@ -194,7 +194,7 @@
     <div class="card"><h3>One-sided, full colour</h3><p>Beautiful coloured printable cards, ready to print at home.</p></div>
     <div class="card"><h3>Print with or without background</h3><p>Choose a full-colour background, or a lighter version that saves ink.</p></div>
     <div class="card"><h3>Your names on every card</h3><p>Cards show both your first names, so every card feels like it was written for you.</p></div>
-    <div class="card"><h3>Role Play cards</h3><p>The $40 deck includes 2 Role Play cards. The $60 Double the love deck includes 2 extra Role Play cards (4 total). Each one is a short scene for the two of you, using your names and the ideas you share.</p></div>
+    <div class="card"><h3>Role Play cards</h3><p>The deck includes four role play cards. Each one is a short scene for the two of you using your names and the ideas you share.</p></div>
     <div class="card"><h3>Spicy Thoughts bonus cards</h3><p>For privacy, these cards use only the first letter of your names. <span class="quote">"Get as naughty as you like, it's your cards."</span></p></div>
     <div class="card"><h3>A conversation, not a verdict</h3><p>Cards never speak for your partner. Your answers become ideas with an open question for you both.</p></div>
   </div>
@@ -281,12 +281,12 @@
         <button type="button" class="price tier-pick best" data-action="tier" data-tier-pick="40" aria-pressed="true">
           <span class="tag">Your deck</span>
           <span class="amt">$40</span>
-          <span class="tier-lines">Over 60 personalised printable cards.<br>Including 2 Role Play cards.<br>Plus over 14 Spicy Thoughts bonus cards.</span>
+          <span class="tier-lines">Over 60 personalised printable cards.<br>Including 4 Role Play cards.<br>Plus over 14 Spicy Thoughts bonus cards.</span>
         </button>
         <button type="button" class="price tier-pick" data-action="tier" data-tier-pick="60" aria-pressed="false">
           <span class="tag">Double the love</span>
           <span class="amt">$60</span>
-          <span class="tier-lines">Over 120 personalised printable cards.<br>Including <strong class="extra">2 extra Role Play cards (4 total)</strong>.<br>Plus <strong class="extra">an extra 14 Spicy Thoughts bonus cards</strong>.<br>Double the love for $60.</span>
+          <span class="tier-lines">Over 120 personalised printable cards.<br>Including <strong class="extra">4 extra Role Play cards (8 total)</strong>.<br>Plus <strong class="extra">an extra 14 Spicy Thoughts bonus cards</strong>.<br>Double the love for $60.</span>
         </button>
       </div>
       <p id="tier-selected" class="tier-selected">The $40 deck is selected.</p>
@@ -321,7 +321,7 @@
 
     <div class="qstep panel" data-panel="3" hidden>
       <h3 tabindex="-1">Role Play</h3>
-      <p class="hint">Every scene is optional. Answer the ones that spark an idea. The $40 deck includes 2 Role Play cards, and the $60 Double the love deck includes 2 extra Role Play cards (4 total).</p>
+      <p class="hint">Every scene is optional. Answer the ones that spark an idea. Both decks include 4 role play cards.</p>
       <div id="role-fields"></div>
       <div class="nav">
         <button type="button" class="btn ghost" data-action="back">Back</button>
@@ -1170,13 +1170,21 @@
       "meet across a quiet room and let the night begin",
       "slip away for a moment that belongs only to them",
       "share one slow dance when the house goes quiet",
-      "pause in the doorway and let the night wait"
+      "pause in the doorway and let the night wait",
+      "trade a secret look across a crowded room",
+      "steal the last quiet minute before the evening ends",
+      "begin the night as strangers who already know the spark",
+      "leave the party early and keep the rest of the night"
     ];
     var lines = [
       "Come sit with me",
       "I like this version of us",
       "Stay with me a little longer",
-      "This one is just for us"
+      "This one is just for us",
+      "Tell me the name you are using tonight",
+      "I knew it was you",
+      "Keep the new names until sunrise",
+      "Don't let this scene end yet"
     ];
     var i = index < scenes.length ? index : scenes.length - 1;
     var speaker = i % 2 === 0 ? ye : pe;
@@ -1319,7 +1327,7 @@
       if (answer) answered.push({ item: item, answer: answer });
     });
     var blend = roleBlend();
-    var roleTotal = state.tier === "60" ? 4 : 2;
+    var roleTotal = state.tier === "60" ? 8 : 4;
     for (var ri = 0; ri < roleTotal; ri++) {
       var picked = answered[ri];
       var body = picked
@@ -1400,8 +1408,8 @@
     var blurb = document.getElementById("preview-blurb");
     if (blurb) {
       blurb.textContent = state.tier === "60"
-        ? "A live preview of cards written from these answers, for the $60 deck. You can double your cards for an extra $20, with 2 extra Role Play cards (4 total) and a deeper set of conversation cards in this preview."
-        : "A live preview of cards written from these answers, for the $40 deck, including 2 Role Play cards and over 14 Spicy Thoughts bonus cards. You can double your cards for an extra $20.";
+        ? "A live preview of cards written from these answers, for the $60 deck. You can double your cards for an extra $20, with 4 extra Role Play cards (8 total) and a deeper set of conversation cards in this preview."
+        : "A live preview of cards written from these answers, for the $40 deck, including 4 Role Play cards and over 14 Spicy Thoughts bonus cards. You can double your cards for an extra $20.";
     }
     var n = 0;
     var html = buildCards().map(function (card) {
