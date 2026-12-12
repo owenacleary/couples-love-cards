@@ -70,6 +70,17 @@
   .field .qlabel, .field label, .like-cap{display:block;font-weight:bold;color:var(--deep);margin-bottom:6px}
   .field input[type="text"], .field input[type="date"], .field textarea{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--peach);background:#fff;font:inherit;color:var(--ink)}
   .field textarea{min-height:72px;resize:vertical}
+  .mic-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+  .mic-btn{width:52px;height:52px;min-width:52px;min-height:52px;padding:0;border:3px solid var(--gold);border-radius:50%;background:var(--rose);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(176,48,90,.35);flex:0 0 auto}
+  .mic-btn svg{width:26px;height:26px;display:block;fill:currentColor}
+  .mic-btn.listening{background:var(--gold);color:var(--deep);border-color:var(--rose);animation:mic-pulse 1.1s ease-in-out infinite}
+  @keyframes mic-pulse{0%{box-shadow:0 0 0 0 rgba(217,164,65,.75)}70%{box-shadow:0 0 0 12px rgba(217,164,65,0)}100%{box-shadow:0 0 0 0 rgba(217,164,65,0)}}
+  .mic-label{flex:1 1 0;min-width:0;font-weight:bold;color:var(--rose);font-size:1rem;line-height:1.3;cursor:pointer}
+  .mic-btn.listening + .mic-label{color:var(--deep)}
+  .mic-note{margin:6px 0 0;color:var(--deep);font-size:.92rem}
+  .mic-note:empty{display:none}
+  .mic-privacy{margin:6px 0 0;font-size:.82rem;line-height:1.4;color:#7a5a66;font-weight:normal}
+  @media (prefers-reduced-motion: reduce){.mic-btn.listening{animation:none}}
   ::placeholder{color:#b08996}
   :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   button.price{font-family:inherit;text-align:left;width:100%;cursor:pointer;color:inherit;display:block}
@@ -142,7 +153,7 @@
   <div class="hearts">&hearts; &hearts; &hearts;</div>
   <h1>Over 60 personalised printable cards for $40</h1>
   <p>Fun, romantic, get-to-know-you love connection cards made just for the two of you, from your own answers. Laugh, remember, dream and connect.</p>
-  <a class="btn" href="#start">Make our cards</a>
+  <a class="btn" href="#start">Create my cards</a>
 </div></div>
 
 <section id="pricing"><div class="wrap">
@@ -200,13 +211,11 @@
     <div class="wrap">
       <h2>Create your cards</h2>
       <p class="lead">Ready to fall for each other all over again? Answer the questions, and your personalised deck is ready in less than 10 minutes.</p>
-      <button type="button" class="btn" data-action="example">Try the Ada &amp; Craig example</button>
       <p class="permission">Ada and Craig have given their permission for their example to be featured on the website.</p>
     </div>
   </div>
   <div class="wrap" id="builder">
     <div class="tools no-print">
-      <button type="button" class="btn example-mini" data-action="example">Try the Ada &amp; Craig example</button>
       <button type="button" class="btn ghost example-mini" data-action="clear">Use our own answers</button>
       <div id="example-banner" class="permission" hidden style="flex:1 0 100%;margin:0">
         <strong>Ada &amp; Craig example.</strong>
@@ -236,17 +245,27 @@
           <input id="f-partner" type="text" data-field="partner" autocomplete="off" placeholder="Their first name">
         </div>
       </div>
-      <div class="field">
-        <span class="qlabel" id="pronoun-label">Your partner's pronouns <span class="opt">(optional)</span></span>
-        <div class="pronouns" role="group" aria-labelledby="pronoun-label">
-          <button type="button" class="choice" data-action="pronoun" data-val="she">she</button>
-          <button type="button" class="choice" data-action="pronoun" data-val="he">he</button>
-          <button type="button" class="choice" data-action="pronoun" data-val="they">they</button>
+      <div class="two-col">
+        <div class="field">
+          <span class="qlabel" id="pronoun-you-label">What are your pronouns? <span class="opt">(optional)</span></span>
+          <div class="pronouns" role="group" aria-labelledby="pronoun-you-label">
+            <button type="button" class="choice" data-action="pronoun" data-who="you" data-val="she">she</button>
+            <button type="button" class="choice" data-action="pronoun" data-who="you" data-val="he">he</button>
+            <button type="button" class="choice" data-action="pronoun" data-who="you" data-val="they">they</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="qlabel" id="pronoun-label">What are your partner's pronouns? <span class="opt">(optional)</span></span>
+          <div class="pronouns" role="group" aria-labelledby="pronoun-label">
+            <button type="button" class="choice" data-action="pronoun" data-who="partner" data-val="she">she</button>
+            <button type="button" class="choice" data-action="pronoun" data-who="partner" data-val="he">he</button>
+            <button type="button" class="choice" data-action="pronoun" data-who="partner" data-val="they">they</button>
+          </div>
         </div>
       </div>
       <div class="two-col">
         <div class="field">
-          <label for="f-bdayYou">Your birthday <span class="opt">(optional, for a stars card)</span></label>
+          <label for="f-bdayYou">Your birthday <span class="opt">(optional — we use this for your astrology cards)</span></label>
           <input id="f-bdayYou" type="date" data-field="bdayYou">
         </div>
         <div class="field">
@@ -516,6 +535,8 @@
     example: false,
     mode: "bg",
     pronoun: "",
+    pronounYou: "",
+    pronounPartner: "",
     ranks: { loveYou: {}, lovePartner: {}, dateYou: {}, datePartner: {} },
     likes: { you: {}, partner: {} }
   };
@@ -660,7 +681,9 @@
   }
   function paintPronoun() {
     document.querySelectorAll('[data-action="pronoun"]').forEach(function (btn) {
-      btn.setAttribute("aria-pressed", state.pronoun === btn.getAttribute("data-val") ? "true" : "false");
+      var who = btn.getAttribute("data-who") === "you" ? "you" : "partner";
+      var current = who === "you" ? state.pronounYou : state.pronoun;
+      btn.setAttribute("aria-pressed", current === btn.getAttribute("data-val") ? "true" : "false");
     });
   }
   function paintTier() {
@@ -715,7 +738,134 @@
     });
   }
 
+  var MIC_IDLE = "Click here to record \u2014 we can transcribe your words";
+  var MIC_LIVE = "Listening\u2026 press to stop";
+  var MIC_UNSUPPORTED = "Voice recording isn't supported in this browser \u2014 you can type your answer instead";
+  var MIC_BLOCKED = "Microphone access was blocked \u2014 allow mic access or type your answer";
+  var MIC_PRIVACY = "(Your voice recordings will be deleted as soon as your transcripts are converted to text. All voice files for your entire account are deleted too.)";
+  var MIC_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"></path></svg>';
+  var activeRec = null;
+  var activeMicId = null;
+
+  function micMarkup(id, withPrivacy) {
+    return '<div class="mic-row"><button type="button" class="mic-btn" data-action="mic" data-mic-for="' + esc(id) + '" aria-pressed="false" aria-label="' + esc(MIC_IDLE) + '">' + MIC_SVG + '</button><span class="mic-label" data-action="mic" data-mic-for="' + esc(id) + '" data-mic-label-for="' + esc(id) + '" aria-hidden="true">' + esc(MIC_IDLE) + '</span></div><p class="mic-note" data-mic-note-for="' + esc(id) + '" role="status"></p>' + (withPrivacy ? '<p class="mic-privacy">' + esc(MIC_PRIVACY) + '</p>' : '');
+  }
+  function attachMics() {
+    var fields = document.querySelectorAll('#builder input[type="text"], #builder textarea');
+    Array.prototype.forEach.call(fields, function (field, index) {
+      var id = field.getAttribute("data-field");
+      if (!id || field.parentNode.querySelector('[data-mic-for="' + id + '"]')) return;
+      var holder = document.createElement("div");
+      holder.innerHTML = micMarkup(id, index === 0);
+      var parent = field.parentNode;
+      var after = field.nextSibling;
+      var nodes = [];
+      while (holder.firstChild) nodes.push(holder.removeChild(holder.firstChild));
+      nodes.forEach(function (node) { parent.insertBefore(node, after); });
+    });
+  }
+  function micField(id) {
+    return document.querySelector('#builder [data-field="' + id + '"]');
+  }
+  function setMicListening(id, on) {
+    var btn = document.querySelector('#builder .mic-btn[data-mic-for="' + id + '"]');
+    var label = document.querySelector('#builder [data-mic-label-for="' + id + '"]');
+    if (btn) {
+      btn.classList.toggle("listening", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.setAttribute("aria-label", on ? MIC_LIVE : MIC_IDLE);
+    }
+    if (label) label.textContent = on ? MIC_LIVE : MIC_IDLE;
+  }
+  function showMicNote(id, message) {
+    var note = document.querySelector('#builder [data-mic-note-for="' + id + '"]');
+    if (note) note.textContent = message || "";
+  }
+  function stopMic() {
+    var rec = activeRec;
+    var id = activeMicId;
+    activeRec = null;
+    activeMicId = null;
+    if (id) setMicListening(id, false);
+    if (rec) {
+      rec.onresult = null;
+      rec.onerror = null;
+      try { rec.stop(); } catch (err) {}
+    }
+  }
+  function speechRecognitionCtor() {
+    if (typeof window.SpeechRecognition === "function") return window.SpeechRecognition;
+    if (typeof window.webkitSpeechRecognition === "function") return window.webkitSpeechRecognition;
+    return null;
+  }
+  function joinSpeech(existing, spoken) {
+    var extra = String(spoken || "").replace(/\s+/g, " ").trim();
+    if (!extra) return existing || "";
+    var base = existing || "";
+    if (!base) return extra;
+    return /\s$/.test(base) ? base + extra : base + " " + extra;
+  }
+  function startMic(id) {
+    if (!id) return;
+    var Ctor = speechRecognitionCtor();
+    if (!Ctor) {
+      showMicNote(id, MIC_UNSUPPORTED);
+      return;
+    }
+    if (activeMicId === id && activeRec) {
+      stopMic();
+      return;
+    }
+    stopMic();
+    var field = micField(id);
+    if (!field) return;
+    var rec;
+    try { rec = new Ctor(); } catch (err) {
+      showMicNote(id, MIC_UNSUPPORTED);
+      return;
+    }
+    var prefix = field.value || "";
+    rec.lang = "en-AU";
+    rec.interimResults = true;
+    try { rec.continuous = true; } catch (err) {}
+    rec.onresult = function (event) {
+      if (activeRec !== rec) return;
+      var spoken = "";
+      var results = event && event.results;
+      if (!results) return;
+      for (var i = 0; i < results.length; i++) {
+        spoken += results[i] && results[i][0] ? results[i][0].transcript : "";
+      }
+      field.value = joinSpeech(prefix, spoken);
+    };
+    rec.onerror = function (event) {
+      var code = event && event.error;
+      if (code === "aborted") return;
+      if (code === "not-allowed" || code === "service-not-allowed") showMicNote(id, MIC_BLOCKED);
+      else if (code !== "no-speech") showMicNote(id, MIC_UNSUPPORTED);
+      stopMic();
+    };
+    rec.onend = function () {
+      if (activeRec === rec) {
+        activeRec = null;
+        activeMicId = null;
+        setMicListening(id, false);
+      }
+    };
+    activeRec = rec;
+    activeMicId = id;
+    setMicListening(id, true);
+    showMicNote(id, "");
+    try {
+      rec.start();
+    } catch (err) {
+      stopMic();
+      showMicNote(id, MIC_UNSUPPORTED);
+    }
+  }
+
   function showStep(i, doScroll) {
+    stopMic();
     state.step = i;
     document.querySelectorAll(".qstep").forEach(function (el, n) { el.hidden = n !== i; });
     paintProgress();
@@ -735,6 +885,8 @@
       if (el) el.value = EXAMPLE.fields[id];
     });
     state.pronoun = EXAMPLE.pronoun;
+    state.pronounPartner = EXAMPLE.pronoun;
+    state.pronounYou = EXAMPLE.pronounYou || "";
     state.ranks = clone(EXAMPLE.ranks);
     state.likes = clone(EXAMPLE.likes);
     paintAll();
@@ -743,8 +895,11 @@
     if (banner && banner.scrollIntoView) banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   function clearOwn() {
+    stopMic();
     state.example = false;
     state.pronoun = "";
+    state.pronounYou = "";
+    state.pronounPartner = "";
     state.ranks = emptyRanks();
     state.likes = emptyLikes();
     document.querySelectorAll("[data-field]").forEach(function (el) { el.value = ""; });
@@ -1046,10 +1201,16 @@
     else if (action === "like") setLike(el.getAttribute("data-who"), el.getAttribute("data-pair"), el.getAttribute("data-val"));
     else if (action === "pronoun") {
       var next = el.getAttribute("data-val");
-      state.pronoun = state.pronoun === next ? "" : next;
+      if (el.getAttribute("data-who") === "you") {
+        state.pronounYou = state.pronounYou === next ? "" : next;
+      } else {
+        state.pronoun = state.pronoun === next ? "" : next;
+        state.pronounPartner = state.pronoun;
+      }
       paintPronoun();
     } else if (action === "print-mode") setMode(el.getAttribute("data-mode"));
     else if (action === "print") { renderCards(); window.print(); }
+    else if (action === "mic") startMic(el.getAttribute("data-mic-for"));
   });
   document.getElementById("builder").addEventListener("input", function (e) {
     if (e.target.matches('[data-field="you"], [data-field="partner"]')) paintNames();
@@ -1064,6 +1225,7 @@
   window.addEventListener("beforeprint", function () { renderCards(); });
 
   buildFields();
+  attachMics();
   paintAll();
   setMode("bg");
   showStep(0, false);
