@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>Couples Love Cards | Personalised printable cards for couples</title>
-<meta name="description" content="Over 60 personalised printable love connection cards for couples, made from your own answers. Ready in less than 10 minutes.">
+<title>Couples Love Cards | Personalised printable card decks</title>
+<meta name="description" content="Couples love cards made from your story, not a generic deck. Personalised printable card decks that you can also review on your phone as a card deck. Made just for the two of you.">
 <style>
-  :root{--rose:#b0305a;--deep:#5a1530;--blush:#fff3f6;--peach:#ffe4ea;--gold:#d9a441;--ink:#3a2a30}
+  :root{--rose:#9E3A4F;--rose-mid:#7D273C;--rose-deep:#6E2235;--deep:#4E1625;--blush:#FAF5EE;--cream:#F6EFE6;--peach:#F6EFE6;--line:rgba(158,58,79,.34);--ink:#2E2B2C;--gold:#7D273C;--muted:#5C5654}
   html{scroll-behavior:smooth}
   *{box-sizing:border-box}
   body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--blush);line-height:1.6}
@@ -16,111 +16,120 @@
   header{padding:18px 0}
   header .wrap{display:flex;justify-content:space-between;align-items:center}
   .logo{font-size:1.35rem;font-weight:bold;color:var(--rose);letter-spacing:.5px}
-  .logo span{color:var(--gold)}
-  .hero{background:radial-gradient(circle at 20% 20%,#ffd6e0 0,transparent 55%),radial-gradient(circle at 85% 30%,#ffe9c7 0,transparent 50%),linear-gradient(160deg,#fff3f6,#ffe4ea);padding:70px 0 80px;text-align:center}
+  .logo span{color:var(--rose-mid)}
+  .hero{background:radial-gradient(circle at 20% 18%,rgba(158,58,79,.14) 0,transparent 52%),radial-gradient(circle at 86% 24%,rgba(125,39,60,.1) 0,transparent 48%),linear-gradient(165deg,#FAF5EE,#F6EFE6);padding:70px 0 80px;text-align:center}
   .hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15;color:var(--deep);margin:0 0 18px}
   .hero p{font-size:1.2rem;max-width:640px;margin:0 auto 30px}
-  .btn{display:inline-block;background:var(--rose);color:#fff;text-decoration:none;font-size:1.15rem;padding:16px 34px;border-radius:40px;box-shadow:0 8px 24px rgba(176,48,90,.3);font-family:inherit;transition:transform .15s}
+  .btn{display:inline-block;background:var(--rose);color:#FAF5EE;text-decoration:none;font-size:1.15rem;padding:16px 34px;border-radius:40px;box-shadow:0 8px 24px rgba(158,58,79,.28);font-family:inherit;transition:transform .15s}
   .btn:hover{transform:translateY(-2px)}
   .hearts{font-size:1.6rem;letter-spacing:10px;color:var(--rose);opacity:.6;margin-bottom:12px}
   section{padding:64px 0}
   h2{font-size:2rem;color:var(--deep);text-align:center;margin:0 0 10px}
   .lead{text-align:center;max-width:620px;margin:0 auto 38px}
   .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-  .price{background:#fff;border-radius:22px;padding:34px 30px;box-shadow:0 10px 30px rgba(90,21,48,.08);border:2px solid transparent}
-  .price.best{border-color:var(--gold)}
+  .price{background:#fff;border-radius:22px;padding:34px 30px;box-shadow:0 10px 30px rgba(46,43,44,.08);border:2px solid transparent}
+  .price.best{border-color:var(--rose-mid)}
   .price .tag{display:inline-block;background:var(--peach);color:var(--rose);font-size:.85rem;padding:4px 12px;border-radius:20px;margin-bottom:10px}
   .price .amt{font-size:3rem;color:var(--rose);font-weight:bold;margin:0}
-  .price ul{padding-left:20px;margin:14px 0 24px}
+  .pack-count{display:block;margin:4px 0 0;font-size:1.45rem;line-height:1.25;color:var(--deep);font-weight:bold}
+  .price ul{padding-left:20px;margin:14px 0 8px}
+  .double-up{display:block;margin:12px 0 0;color:var(--rose);font-weight:bold;text-decoration:none}
+  .double-up-note{display:block;margin-top:2px;font-weight:normal;font-size:.98rem;color:var(--deep);text-decoration:underline;text-underline-offset:3px}
+  button .double-up-note{text-decoration:none}
+  #pack-60{scroll-margin-top:18px}
+  .double-up-line{display:block;margin-top:12px;font-weight:bold;color:var(--rose)}
+  .price > .btn{margin-top:18px}
+  .print-home{display:block;margin:16px 0 0;font-weight:bold;color:var(--deep)}
+  button.price .print-home{margin-top:12px}
   .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-  .card{background:#fff;border-radius:18px;padding:26px;box-shadow:0 6px 20px rgba(90,21,48,.06)}
+  .card{background:#fff;border-radius:18px;padding:26px;box-shadow:0 6px 20px rgba(46,43,44,.06)}
   .card h3{margin:0 0 8px;color:var(--rose);font-size:1.2rem}
   .card p{margin:0}
   .quote{font-style:italic;color:var(--deep)}
-  .alt{background:#fff}
+  .alt{background:var(--cream)}
   .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;text-align:center}
-  .trust .card{background:var(--blush)}
+  .trust .card{background:#fff}
   .big{font-size:1.15rem;color:var(--deep);font-weight:bold}
   .cta{background:linear-gradient(160deg,var(--rose),var(--deep));color:#fff;text-align:center}
   .cta h2{color:#fff}
-  .cta .btn{background:#fff;color:var(--rose)}
-  footer{text-align:center;padding:28px 0;font-size:.9rem;color:#7a5a66}
+  .cta .btn{background:#FAF5EE;color:var(--rose)}
+  footer{text-align:center;padding:28px 0;font-size:.9rem;color:var(--muted)}
   #start{scroll-margin-top:8px;padding:0 0 72px;background:var(--blush)}
   .cta-intro{background:linear-gradient(160deg,var(--rose),var(--deep));color:#fff;text-align:center;padding:64px 0 48px}
   .cta-intro h2{color:#fff}
-  .cta-intro .lead{color:#ffe4ea}
+  .cta-intro .lead{color:#F6EFE6}
   button.btn{border:none;cursor:pointer}
-  button.btn.ghost{background:#fff;color:var(--rose);border:2px solid var(--rose);box-shadow:none}
-  .cta-intro button.btn{background:#fff;color:var(--rose)}
+  button.btn.ghost{background:#FAF5EE;color:var(--rose);border:2px solid var(--rose);box-shadow:none}
+  .cta-intro button.btn{background:#FAF5EE;color:var(--rose)}
   button.example-mini{padding:10px 18px;font-size:1rem}
   .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;z-index:4;background:var(--blush);padding:14px 0}
-  .panel{background:#fff;border-radius:22px;padding:28px 22px;box-shadow:0 10px 30px rgba(90,21,48,.08);margin-top:8px}
+  .panel{background:#fff;border-radius:22px;padding:28px 22px;box-shadow:0 10px 30px rgba(46,43,44,.08);margin-top:8px}
   .step-status{text-align:center;color:var(--rose);font-weight:bold;margin:8px 0}
   .progress{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 14px}
-  .progress button{font-family:inherit;color:var(--deep);background:#fff;border:2px solid var(--peach);border-radius:999px;padding:8px 12px;min-height:44px;cursor:pointer}
-  .progress button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+  .progress button{font-family:inherit;color:var(--deep);background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 12px;min-height:44px;cursor:pointer}
+  .progress button.on{background:var(--rose);color:#FAF5EE;border-color:var(--rose)}
   .panel h3{color:var(--deep);margin:0 0 8px;text-align:left;scroll-margin-top:180px}
-  .mode-bg .pttl,.mode-bg .pwho,.mode-bg .pbody,.mode-bg .pcat,.mode-bg .pfoot,.mode-bg .pro,.mode-bg .prh{color:#fff}
+  .mode-bg .pttl,.mode-bg .pwho,.mode-bg .pbody,.mode-bg .pcat,.mode-bg .pfoot,.mode-bg .pro,.mode-bg .prh{color:#FAF5EE}
   .group-title{color:var(--rose);margin:22px 0 8px;font-size:1.25rem}
-  .hint{color:#7a5a66;margin-top:0}
-  .encourage{margin:2px 0 14px;padding:10px 14px;background:var(--blush);border-left:3px solid var(--gold);border-radius:10px;color:var(--deep);font-style:italic}
-  .memory-prompt{display:block;margin-top:4px;font-weight:normal;font-style:italic;color:#7a5a66;font-size:.92rem;line-height:1.45}
-  .opt{color:#7a5a66;font-weight:normal;font-size:.9rem}
+  .hint{color:var(--muted);margin-top:0}
+  .encourage{margin:2px 0 14px;padding:10px 14px;background:var(--blush);border-left:3px solid var(--rose-mid);border-radius:10px;color:var(--deep);font-style:italic}
+  .memory-prompt{display:block;margin-top:4px;font-weight:normal;font-style:italic;color:var(--muted);font-size:.92rem;line-height:1.45}
+  .opt{color:var(--muted);font-weight:normal;font-size:.9rem}
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .field{margin:0 0 16px}
   .field .qlabel, .field label, .like-cap{display:block;font-weight:bold;color:var(--deep);margin-bottom:6px}
-  .field input[type="text"], .field input[type="email"], .field input[type="date"], .field textarea{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--peach);background:#fff;font:inherit;color:var(--ink)}
+  .field input[type="text"], .field input[type="email"], .field input[type="date"], .field textarea{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;font:inherit;color:var(--ink)}
   .email-save{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
   .email-save input{flex:1 1 220px;min-width:0}
   button.email-restore{padding:10px 16px;font-size:.95rem;box-shadow:none}
-  .save-status{margin:8px 0 0;color:#7a5a66;font-size:.92rem;min-height:1.2em}
+  .save-status{margin:8px 0 0;color:var(--muted);font-size:.92rem;min-height:1.2em}
   .save-status:empty{display:none}
   .field textarea{min-height:72px;resize:vertical}
-  .answer-box{border:2px solid var(--peach);border-radius:12px;background:#fff;padding:4px 8px 8px}
+  .answer-box{border:2px solid var(--line);border-radius:12px;background:#fff;padding:4px 8px 8px}
   .field .answer-box input[type="text"], .field .answer-box textarea{border:none;background:transparent;padding:8px 6px;border-radius:8px}
-  .mic-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:2px 4px 0;padding-top:8px;border-top:1px solid var(--peach)}
-  .mic-btn{width:64px;height:64px;min-width:64px;min-height:64px;padding:0;border:3px solid var(--gold);border-radius:50%;background:var(--rose);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(176,48,90,.35);flex:0 0 auto}
+  .mic-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:2px 4px 0;padding-top:8px;border-top:1px solid var(--line)}
+  .mic-btn{width:64px;height:64px;min-width:64px;min-height:64px;padding:0;border:3px solid var(--rose-mid);border-radius:50%;background:var(--rose);color:#FAF5EE;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(158,58,79,.32);flex:0 0 auto}
   .mic-btn svg{width:34px;height:34px;display:block;fill:currentColor}
-  .mic-btn.listening{background:var(--gold);color:var(--deep);border-color:var(--rose);animation:mic-pulse 1.1s ease-in-out infinite}
-  @keyframes mic-pulse{0%{box-shadow:0 0 0 0 rgba(217,164,65,.75)}70%{box-shadow:0 0 0 12px rgba(217,164,65,0)}100%{box-shadow:0 0 0 0 rgba(217,164,65,0)}}
-  .mic-copy{flex:1 1 auto;min-width:0;font-weight:normal;color:#7a5a66;font-size:.78rem;line-height:1.35;cursor:pointer}
+  .mic-btn.listening{background:#FAF5EE;color:var(--deep);border-color:var(--rose);animation:mic-pulse 1.1s ease-in-out infinite}
+  @keyframes mic-pulse{0%{box-shadow:0 0 0 0 rgba(158,58,79,.45)}70%{box-shadow:0 0 0 12px rgba(158,58,79,0)}100%{box-shadow:0 0 0 0 rgba(158,58,79,0)}}
+  .mic-copy{flex:1 1 auto;min-width:0;font-weight:normal;color:var(--muted);font-size:.78rem;line-height:1.35;cursor:pointer}
   .mic-line{display:block}
   .mic-note{margin:6px 4px 0;color:var(--deep);font-size:.82rem}
   .mic-note:empty{display:none}
   @media (prefers-reduced-motion: reduce){.mic-btn.listening{animation:none}.met-years{transition:none}}
-  ::placeholder{color:#b08996}
-  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  ::placeholder{color:#A39A96}
+  :focus-visible{outline:3px solid var(--rose);outline-offset:2px}
   button.price{font-family:inherit;text-align:left;width:100%;cursor:pointer;color:inherit;display:block}
   button.price .amt{display:block}
   .tier-lines{display:block;margin-top:12px;line-height:1.7}
-  .extra{font-weight:bold;color:var(--deep);background:#fff4d8;border:2px solid var(--gold);border-radius:999px;padding:1px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .extra{font-weight:bold;color:var(--deep);background:#FAF5EE;border:2px solid var(--rose);border-radius:999px;padding:1px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
   .tier-selected{color:var(--deep);font-weight:bold}
   .pronouns, .nums, .choice-row{display:flex;flex-wrap:wrap;gap:8px}
-  .choice, .num-btn{font-family:inherit;min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--peach);background:#fff;color:var(--rose);cursor:pointer}
+  .choice, .num-btn{font-family:inherit;min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--rose);cursor:pointer}
   .choice{padding:8px 14px;border-radius:999px;color:var(--deep)}
-  .choice[aria-pressed="true"], .num-btn[aria-pressed="true"]{background:var(--rose);color:#fff;border-color:var(--rose)}
+  .choice[aria-pressed="true"], .num-btn[aria-pressed="true"]{background:var(--rose);color:#FAF5EE;border-color:var(--rose)}
   .pref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:0 0 8px}
-  .pref-tile{font-family:inherit;text-align:left;min-height:64px;padding:12px 14px;border-radius:16px;border:2px solid var(--peach);background:#fff;color:var(--deep);cursor:pointer;line-height:1.35}
-  .pref-tile[aria-pressed="true"]{background:var(--rose);color:#fff;border-color:var(--rose)}
-  .write-on{margin-top:12px;min-height:148px;border-radius:12px;background-color:#fffdf8;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,rgba(90,21,48,.2) 28px);background-position:0 14px;border:2px dashed rgba(90,21,48,.35)}
-  .mode-bg .write-on{background-color:#fff8ee;border-color:rgba(255,255,255,.9);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .mode-ink .write-on{background-color:#fff;border:1.5px dashed var(--rose)}
-  .role-note{margin:0 0 14px;padding:12px 14px;background:#fff4d8;border:2px solid var(--gold);border-radius:14px;color:var(--deep);font-weight:bold}
+  .pref-tile{font-family:inherit;text-align:left;min-height:64px;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--deep);cursor:pointer;line-height:1.35}
+  .pref-tile[aria-pressed="true"]{background:var(--rose);color:#FAF5EE;border-color:var(--rose)}
+  .write-on{margin-top:12px;min-height:148px;border-radius:12px;background-color:#FAF5EE;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,rgba(158,58,79,.22) 28px);background-position:0 14px;border:2px dashed rgba(158,58,79,.4)}
+  .mode-bg .write-on{background-color:#F6EFE6;border-color:rgba(250,245,238,.92);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mode-ink .write-on{background-color:#FAF5EE;border:1.5px dashed var(--rose)}
+  .role-note{margin:0 0 14px;padding:12px 14px;background:#FAF5EE;border:2px solid var(--rose);border-radius:14px;color:var(--deep);font-weight:bold}
   .role-layer{color:var(--rose);margin:16px 0 8px;font-size:1.05rem}
   .role-tiles .choice{white-space:normal;text-align:center;line-height:1.25;height:auto;max-width:100%}
-  .partner-builder{margin:8px 0 22px;padding:16px 14px 8px;border:2px solid var(--peach);border-radius:18px;background:linear-gradient(180deg,#fff,#fff7f8)}
+  .partner-builder{margin:8px 0 22px;padding:16px 14px 8px;border:2px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#fff,#FAF5EE)}
   .met-years{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
   .met-years.open{grid-template-rows:1fr;margin-top:8px}
   .met-years-inner{overflow:hidden}
   .seed-list{display:flex;flex-direction:column;gap:10px;margin:0 0 8px}
-  .seed{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:2px solid var(--peach);border-radius:14px;background:#fff;cursor:pointer;min-height:44px}
+  .seed{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;min-height:44px}
   .seed:has(input:checked){border-color:var(--rose);background:var(--blush)}
   .seed input{width:22px;height:22px;margin-top:2px;accent-color:var(--rose);flex:0 0 auto}
   .seed span{flex:1;line-height:1.4}
   .role-ask{margin:0 0 4px;font-weight:bold;color:var(--deep)}
-  fieldset.rank-set, .pair{border:2px solid var(--peach);border-radius:16px;margin:0 0 16px;padding:12px 14px}
+  fieldset.rank-set, .pair{border:2px solid var(--line);border-radius:16px;margin:0 0 16px;padding:12px 14px}
   legend{color:var(--deep);font-weight:bold;padding:0 6px}
-  .rank-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--peach)}
+  .rank-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
   .rank-row:last-child{border-bottom:none}
   .slot{width:44px;height:44px;border-radius:12px;background:var(--peach);color:var(--deep);display:flex;align-items:center;justify-content:center;font-weight:bold}
   .pair h4{margin:0 0 8px;color:var(--rose);font-size:1rem}
@@ -128,9 +137,17 @@
   .toggles{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px}
   .sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
   .sheet-label{grid-column:1 / -1;margin:10px 0 0;color:var(--deep)}
-  .pcard{border-radius:16px;padding:16px 16px 12px;min-height:200px;display:flex;flex-direction:column;position:relative;box-shadow:0 8px 24px rgba(90,21,48,.12)}
-  .mode-bg .pcard{color:#fff;background:linear-gradient(155deg,var(--c1),var(--c2));border:2px solid var(--gold);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .mode-ink .pcard{color:var(--deep);background:#fff;border:1px solid var(--peach);border-top:8px solid var(--rose)}
+  .pcard{border-radius:16px;padding:16px 16px 12px;min-height:200px;display:flex;flex-direction:column;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 8px 24px rgba(46,43,44,.12)}
+  .pcard::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.34;background-image:linear-gradient(180deg,rgba(250,245,238,.2),transparent 32%),repeating-linear-gradient(0deg,rgba(46,43,44,.045) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(246,239,230,.08) 0 1px,transparent 1px 4px);mix-blend-mode:multiply}
+  .pcard > *{position:relative;z-index:1}
+  .mode-bg .pcard{color:#FAF5EE;background:linear-gradient(180deg,rgba(250,245,238,.1),transparent 36%),linear-gradient(155deg,var(--c1),var(--c2));border:1.5px solid rgba(246,239,230,.82);box-shadow:inset 0 0 0 4px rgba(246,239,230,.16),0 8px 24px rgba(46,43,44,.12);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mode-bg .pcard::before{opacity:.22;mix-blend-mode:soft-light;background-image:repeating-linear-gradient(0deg,rgba(250,245,238,.55) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(46,43,44,.08) 0 1px,transparent 1px 5px)}
+  .mode-bg .pcard[data-kind="role"]{box-shadow:inset 0 0 0 5px rgba(250,245,238,.24),0 8px 24px rgba(46,43,44,.12)}
+  .mode-bg .pcard[data-kind="spicy"]{border-color:#F6EFE6;box-shadow:inset 0 0 0 3px rgba(246,239,230,.4),0 8px 24px rgba(46,43,44,.12)}
+  .mode-ink .pcard{color:var(--ink);background-color:#FAF5EE;background-image:linear-gradient(180deg,rgba(255,255,255,.65),transparent 34%),repeating-linear-gradient(0deg,rgba(46,43,44,.035) 0 1px,transparent 1px 3px);border:1px solid rgba(158,58,79,.3);border-top:8px solid var(--rose)}
+  .mode-ink .pcard::before{opacity:.2}
+  .mode-ink .pcard[data-kind="role"]{border-top-color:var(--rose)}
+  .mode-ink .pcard[data-kind="spicy"]{border-top-color:var(--rose-deep)}
   .ptop{display:flex;justify-content:space-between;align-items:center;gap:8px}
   .pcat{font-size:.72rem;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
   .pnum{font-size:.78rem;font-weight:bold;border-radius:99px;padding:2px 8px}
@@ -138,7 +155,8 @@
   .mode-ink .pnum,.mode-ink .pcat,.mode-ink .pttl{color:var(--rose)}
   .mode-ink .pnum{border:1.5px solid var(--rose)}
   .pwho{margin:8px 0 0;font-weight:bold}
-  .pttl{margin:4px 0 8px;font-size:1.25rem;line-height:1.2;border-bottom:1px solid rgba(217,164,65,.75);padding-bottom:6px}
+  .pttl{margin:4px 0 8px;font-size:1.25rem;line-height:1.2;font-weight:bold;letter-spacing:.01em;border-bottom:1px solid rgba(246,239,230,.7);padding-bottom:6px}
+  .mode-ink .pttl{border-bottom-color:rgba(158,58,79,.35)}
   .pbody{margin:0;flex:1;line-height:1.45;overflow-wrap:anywhere}
   .pfoot{margin:10px 0 0;padding-top:8px;border-top:1px solid currentColor;font-size:.78rem;text-align:center}
   .prank{width:100%}
@@ -150,29 +168,29 @@
   .pro{text-align:center;font-size:.92rem;line-height:1.25;overflow-wrap:anywhere}
   .mode-bg .prn,.mode-bg .pk{background:rgba(255,255,255,.9);color:var(--deep)}
   .mode-ink .prn,.mode-ink .pk{border:1.5px solid var(--rose);color:var(--rose);background:transparent}
-  .badge{display:inline-block;margin-left:6px;background:var(--gold);color:var(--deep);border-radius:99px;padding:1px 8px;letter-spacing:0;text-transform:none;font-size:.72rem}
-  .demo-pay{margin-top:26px;background:var(--blush);border:2px dashed var(--gold);border-radius:22px;padding:26px 18px;text-align:center}
+  .badge{display:inline-block;margin-left:6px;background:#FAF5EE;color:var(--deep);border-radius:99px;padding:1px 8px;letter-spacing:0;text-transform:none;font-size:.72rem}
+  .demo-pay{margin-top:26px;background:var(--blush);border:2px dashed var(--rose);border-radius:22px;padding:26px 18px;text-align:center}
   .demo-pay h3{color:var(--deep);margin:6px 0 8px}
   .demo-kicker{letter-spacing:.08em;text-transform:uppercase;color:var(--rose);font-size:.85rem;margin:0}
   .print-only{display:none}
-  #showcase{background:radial-gradient(circle at 12% 0%,#ffe4ea 0,transparent 46%),radial-gradient(circle at 92% 100%,#fff1d6 0,transparent 42%),linear-gradient(180deg,#fff,#fff7f8)}
+  #showcase{background:radial-gradient(circle at 12% 0%,rgba(158,58,79,.1) 0,transparent 46%),radial-gradient(circle at 92% 100%,rgba(246,239,230,.95) 0,transparent 42%),linear-gradient(180deg,#FAF5EE,#F6EFE6)}
   .showcase-toggle{justify-content:center;margin:0 0 18px}
   .showcase-toggle .choice{font-size:1.05rem;padding:12px 18px;min-height:48px}
   .showcase-pills{display:flex;gap:8px;justify-content:flex-start;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .showcase-pills::-webkit-scrollbar{display:none}
-  .showcase-pills button{font-family:inherit;color:var(--deep);background:#fff;border:2px solid var(--peach);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
-  .showcase-pills button[aria-selected="true"]{background:var(--rose);color:#fff;border-color:var(--rose)}
+  .showcase-pills button{font-family:inherit;color:var(--deep);background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+  .showcase-pills button[aria-selected="true"]{background:var(--rose);color:#FAF5EE;border-color:var(--rose)}
   .showcase-frame{display:flex;align-items:center;justify-content:center;gap:16px}
-  .showcase-nav{width:48px;height:48px;min-width:48px;border-radius:50%;border:2px solid var(--rose);background:#fff;color:var(--rose);font:inherit;font-size:1.8rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(176,48,90,.16);padding:0 0 3px;flex:0 0 auto}
-  .showcase-nav:hover{background:var(--rose);color:#fff}
-  .showcase-view{width:min(440px,calc(100% - 128px));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:28px;background:linear-gradient(180deg,rgba(255,243,246,.65),rgba(255,244,216,.45));box-shadow:inset 0 0 0 1px rgba(217,164,65,.35)}
+  .showcase-nav{width:48px;height:48px;min-width:48px;border-radius:50%;border:2px solid var(--rose);background:#FAF5EE;color:var(--rose);font:inherit;font-size:1.8rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(158,58,79,.16);padding:0 0 3px;flex:0 0 auto}
+  .showcase-nav:hover{background:var(--rose);color:#FAF5EE}
+  .showcase-view{width:min(440px,calc(100% - 128px));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:28px;background:linear-gradient(180deg,rgba(250,245,238,.92),rgba(246,239,230,.78));box-shadow:inset 0 0 0 1px rgba(158,58,79,.24)}
   .showcase-view::-webkit-scrollbar{display:none}
   .showcase-track{display:flex;align-items:stretch}
   .showcase-slide{flex:0 0 100%;scroll-snap-align:center;display:flex;justify-content:center;padding:22px 16px 26px}
   #showcase .pcard{width:min(400px,100%);min-height:340px;padding:24px 22px 16px}
   #showcase .pttl{font-size:1.45rem}
   #showcase .pbody{font-size:1.05rem}
-  .showcase-status{text-align:center;color:#7a5a66;margin:12px 0 0;min-height:1.4em}
+  .showcase-status{text-align:center;color:var(--muted);margin:12px 0 0;min-height:1.4em}
   @media (min-width:840px){
     .showcase-pills{justify-content:center;flex-wrap:wrap;overflow:visible}
   }
@@ -196,9 +214,9 @@
   .checkout-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
   button.btn.slim{padding:8px 16px;font-size:.9rem;box-shadow:none}
   .test-code-row{margin:18px 0 0;text-align:center}
-  .test-code-link{background:none;border:0;padding:0;margin:0;color:#9a7a84;font-family:Georgia,"Times New Roman",serif;font-size:.78rem;line-height:1.4;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+  .test-code-link{background:none;border:0;padding:0;margin:0;color:var(--muted);font-family:Georgia,"Times New Roman",serif;font-size:.78rem;line-height:1.4;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
   .test-code-panel{margin:8px auto 0;max-width:440px;text-align:left}
-  .test-code-panel .field label{font-size:.72rem;letter-spacing:.08em;text-transform:lowercase;color:#9a7a84;font-weight:normal}
+  .test-code-panel .field label{font-size:.72rem;letter-spacing:.08em;text-transform:lowercase;color:var(--muted);font-weight:normal}
   .test-code-error{color:var(--rose);font-size:.82rem;margin:8px 0 0}
   .test-code-error:empty{display:none}
   body.secure-open{overflow:hidden}
@@ -211,16 +229,16 @@
   .secure-head{display:flex;align-items:center;gap:12px;padding:22px 56px 8px 24px}
   .secure-lock{width:42px;height:42px;border-radius:12px;background:#f6f9fc;color:#0a2540;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
   .secure-kicker{margin:0;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#697386;font-weight:600}
-  .secure-badge{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;background:#fff4d8;color:#6e4a16;letter-spacing:.04em}
+  .secure-badge{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;background:#FAF5EE;color:#4E1625;letter-spacing:.04em}
   .secure-head h2{margin:2px 0 0;font-size:1.45rem;line-height:1.2;color:#0a2540;font-weight:600;letter-spacing:-.02em}
   .secure-cols{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:stretch}
   .secure-summary{background:#f6f9fc;padding:8px 24px 26px;border-right:1px solid #e6ebf1}
   .secure-pay{padding:8px 24px 26px}
   .secure-summary h3,.secure-pay h3{margin:8px 0 12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#697386;font-weight:700}
   .secure-product{margin:0;padding:14px 14px;background:#fff;border:1px solid #e6ebf1;border-radius:12px;color:#0a2540;font-weight:600;font-size:1.02rem}
-  .secure-upgrade-note{margin:12px 0 0;color:#5a1530;font-weight:600;font-size:.95rem}
-  .secure-upgrade{width:100%;margin-top:8px;padding:12px 14px;border-radius:12px;border:1.5px dashed #d9a441;background:#fff;color:#5a1530;font:inherit;font-weight:600;text-align:left;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center}
-  .secure-upgrade[aria-pressed="true"]{background:#fff4d8;border-style:solid}
+  .secure-upgrade-note{margin:12px 0 0;color:#4E1625;font-weight:600;font-size:.95rem}
+  .secure-upgrade{width:100%;margin-top:8px;padding:12px 14px;border-radius:12px;border:1.5px dashed #9E3A4F;background:#fff;color:#4E1625;font:inherit;font-weight:600;text-align:left;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center}
+  .secure-upgrade[aria-pressed="true"]{background:#FAF5EE;border-style:solid;border-color:#7D273C}
   .secure-upgrade-state:empty{display:none}
   .secure-upgrade[hidden],.secure-upgrade-note[hidden],.secure-upgrade-hint[hidden]{display:none}
   .secure-upgrade-hint{margin:8px 0 0;color:#697386;font-size:.85rem}
@@ -232,7 +250,7 @@
   .secure-apply:hover{background:#13355a}
   .secure-msg{margin:8px 0 0;font-size:.88rem}
   .secure-msg:empty{display:none}
-  .secure-msg.bad{color:#b0305a}
+  .secure-msg.bad{color:#9E3A4F}
   .secure-msg.ok{color:#0e6245}
   .secure-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:18px 0 0;padding-top:14px;border-top:1px solid #e0e6eb;color:#0a2540;font-weight:600}
   .secure-total strong{font-size:1.08rem;text-align:right}
@@ -262,6 +280,7 @@
     .pcard{break-inside:avoid;page-break-inside:avoid;box-shadow:none !important;min-height:0}
     .write-on{min-height:46mm !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .mode-bg .pcard,
+    .mode-bg .pcard::before,
     .mode-bg .pcard *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
   .print-tip{margin:4px 0 14px;font-size:.95rem}
@@ -272,8 +291,8 @@
 
 <div class="hero"><div class="wrap">
   <div class="hearts">&hearts; &hearts; &hearts;</div>
-  <h1>Over 60 personalised printable cards for $40</h1>
-  <p>Fun, romantic, get-to-know-you love connection cards made just for the two of you, from your own answers. Laugh, remember, dream and connect.</p>
+  <h1>Couples love cards made from your story, not a generic deck.</h1>
+  <p>Personalised printable card decks that you can also review on your phone as a card deck. Made just for the two of you, from your own answers. Laugh, remember, dream and connect.</p>
   <a class="btn" href="#checkout">Create my cards</a>
 </div></div>
 
@@ -298,46 +317,46 @@
       <div class="showcase-view" id="showcase-view" tabindex="0" aria-roledescription="carousel" aria-label="Example printable cards">
         <div class="showcase-track mode-bg" id="showcase-track">
           <div class="showcase-slide is-on" id="showcase-slide-0" role="tabpanel" aria-labelledby="showcase-tab-0">
-            <article class="pcard" data-kind="regular" data-showcase="past" style="--c1:#b0305a;--c2:#5a1530">
+            <article class="pcard" data-kind="regular" data-showcase="past" style="--c1:#9E3A4F;--c2:#7D273C">
               <div class="ptop"><span class="pcat">Past</span><span class="pnum">1</span></div>
               <h3 class="pttl">How You Met</h3>
-              <p class="pbody">Mia remembers it like this: &ldquo;We ducked into a caf&eacute; out of the rain, and he kept the last window table for me.&rdquo; Liam, what do you remember most about that day?</p>
+              <p class="pbody">Ada remembers it like this: &ldquo;We ducked into a caf&eacute; out of the rain, and he kept the last window table for me.&rdquo; Craig, what do you remember most about that day?</p>
             </article>
           </div>
           <div class="showcase-slide" id="showcase-slide-1" role="tabpanel" aria-labelledby="showcase-tab-1">
-            <article class="pcard" data-kind="regular" data-showcase="present" style="--c1:#7a2044;--c2:#b0305a">
+            <article class="pcard" data-kind="regular" data-showcase="present" style="--c1:#7D273C;--c2:#9E3A4F">
               <div class="ptop"><span class="pcat">Present</span><span class="pnum">2</span></div>
               <h3 class="pttl">Special and Loved</h3>
-              <p class="pbody">Mia shares this: &ldquo;When the day has been long, he makes tea the way I like it and just sits with me.&rdquo; Liam, what do you love most about that? Tell each other one small thing that made you smile today.</p>
+              <p class="pbody">Ada shares this: &ldquo;When the day has been long, he makes tea the way I like it and just sits with me.&rdquo; Craig, what do you love most about that? Tell each other one small thing that made you smile today.</p>
             </article>
           </div>
           <div class="showcase-slide" id="showcase-slide-2" role="tabpanel" aria-labelledby="showcase-tab-2">
-            <article class="pcard" data-kind="regular" data-showcase="future" style="--c1:#6e4a16;--c2:#5a1530">
+            <article class="pcard" data-kind="regular" data-showcase="future" style="--c1:#6E2235;--c2:#9E3A4F">
               <div class="ptop"><span class="pcat">Future</span><span class="pnum">3</span></div>
               <h3 class="pttl">Still Us at 80</h3>
-              <p class="pbody">Mia pictures this: &ldquo;We&rsquo;re on the verandah at 80, still laughing about that rainy caf&eacute;.&rdquo; Where are you, and what are you laughing about?</p>
+              <p class="pbody">Ada pictures this: &ldquo;We&rsquo;re on the verandah at 80, still laughing about that rainy caf&eacute;.&rdquo; Where are you, and what are you laughing about?</p>
             </article>
           </div>
           <div class="showcase-slide" id="showcase-slide-3" role="tabpanel" aria-labelledby="showcase-tab-3">
-            <article class="pcard" data-kind="regular" data-showcase="date" style="--c1:#b0305a;--c2:#6e4a16">
+            <article class="pcard" data-kind="regular" data-showcase="date" style="--c1:#9E3A4F;--c2:#6E2235">
               <div class="ptop"><span class="pcat">Date Night</span><span class="pnum">4</span></div>
               <h3 class="pttl">Your Perfect Date Night</h3>
-              <p class="pbody">Mia suggests this: &ldquo;A golden-hour picnic, with the little treat we always share.&rdquo; Mia, Liam, which would you love to do first, and what would you add?</p>
+              <p class="pbody">Ada suggests this: &ldquo;A late-afternoon picnic, with the little treat we always share.&rdquo; Ada, Craig, which would you love to do first, and what would you add?</p>
             </article>
           </div>
           <div class="showcase-slide" id="showcase-slide-4" role="tabpanel" aria-labelledby="showcase-tab-4">
-            <article class="pcard" data-kind="role" data-showcase="role" style="--c1:#5a1530;--c2:#b0305a">
+            <article class="pcard" data-kind="role" data-showcase="role" style="--c1:#9E3A4F;--c2:#7D273C">
               <div class="ptop"><span class="pcat">Role Play</span><span class="pnum">5</span></div>
               <h3 class="pttl">Role Play 1</h3>
-              <p class="pbody">Mia and Liam spot each other across a quiet bar and introduce themselves with names they have never shared. Mia says, &ldquo;Come sit with me.&rdquo; They take the next step together.</p>
+              <p class="pbody">Ada and Craig spot each other across a quiet bar and introduce themselves with names they have never shared. Ada says, &ldquo;Come sit with me.&rdquo; They take the next step together.</p>
             </article>
           </div>
           <div class="showcase-slide" id="showcase-slide-5" role="tabpanel" aria-labelledby="showcase-tab-5">
-            <article class="pcard" data-kind="spicy" data-showcase="spicy" style="--c1:#3d1020;--c2:#7a2044">
+            <article class="pcard" data-kind="spicy" data-showcase="spicy" style="--c1:#7D273C;--c2:#6E2235">
               <div class="ptop"><span class="pcat">Spicy Thoughts</span><span class="pnum">6</span></div>
               <h3 class="pttl">A Setting for Two</h3>
-              <p class="pbody">A setting for a spicy moment together: a quiet evening in, lights low and phones away. What would you both add to make it special?</p>
-              <p class="pfoot">For privacy, we only use the first letter of your name.</p>
+              <p class="pbody">A setting for a spicy moment together for A &amp; C: a quiet evening in, lights low and phones away. What would you both add to make it special?</p>
+              <p class="pfoot">For privacy, we only use the first letter of your names.</p>
             </article>
           </div>
         </div>
@@ -352,24 +371,25 @@
   <h2>Simple pricing</h2>
   <p class="lead">Answer a few fun questions, and we turn them into a deck that is all about you.</p>
   <div class="prices">
-    <div class="price">
-      <span class="tag">Your deck</span>
+    <div class="price" id="pack-40">
       <p class="amt">$40</p>
+      <p class="pack-count">Over 60 cards</p>
       <ul>
-        <li>Over 60 personalised printable cards.</li>
         <li>Including 15 Role Play cards.</li>
         <li>Plus over 24 Spicy Thoughts bonus cards.</li>
       </ul>
+      <a class="double-up" href="#pack-60">Double up for only an extra $20<span class="double-up-note">Double the love, over 120 cards</span></a>
       <a class="btn" href="#checkout" data-tier="40">Choose $40</a>
+      <p class="print-home">Print at home</p>
     </div>
-    <div class="price best">
+    <div class="price best" id="pack-60">
       <span class="tag">Double the love</span>
       <p class="amt">$60</p>
       <ul>
         <li>Over 120 personalised printable cards.</li>
         <li>Including <strong class="extra">15 extra Role Play cards (30 total)</strong>.</li>
         <li>Plus <strong class="extra">an extra 24 Spicy Thoughts bonus cards</strong>.</li>
-        <li>Double the love for an extra $20.</li>
+        <li>Double up for only an extra $20.</li>
       </ul>
       <a class="btn" href="#checkout" data-tier="60">Choose $60</a>
     </div>
@@ -382,7 +402,7 @@
   <div class="features">
     <div class="card"><h3>One-sided, full colour</h3><p>Beautiful coloured printable cards, ready to print at home.</p></div>
     <div class="card"><h3>Print with or without background</h3><p>Choose a full-colour background, or a lighter version that saves ink.</p></div>
-    <div class="card"><h3>Personalised with your names where it matters and moments from your life.</h3><p>Cards show both your first names, so every card feels like it was written for you.</p></div>
+    <div class="card"><h3>Your names and your moments</h3><p>Cards show both your first names, so every card feels like it was written for you.</p></div>
     <div class="card"><h3>Role Play cards</h3><p>The $40 deck includes 15 Role Play cards. The $60 Double the love deck includes 15 extra Role Play cards (30 total). Each one is a short scene for the two of you, using your names and the ideas you share.</p></div>
     <div class="card"><h3>Spicy Thoughts bonus cards</h3><p>For privacy, these cards use only the first letter of your names. <span class="quote">"Get as naughty as you like, it's your cards."</span></p></div>
     <div class="card"><h3>A conversation, not a verdict</h3><p>Cards never speak for your partner. Your answers become ideas with an open question for you both.</p></div>
@@ -393,9 +413,9 @@
   <h2>Easy, private and quick</h2>
   <div class="trust" style="margin-top:30px">
     <div class="card"><p class="big">Your answers are never used for ads or anything else. We don't want your data.</p></div>
-    <div class="card"><p class="big">Your deck is ready in less than 10 minutes</p></div>
+    <div class="card"><p class="big">Your deck is ready in less than 10 minutes.</p></div>
     <div class="card"><p class="big">Pay securely with Stripe</p><p>Cards, Apple Pay and Google Pay.</p></div>
-    <div class="card"><p class="big">You can cancel before generation</p><p>Because every deck is made just for you, there are no change-of-mind refunds once your cards are generated.</p></div>
+    <div class="card"><p class="big">You can cancel before generation</p><p>Because every deck is made just for the two of you, there are no change-of-mind refunds once your cards are generated.</p></div>
   </div>
 </div></section>
 
@@ -412,14 +432,17 @@
         <h3>Choose your deck</h3>
         <div class="two-col">
           <button type="button" class="price tier-pick best" data-action="tier" data-tier-pick="40" aria-pressed="true">
-            <span class="tag">Your deck</span>
             <span class="amt">$40</span>
-            <span class="tier-lines">Over 60 personalised printable cards.<br>Including 15 Role Play cards.<br>Plus over 24 Spicy Thoughts bonus cards.</span>
+            <span class="pack-count">Over 60 cards</span>
+            <span class="tier-lines">Including 15 Role Play cards.<br>Plus over 24 Spicy Thoughts bonus cards.</span>
+            <span class="double-up-line">Double up for only an extra $20</span>
+            <span class="double-up-note">Double the love, over 120 cards</span>
+            <span class="print-home">Print at home</span>
           </button>
           <button type="button" class="price tier-pick" data-action="tier" data-tier-pick="60" aria-pressed="false">
             <span class="tag">Double the love</span>
             <span class="amt">$60</span>
-            <span class="tier-lines">Over 120 personalised printable cards.<br>Including <strong class="extra">15 extra Role Play cards (30 total)</strong>.<br>Plus <strong class="extra">an extra 24 Spicy Thoughts bonus cards</strong>.<br>Double the love for an extra $20.</span>
+            <span class="tier-lines">Over 120 personalised printable cards.<br>Including <strong class="extra">15 extra Role Play cards (30 total)</strong>.<br>Plus <strong class="extra">an extra 24 Spicy Thoughts bonus cards</strong>.<br>Double up for only an extra $20.</span>
           </button>
         </div>
         <p id="checkout-tier-selected" class="tier-selected">The $40 deck is selected.</p>
@@ -451,7 +474,7 @@
   <div id="checkout-open" class="wrap" hidden>
     <div class="panel">
       <p id="checkout-open-tier" class="tier-selected">Your deck is unlocked.</p>
-      <p class="hint">Your questions are open below. Answers stay in this browser, and they save with your email.</p>
+      <p class="hint">Your questions are open below. Your answers stay in this browser, and they save with your email.</p>
       <a class="btn" href="#start">Continue my cards</a>
     </div>
   </div>
@@ -474,7 +497,7 @@
       <section class="secure-summary" aria-labelledby="secure-summary-title">
         <h3 id="secure-summary-title">Order summary</h3>
         <p id="secure-product" class="secure-product">Couples Love Cards — Your deck ($40 AUD)</p>
-        <p id="secure-upgrade-note" class="secure-upgrade-note" hidden>Double the love for an extra $20.</p>
+        <p id="secure-upgrade-note" class="secure-upgrade-note" hidden>Double up for only an extra $20.</p>
         <button type="button" id="secure-upgrade" class="secure-upgrade" data-action="secure-upgrade" aria-pressed="false" hidden>
           <span>Upgrade to Double the love (+$20 AUD)</span>
           <span class="secure-upgrade-state" id="secure-upgrade-state"></span>
@@ -517,7 +540,7 @@
   </div>
   <div class="wrap" id="builder">
     <div class="tools no-print">
-      <button type="button" class="btn ghost example-mini" data-action="clear">Use our own answers</button>
+      <button type="button" class="btn ghost example-mini" data-action="clear">Clear and use our own answers</button>
     </div>
     <p id="step-status" class="step-status no-print"></p>
     <nav class="progress no-print" aria-label="Questionnaire sections">
@@ -581,14 +604,17 @@
       <h4 class="group-title">Choose your deck</h4>
       <div class="two-col">
         <button type="button" class="price tier-pick best" data-action="tier" data-tier-pick="40" aria-pressed="true">
-          <span class="tag">Your deck</span>
           <span class="amt">$40</span>
-          <span class="tier-lines">Over 60 personalised printable cards.<br>Including 15 Role Play cards.<br>Plus over 24 Spicy Thoughts bonus cards.</span>
+          <span class="pack-count">Over 60 cards</span>
+          <span class="tier-lines">Including 15 Role Play cards.<br>Plus over 24 Spicy Thoughts bonus cards.</span>
+          <span class="double-up-line">Double up for only an extra $20</span>
+          <span class="double-up-note">Double the love, over 120 cards</span>
+          <span class="print-home">Print at home</span>
         </button>
         <button type="button" class="price tier-pick" data-action="tier" data-tier-pick="60" aria-pressed="false">
           <span class="tag">Double the love</span>
           <span class="amt">$60</span>
-          <span class="tier-lines">Over 120 personalised printable cards.<br>Including <strong class="extra">15 extra Role Play cards (30 total)</strong>.<br>Plus <strong class="extra">an extra 24 Spicy Thoughts bonus cards</strong>.<br>Double the love for an extra $20.</span>
+          <span class="tier-lines">Over 120 personalised printable cards.<br>Including <strong class="extra">15 extra Role Play cards (30 total)</strong>.<br>Plus <strong class="extra">an extra 24 Spicy Thoughts bonus cards</strong>.<br>Double up for only an extra $20.</span>
         </button>
       </div>
       <p id="tier-selected" class="tier-selected">The $40 deck is selected.</p>
@@ -634,7 +660,7 @@
     <div class="qstep panel" data-panel="4" hidden>
       <h3 tabindex="-1">Spicy Thoughts</h3>
       <p class="quote">"Get as naughty as you like, it's your cards."</p>
-      <p class="hint">For privacy, we only use the first letter of your name. You can choose to answer these. Every question is optional. Leave one blank and a warm, playful card is used instead. Your answers become a suggested scenario and an open question for you both, never a statement about one of you. There are 26 optional prompts. The $40 deck turns them into over 24 Spicy Thoughts bonus cards. The $60 deck adds an extra 24 Spicy Thoughts bonus cards, with no repeats.</p>
+      <p class="hint">For privacy, we only use the first letter of your names. You can choose to answer these. Every question is optional. Leave one blank, and a warm, playful card is used instead. Your answers become a suggested scenario and an open question for you both, never a statement about one of you. There are 26 optional prompts. The $40 deck turns them into over 24 Spicy Thoughts bonus cards. The $60 deck adds an extra 24 Spicy Thoughts bonus cards, with no repeats.</p>
       <div id="spicy-fields"></div>
       <div class="nav">
         <button type="button" class="btn ghost" data-action="back">Back</button>
@@ -693,16 +719,16 @@
 (function () {
   var LABELS = ["Names & Tier", "Your Story", "Love Languages", "Role Play", "Spicy Thoughts", "Preview & Print"];
   var TONE = {
-    past: ["#b0305a", "#5a1530"],
-    present: ["#7a2044", "#b0305a"],
-    future: ["#6e4a16", "#5a1530"],
-    date: ["#b0305a", "#6e4a16"],
-    rank: ["#b0305a", "#6e2040"],
-    role: ["#5a1530", "#b0305a"],
-    spicy: ["#3d1020", "#7a2044"],
-    travel: ["#7a2044", "#5a1530"],
-    deep: ["#3d1020", "#5a1530"],
-    grow: ["#6e4a16", "#b0305a"]
+    past: ["#9E3A4F", "#7D273C"],
+    present: ["#7D273C", "#9E3A4F"],
+    future: ["#6E2235", "#9E3A4F"],
+    date: ["#9E3A4F", "#6E2235"],
+    rank: ["#7D273C", "#6E2235"],
+    role: ["#9E3A4F", "#7D273C"],
+    spicy: ["#7D273C", "#6E2235"],
+    travel: ["#7D273C", "#4E1625"],
+    deep: ["#6E2235", "#7D273C"],
+    grow: ["#9E3A4F", "#4E1625"]
   };
   var SIGN_RANGES = [
     [101, 119, "Capricorn"], [120, 218, "Aquarius"], [219, 320, "Pisces"], [321, 419, "Aries"],
@@ -737,8 +763,8 @@
     { group: "Present", id: "hobbiesPartner", label: "What do you think <span class=\"nm-partner\">your partner</span> loves to do for fun?", ph: "Your best guess" },
     { group: "Present", id: "togetherFun", label: "What do you and <span class=\"nm-partner\">your partner</span> love doing together?", ph: "A favourite day or evening" },
     { group: "Present", id: "feelLoved", label: "What does <span class=\"nm-partner\">your partner</span> do that makes you feel loved?", ph: "A recent time, and what it meant to you" },
-    { group: "Date night", id: "foodYou", label: "What are your favourite food, drink and treat?", ph: "The ones you would love to share" },
-    { group: "Date night", id: "foodPartner", label: "What do you think are <span class=\"nm-partner\">your partner</span>'s favourite food, drink and treat?", ph: "Your best guess" },
+    { group: "Date night", id: "foodYou", label: "What's your favourite food, drink and treat?", ph: "The food, drink and treat you would love to share" },
+    { group: "Date night", id: "foodPartner", label: "What do you think is <span class=\"nm-partner\">your partner</span>'s favourite food, drink and treat?", ph: "Your best guess" },
     { group: "Date night", id: "dateYou", label: "How would you plan a perfect date night or anniversary with <span class=\"nm-partner\">your partner</span>?", ph: "Where you would go, and how the evening feels" },
     { group: "Date night", id: "datePartner", label: "What kind of date night do you think <span class=\"nm-partner\">your partner</span> would love to plan?", ph: "Your best guess" },
     { group: "Future", id: "travelYou", label: "If you could go anywhere together, where would you love to go, and why?", ph: "A place, and what draws you" },
@@ -822,7 +848,7 @@
     { group: "Everyday moments", id: "rp12", q: "You sneak away together from a noisy dinner party" },
     { group: "Everyday moments", id: "rp15", q: "You get caught in a sudden downpour without an umbrella" },
     { group: "Everyday moments", id: "rp18", q: "You recreate your very first date from scratch" },
-    { group: "Travel", id: "rp19", q: "You sitting next to someone on a six hour flight internationally to an exotic place. How do you get to know each other on the plane?" },
+    { group: "Travel", id: "rp19", q: "You sit next to each other on a six-hour flight to somewhere new. How do you get to know each other on the plane?" },
     { group: "Travel", id: "rp20", q: "You take a spontaneous weekend road trip with no map" },
     { group: "Travel", id: "rp23", q: "You miss the last ferry on an island getaway" },
     { group: "At-home", id: "rp24", q: "You wake up in a cabin in the mountains with snow outside" },
@@ -1067,14 +1093,14 @@
     role += "</div></div>";
     role += partnerBuilder("you");
     role += partnerBuilder("partner");
-    role += '<p class="role-note">You can click on as many as you want</p>';
+    role += '<p class="role-note">Tick as many scenes as you like.</p>';
     var roleGroup = "";
     ROLE.forEach(function (item) {
       if (item.group !== roleGroup) {
         if (roleGroup) role += "</div>";
         roleGroup = item.group;
         role += '<h4 class="group-title">' + esc(roleGroup) + "</h4>";
-        role += '<p class="role-ask">Is this something that you\'re interested in?</p>';
+        role += '<p class="role-ask">Is this something you\'re interested in?</p>';
         role += '<p class="hint">Tick the ones you\'d like us to build a role play around.</p>';
         role += '<div class="seed-list">';
       }
@@ -1228,7 +1254,7 @@
       btn.classList.toggle("best", on);
     });
     var line = state.tier === "60"
-      ? "The $60 deck is selected. You can double your cards for an extra $20."
+      ? "The $60 Double the love deck is selected. Double up for only an extra $20."
       : "The $40 deck is selected.";
     ["tier-selected", "checkout-tier-selected"].forEach(function (id) {
       var selected = document.getElementById(id);
@@ -1263,7 +1289,7 @@
     if (banner && on) {
       banner.textContent = state.tier === "60"
         ? "The $60 Double the love deck is unlocked. Continue with your questions below."
-        : "The $40 Your deck is unlocked. Continue with your questions below.";
+        : "Your $40 deck is unlocked. Continue with your questions below.";
     }
   }
   function paintAll() {
@@ -1291,7 +1317,7 @@
 
   var MIC_LINE_TYPE = "You can choose to either type your words or record.";
   var MIC_LINE_RECORD = "Click here to record. We can transcribe your words.";
-  var MIC_LINE_NOTE = "Please note, your recordings will be deleted as soon as it's transcribed, for all of this account.";
+  var MIC_LINE_NOTE = "Please note, your recording is deleted as soon as it's transcribed.";
   var MIC_UNSUPPORTED = "Voice recording isn't supported in this browser \u2014 you can type your answer instead";
   var MIC_BLOCKED = "Microphone access was blocked \u2014 allow mic access or type your answer";
   var MIC_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"></path></svg>';
@@ -2030,7 +2056,7 @@
       n += 1;
     }
     seen[plain] = true;
-    var foot = "For privacy, we only use the first letter of your name.";
+    var foot = "For privacy, we only use the first letter of your names.";
     addCard(cards, {
       kind: "spicy",
       cat: "Spicy Thoughts",
@@ -2045,7 +2071,7 @@
     var plain = item.prompt;
     if (seen[plain]) plain = item.prompt + " What else would you both add?";
     seen[plain] = true;
-    var foot = "For privacy, we only use the first letter of your name.";
+    var foot = "For privacy, we only use the first letter of your names.";
     cards.push({
       kind: "spicy",
       cat: "Spicy Thoughts",
@@ -2147,7 +2173,7 @@
     return "They are " + joinList(bits) + ".";
   }
   function sceneAction(item) {
-    if (item.id === "rp19") return "sit next to each other on a six hour flight internationally to an exotic place and get to know each other on the plane";
+    if (item.id === "rp19") return "sit next to each other on a six-hour flight to somewhere new and get to know each other on the plane";
     return promptToScene(item.q);
   }
   function selectedSeeds() {
@@ -2635,8 +2661,8 @@
     var blurb = document.getElementById("preview-blurb");
     if (blurb) {
       blurb.textContent = state.tier === "60"
-        ? "A live preview of cards written from these answers, for the $60 deck. You can double your cards for an extra $20, with 15 extra Role Play cards (30 total), an extra 24 Spicy Thoughts bonus cards, and a deeper set of conversation cards in this preview."
-        : "A live preview of cards written from these answers, for the $40 deck, including 15 Role Play cards and over 24 Spicy Thoughts bonus cards. You can double your cards for an extra $20.";
+        ? "A live preview of cards written from these answers, for the $60 Double the love deck, over 120 cards. Double up for only an extra $20, with 15 extra Role Play cards (30 total), an extra 24 Spicy Thoughts bonus cards, and a deeper set of conversation cards in this preview."
+        : "A live preview of cards written from these answers, for the $40 deck, including 15 Role Play cards and over 24 Spicy Thoughts bonus cards. Double up for only an extra $20.";
     }
     var n = 0;
     var html = buildCards().map(function (card) {
@@ -2786,17 +2812,23 @@
     var tone = TONE[card.tone] || TONE.past;
     var ink = mode === "ink";
     var bottom = top - h;
-    var fill = ink ? [1, 1, 1] : hexRgb(tone[0]);
-    var stroke = ink ? hexRgb("#b0305a") : hexRgb("#d9a441");
-    var titleColor = ink ? hexRgb("#b0305a") : [1, 1, 1];
-    var bodyColor = ink ? hexRgb("#5a1530") : [1, 1, 1];
+    var fill = ink ? hexRgb("#FAF5EE") : hexRgb(tone[0]);
+    var stroke = ink ? hexRgb("#9E3A4F") : hexRgb("#F6EFE6");
+    var titleColor = ink ? hexRgb("#9E3A4F") : hexRgb("#FAF5EE");
+    var bodyColor = ink ? hexRgb("#2E2B2C") : hexRgb("#FAF5EE");
     stream.push(rgbOp(fill, "rg"));
     stream.push(pdfNum(x) + " " + pdfNum(bottom) + " " + pdfNum(w) + " " + pdfNum(h) + " re f\n");
     stream.push(rgbOp(stroke, "RG"));
     stream.push("1.2 w\n");
     stream.push(pdfNum(x) + " " + pdfNum(bottom) + " " + pdfNum(w) + " " + pdfNum(h) + " re S\n");
+    if (!ink) {
+      stream.push(rgbOp(hexRgb("#F6EFE6"), "RG"));
+      stream.push("0.6 w\n");
+      stream.push(pdfNum(x + 3) + " " + pdfNum(bottom + 3) + " " + pdfNum(w - 6) + " " + pdfNum(h - 6) + " re S\n");
+    }
     if (ink) {
-      stream.push(rgbOp(hexRgb("#b0305a"), "rg"));
+      var bar = card.kind === "spicy" ? "#6E2235" : "#9E3A4F";
+      stream.push(rgbOp(hexRgb(bar), "rg"));
       stream.push(pdfNum(x) + " " + pdfNum(top - 6) + " " + pdfNum(w) + " 6 re f\n");
     }
     var inner = w - 16;
@@ -2839,7 +2871,7 @@
       var item = cards[i];
       if (item.label) {
         ensure(16);
-        stream.push(pdfText(item.label, margin, y - 12, 11, hexRgb("#5a1530"), true));
+        stream.push(pdfText(item.label, margin, y - 12, 11, hexRgb("#4E1625"), true));
         y -= 18;
         i += 1;
         continue;
