@@ -210,8 +210,10 @@
     #card-sheet{display:grid !important;grid-template-columns:1fr 1fr !important;gap:5mm !important}
     .pcard{break-inside:avoid;page-break-inside:avoid;box-shadow:none !important;min-height:0}
     .write-on{min-height:46mm !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .mode-bg .pcard{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .mode-bg .pcard,
+    .mode-bg .pcard *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
+  .print-tip{margin:4px 0 14px;font-size:.95rem}
 </style>
 </head>
 <body>
@@ -247,7 +249,6 @@
           <div class="showcase-slide is-on" id="showcase-slide-0" role="tabpanel" aria-labelledby="showcase-tab-0">
             <article class="pcard" data-kind="regular" data-showcase="past" style="--c1:#b0305a;--c2:#5a1530">
               <div class="ptop"><span class="pcat">Past</span><span class="pnum">1</span></div>
-              <p class="pwho">Mia &amp; Liam</p>
               <h3 class="pttl">How You Met</h3>
               <p class="pbody">Mia remembers it like this: &ldquo;We ducked into a caf&eacute; out of the rain, and he kept the last window table for me.&rdquo; Liam, what do you remember most about that day?</p>
             </article>
@@ -255,7 +256,6 @@
           <div class="showcase-slide" id="showcase-slide-1" role="tabpanel" aria-labelledby="showcase-tab-1">
             <article class="pcard" data-kind="regular" data-showcase="present" style="--c1:#7a2044;--c2:#b0305a">
               <div class="ptop"><span class="pcat">Present</span><span class="pnum">2</span></div>
-              <p class="pwho">Mia &amp; Liam</p>
               <h3 class="pttl">Special and Loved</h3>
               <p class="pbody">Mia shares this: &ldquo;When the day has been long, he makes tea the way I like it and just sits with me.&rdquo; Liam, what do you love most about that? Tell each other one small thing that made you smile today.</p>
             </article>
@@ -263,7 +263,6 @@
           <div class="showcase-slide" id="showcase-slide-2" role="tabpanel" aria-labelledby="showcase-tab-2">
             <article class="pcard" data-kind="regular" data-showcase="future" style="--c1:#6e4a16;--c2:#5a1530">
               <div class="ptop"><span class="pcat">Future</span><span class="pnum">3</span></div>
-              <p class="pwho">Mia &amp; Liam</p>
               <h3 class="pttl">Still Us at 80</h3>
               <p class="pbody">Mia pictures this: &ldquo;We&rsquo;re on the verandah at 80, still laughing about that rainy caf&eacute;.&rdquo; Where are you, and what are you laughing about?</p>
             </article>
@@ -271,7 +270,6 @@
           <div class="showcase-slide" id="showcase-slide-3" role="tabpanel" aria-labelledby="showcase-tab-3">
             <article class="pcard" data-kind="regular" data-showcase="date" style="--c1:#b0305a;--c2:#6e4a16">
               <div class="ptop"><span class="pcat">Date Night</span><span class="pnum">4</span></div>
-              <p class="pwho">Mia &amp; Liam</p>
               <h3 class="pttl">Your Perfect Date Night</h3>
               <p class="pbody">Mia suggests this: &ldquo;A golden-hour picnic, with the little treat we always share.&rdquo; Mia, Liam, which would you love to do first, and what would you add?</p>
             </article>
@@ -546,11 +544,16 @@
       <div class="no-print">
         <h3 tabindex="-1">Preview &amp; Print</h3>
         <p id="preview-blurb" class="hint"></p>
-        <div class="toggles">
-          <button type="button" class="choice" data-action="print-mode" data-mode="bg" aria-pressed="true">Print with background</button>
-          <button type="button" class="choice" data-action="print-mode" data-mode="ink" aria-pressed="false">Print without background</button>
-          <button type="button" class="btn" data-action="print">Print my cards</button>
+        <div class="toggles" role="group" aria-label="Preview style">
+          <button type="button" class="choice" data-action="preview-mode" data-mode="bg" aria-pressed="true">With coloured background</button>
+          <button type="button" class="choice" data-action="preview-mode" data-mode="ink" aria-pressed="false">Without background (ink-saving)</button>
         </div>
+        <div class="toggles">
+          <button type="button" class="btn" data-action="print-mode" data-mode="bg">Print with background</button>
+          <button type="button" class="btn" data-action="print-mode" data-mode="ink">Print without background</button>
+          <button type="button" class="btn" data-action="download-pdf">Download PDF</button>
+        </div>
+        <p class="hint print-tip">No printer connected? Click Print with background or Print without background and pick Save as PDF — or use Download PDF.</p>
       </div>
       <div id="card-sheet" class="sheet mode-bg" aria-live="polite"></div>
       <div class="demo-pay no-print">
@@ -1166,7 +1169,7 @@
     var sheet = document.getElementById("card-sheet");
     sheet.classList.toggle("mode-bg", state.mode === "bg");
     sheet.classList.toggle("mode-ink", state.mode === "ink");
-    document.querySelectorAll('[data-action="print-mode"]').forEach(function (btn) {
+    document.querySelectorAll('[data-action="preview-mode"]').forEach(function (btn) {
       btn.setAttribute("aria-pressed", btn.getAttribute("data-mode") === state.mode ? "true" : "false");
     });
   }
@@ -1827,8 +1830,18 @@
     return esc(name) + " is " + art + " " + esc(sign) + " \u2014 " + esc(SIGN_LINE[sign]);
   }
 
-  function addCard(list, kind, cat, title, body, tone, who, foot, deeper) {
-    list.push({ kind: kind, cat: cat, title: title, body: body, tone: tone, who: who, foot: foot || "", deeper: !!deeper });
+  function addCard(list, card) {
+    list.push({
+      kind: card.kind || "regular",
+      cat: card.cat,
+      title: card.title,
+      body: card.body || "",
+      tone: card.tone || "past",
+      foot: card.foot || "",
+      deeper: !!card.deeper,
+      plain: card.plain || "",
+      table: card.table || null
+    });
   }
   function stripCardEmail(text) {
     var t = String(text || "");
@@ -1838,38 +1851,50 @@
     }
     return t.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/ig, "").replace(/\s{2,}/g, " ").replace(/\s+([,.;!?])/g, "$1").trim();
   }
-  function spicyCardText(item) {
+  function spicyPlainText(item) {
     if (item.tmpl) {
-      var raw = stripCardEmail(tidy(toInitials(val(item.id))));
-      if (raw) return item.tmpl(esc(raw));
-      return esc(item.fallback);
+      var raw = stripCardEmail(tidy(toInitials(coupleVoice(val(item.id) || "")))).replace(/[.?!…]+$/, "");
+      if (raw) return item.tmpl(raw);
+      return item.fallback || "";
     }
-    return esc(item.body);
+    return stripCardEmail(item.body || "");
   }
   function addSpicyCard(cards, item, seen) {
-    var body = spicyCardText(item);
-    if (seen[body] && item.fallback) body = esc(item.fallback);
+    var plain = spicyPlainText(item);
+    if (seen[plain] && item.fallback) plain = item.fallback;
     var n = 2;
-    while (seen[body] && n < 8) {
-      var base = item.fallback ? esc(item.fallback) : body;
-      body = base.replace(/\?$/, "") + " — and what else would you both add (" + n + ")?";
+    while (seen[plain] && n < 8) {
+      var base = item.fallback || plain;
+      plain = String(base).replace(/\?$/, "") + " — and what else would you both add (" + n + ")?";
       n += 1;
     }
-    seen[body] = true;
-    addCard(cards, "spicy", "Spicy Thoughts", item.title, body, "spicy", "initials", "For privacy, we only use the first letter of your name.");
+    seen[plain] = true;
+    var foot = "For privacy, we only use the first letter of your name.";
+    addCard(cards, {
+      kind: "spicy",
+      cat: "Spicy Thoughts",
+      title: item.title,
+      body: esc(plain),
+      tone: "spicy",
+      foot: esc(foot),
+      plain: plain + "\n" + foot
+    });
   }
   function addBlankSpicyCard(cards, item, seen) {
-    var body = esc(item.prompt);
-    if (seen[body]) body = esc(item.prompt) + " What else would you both add?";
-    seen[body] = true;
+    var plain = item.prompt;
+    if (seen[plain]) plain = item.prompt + " What else would you both add?";
+    seen[plain] = true;
+    var foot = "For privacy, we only use the first letter of your name.";
     cards.push({
       kind: "spicy",
       cat: "Spicy Thoughts",
       title: item.title,
-      body: body,
+      body: esc(plain),
       tone: "spicy",
-      who: "initials",
-      foot: "For privacy, we only use the first letter of your name.",
+      foot: esc(foot),
+      plain: plain + "\n" + foot,
+      deeper: false,
+      table: null,
       writeOn: true
     });
   }
@@ -2066,11 +2091,242 @@
     return action + metText + spotText + fakeText + noteText;
   }
 
+  function tidyAnswer(s) {
+    return String(s || "").trim().replace(/\s+/g, " ");
+  }
+  function cap(s) {
+    s = String(s || "");
+    if (!s) return "";
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function leadName(n) {
+    n = String(n || "");
+    if (!n) return n;
+    return n.charAt(0).toUpperCase() + n.slice(1);
+  }
+  function shownYou() {
+    return tidyAnswer(val("you")) || "you";
+  }
+  function shownPartner() {
+    return tidyAnswer(val("partner")) || "your partner";
+  }
+  function coupleVoice(raw) {
+    var s = tidyAnswer(raw).replace(/\u2019/g, "'");
+    if (!s) return "";
+    function swap(re, up, low) {
+      s = s.replace(re, function (m) {
+        return m.charAt(0) === m.charAt(0).toUpperCase() ? up : low;
+      });
+    }
+    swap(/\b[Ww]e're\b/g, "You're", "you're");
+    swap(/\b[Ww]e've\b/g, "You've", "you've");
+    swap(/\b[Ww]e'll\b/g, "You'll", "you'll");
+    swap(/\b[Ww]e'd\b/g, "You'd", "you'd");
+    swap(/\b[Ww]e\b/g, "You", "you");
+    swap(/\b[Oo]urs\b/g, "Yours", "yours");
+    swap(/\b[Oo]ur\b/g, "Your", "your");
+    s = s.replace(/\bjust us\b/gi, "just the two of you");
+    swap(/\b[Uu]s\b/g, "You", "you");
+    return s;
+  }
+  function prose(raw) {
+    var s = coupleVoice(raw);
+    if (!s) return "";
+    s = cap(s);
+    if (!/[.?!…]$/.test(s)) s += ".";
+    return s;
+  }
+  function isShort(raw) {
+    var s = tidyAnswer(raw);
+    if (!s || s.length > 40) return false;
+    if (/[.!?]/.test(s.replace(/[.?!…]+$/, ""))) return false;
+    return s.split(/\s+/).length <= 6;
+  }
+  function properPlace(raw) {
+    var s = tidyAnswer(raw);
+    if (!s) return "";
+    var re = /\b(?:in|at)\s+([A-Z][\w'’.-]*(?:\s+[A-Z][\w'’.-]*){0,2})/g;
+    var skip = { January: 1, February: 1, March: 1, April: 1, May: 1, June: 1, July: 1, August: 1, September: 1, October: 1, November: 1, December: 1, Monday: 1, Tuesday: 1, Wednesday: 1, Thursday: 1, Friday: 1, Saturday: 1, Sunday: 1, The: 1, A: 1, We: 1, You: 1, He: 1, She: 1, They: 1, His: 1, Her: 1, Our: 1, My: 1 };
+    var found = "";
+    var m;
+    while ((m = re.exec(s))) {
+      var place = m[1];
+      if (skip[place.split(/\s+/)[0]]) continue;
+      found = place;
+    }
+    return found;
+  }
+  var GRAFT_SMALL = { a: 1, an: 1, the: 1, we: 1, i: 1, he: 1, she: 1, they: 1, my: 1, our: 1, it: 1, then: 1, and: 1, to: 1, in: 1, on: 1, at: 1, just: 1, when: 1, after: 1, before: 1 };
+  function graftBody(raw, keepCap) {
+    var s = coupleVoice(raw).replace(/[.?!…]+$/, "").trim();
+    if (!s) return "";
+    var first = s.split(" ")[0];
+    if (GRAFT_SMALL[first.toLowerCase()]) return first.toLowerCase() + s.slice(first.length);
+    if (keepCap) return s;
+    return s.charAt(0).toLowerCase() + s.slice(1);
+  }
+  function castAnswer(name, raw, verb, keepCap) {
+    var s = coupleVoice(raw).replace(/[.?!…]+$/, "").trim();
+    if (!s) return "";
+    var m = s.match(/^(He|She|They)\b\s+([\s\S]+)$/i);
+    if (m && m[2]) return name + " " + m[2].charAt(0).toLowerCase() + m[2].slice(1);
+    if (/^I\b/.test(s)) return name + " puts it this way: " + cap(s);
+    return name + " " + verb + " " + graftBody(s, keepCap);
+  }
+  function pairedStory(aRaw, bRaw, yName, pName, aVerb, bVerb, partnerFirst, keepCap) {
+    var a = tidyAnswer(aRaw), b = tidyAnswer(bRaw);
+    var aLine = a ? castAnswer(yName, a, aVerb, keepCap) : "";
+    var bLine = b ? castAnswer(pName, b, bVerb, keepCap) : "";
+    if (aLine && bLine) {
+      if (partnerFirst) return bLine + ", and " + aLine + ".";
+      return aLine + ", and " + bLine + ".";
+    }
+    return (aLine || bLine) + ".";
+  }
+  function defaultInvites(hasA, hasB, yName, pName, partnerFirst) {
+    var first, second;
+    if (hasA && !hasB) { first = yName; second = pName; }
+    else if (hasB && !hasA) { first = pName; second = yName; }
+    else if (partnerFirst) { first = pName; second = yName; }
+    else { first = yName; second = pName; }
+    return leadName(first) + ", go first \u2014 would you like to do that, including " + second + "? " + leadName(second) + ", your turn \u2014 what would you add?";
+  }
+  function hobbyInvites(hasA, hasB, yName, pName, partnerFirst) {
+    var first, second;
+    if (hasA && !hasB) { first = yName; second = pName; }
+    else if (hasB && !hasA) { first = pName; second = yName; }
+    else if (partnerFirst) { first = pName; second = yName; }
+    else { first = yName; second = pName; }
+    return leadName(first) + ", what hobby would you like to try with " + second + "? " + leadName(second) + ", what hobby would you like to try with " + first + "?";
+  }
+  function pairedCard(aRaw, bRaw, yName, pName, opts) {
+    if (!tidyAnswer(aRaw) && !tidyAnswer(bRaw)) return opts.empty;
+    var story = pairedStory(aRaw, bRaw, yName, pName, opts.aVerb, opts.bVerb, !!opts.partnerFirst && !!tidyAnswer(aRaw) && !!tidyAnswer(bRaw), !!opts.keepCap);
+    var ask = (opts.invites || defaultInvites)(!!tidyAnswer(aRaw), !!tidyAnswer(bRaw), yName, pName, !!opts.partnerFirst);
+    return story + " " + ask;
+  }
+  function withFollow(answer, follow, empty) {
+    if (!tidyAnswer(answer)) return empty;
+    return prose(answer) + " " + follow;
+  }
+  function openMeet(meet) {
+    if (!tidyAnswer(meet)) return "How did you first meet, and what do you each remember most about that day?";
+    return prose(meet) + " What was the first thing you noticed about each other?";
+  }
+  function digMeet(meet, noticed) {
+    if (!tidyAnswer(meet) && !tidyAnswer(noticed)) return "How did you first meet, and what do you each love most about how you began?";
+    var bits = [];
+    if (tidyAnswer(meet)) bits.push(prose(meet));
+    if (tidyAnswer(noticed)) {
+      var noticedProse = prose(noticed);
+      if (!/^You\b/.test(noticedProse)) noticedProse = "You also noticed this: " + noticedProse.charAt(0).toLowerCase() + noticedProse.slice(1);
+      bits.push(noticedProse);
+    }
+    var place = properPlace(meet);
+    var follow = place
+      ? "When you first met in " + place + ", what did you each love about how you began?"
+      : "What did you each love about how you began?";
+    return bits.join(" ") + " " + follow;
+  }
+  function jokeText(joke, yName, pName) {
+    if (!tidyAnswer(joke)) return "What's an inside joke, nickname or saying only the two of you get?";
+    if (isShort(joke)) {
+      var shown = coupleVoice(joke).replace(/^["'\u201C\u201D\u2018\u2019]+|["'\u201C\u201D\u2018\u2019]+$/g, "").replace(/[.?!…]+$/, "");
+      return leadName(yName) + ", you call " + pName + " \u201C" + shown + "\u201D \u2014 how did that nickname start, and what's the funniest time it slipped out in public?";
+    }
+    return prose(joke) + " How did that start, and when do you still say it?";
+  }
+  function lovedText(answer, pName) {
+    if (!tidyAnswer(answer)) return "What does your partner do that makes you feel loved?";
+    return prose(answer) + " " + leadName(pName) + ", what do you love most about that?";
+  }
+  function describeText(a, b, yName, pName) {
+    if (!tidyAnswer(a) && !tidyAnswer(b)) return "How would you describe each other in three to six warm words?";
+    var bits = [];
+    var self = state.pronounYou === "he" ? "himself" : state.pronounYou === "she" ? "herself" : "themself";
+    if (tidyAnswer(a)) bits.push(leadName(yName) + " describes " + self + " like this: " + prose(a));
+    if (tidyAnswer(b)) bits.push(leadName(pName) + " comes across like this: " + prose(b));
+    return bits.join(" ") + " " + defaultInvites(!!tidyAnswer(a), !!tidyAnswer(b), yName, pName, false);
+  }
+  function at80Deep(at80, goal) {
+    if (!tidyAnswer(at80) && !tidyAnswer(goal)) return "What stories do you want to be telling at 80?";
+    var bits = [];
+    if (tidyAnswer(at80)) bits.push(prose(at80));
+    if (tidyAnswer(goal)) bits.push(prose(goal));
+    return bits.join(" ") + " What stories do you want to be telling?";
+  }
+  function wildText(answer, yName, pName) {
+    var lines = ["What's the boldest adventure you'd love to take together?"];
+    if (tidyAnswer(answer)) lines.push(prose(answer));
+    lines.push(leadName(pName) + ", you go first \u2014 where would you like to take " + yName + "?");
+    lines.push(leadName(yName) + ", your turn \u2014 where would you take " + pName + "?");
+    return lines.join(" ");
+  }
+  function rankNum(group, i) {
+    var g = state.ranks[group] || {};
+    var v = g[i];
+    if (v == null) v = g[String(i)];
+    return v ? String(v) : "";
+  }
+  function rankRows(options, groupA, groupB) {
+    var rows = [];
+    var i;
+    for (i = 0; i < options.length; i++) {
+      var a = rankNum(groupA, i);
+      var b = rankNum(groupB, i);
+      if (!a && !b) continue;
+      rows.push([a || "\u2013", options[i], b || "\u2013"]);
+    }
+    return rows;
+  }
+  function togetherPlain(blend, yName, pName) {
+    var bits = [];
+    if (blend.careerYou) bits.push(yName + " as " + blend.careerYou);
+    if (blend.careerPartner) bits.push(pName + " as " + blend.careerPartner);
+    if (blend.money) bits.push(pName + " doing " + blend.money + " for money");
+    if (!bits.length) return "";
+    return "Together they take the next step, " + joinList(bits) + ".";
+  }
+  function roleBody(item, answer, index, yName, pName, blend) {
+    var lead = index % 2 === 0 ? yName + " and " + pName : pName + " and " + yName;
+    var scene = promptToScene(item.q);
+    var cast = castClause(blend);
+    var line = cap(lead + " " + scene);
+    if (cast) line += ", " + cast;
+    if (!/[.?!]$/.test(line)) line += ".";
+    if (tidyAnswer(answer)) {
+      var said = tidyAnswer(answer);
+      if (!/[.?!…]$/.test(said)) said += ".";
+      var speaker = index % 2 === 0 ? yName : pName;
+      line += " " + leadName(speaker) + " says, \u201C" + said + "\u201D";
+    } else {
+      line += " How would you play this scene?";
+    }
+    var step = togetherPlain(blend, yName, pName);
+    if (step) line += " " + step;
+    return line;
+  }
+  function pushText(list, opts) {
+    addCard(list, {
+      kind: opts.kind || "regular",
+      cat: opts.cat,
+      title: opts.title,
+      body: esc(opts.text || ""),
+      tone: opts.tone || "past",
+      foot: opts.foot ? esc(opts.foot) : "",
+      deeper: !!opts.deeper,
+      plain: (opts.text || "") + (opts.foot ? "\n" + opts.foot : ""),
+      table: opts.table || null
+    });
+  }
+  function signSentence(name, sign) {
+    var art = (sign === "Aries" || sign === "Aquarius") ? "an" : "a";
+    return name + " is " + art + " " + sign + " \u2014 " + SIGN_LINE[sign];
+  }
+
   function buildCards() {
-    var y = you();
-    var p = partner();
-    var ye = esc(y);
-    var pe = esc(p);
+    var yName = shownYou();
+    var pName = shownPartner();
     var cards = [];
     var meet = val("meet"), together = val("together"), noticed = val("noticed");
     var memories = val("memories"), joke = val("joke"), storyTell = val("storyTell");
@@ -2085,117 +2341,97 @@
     var friends = val("friends");
 
     addLabel(cards, "Your cards");
-    addCard(cards, "regular", "Past", "How You Met",
-      meet ? ye + " remembers it like this: " + quote(meet) + " " + pe + ", what do you remember most about that day?"
-        : ye + " and " + pe + ", how did you first meet? What do you each remember most about that day?",
-      "past", "names");
-    addCard(cards, "regular", "Past", "Getting Together",
-      together ? ye + " remembers it like this: " + quote(together) + " " + pe + ", what do you remember about that moment?"
-        : ye + " and " + pe + ", when did you first get together, and what do you each remember?",
-      "past", "names");
-    addCard(cards, "regular", "Past", "The First Thing You Noticed",
-      noticed ? ye + " remembers noticing this: " + quote(noticed) + " " + pe + ", what do you remember noticing first?"
-        : ye + " and " + pe + ", what was the first thing you noticed about each other?",
-      "past", "names");
-    addCard(cards, "regular", "Past", "Favourite Memories",
-      memories ? ye + " recommends this one: " + quote(memories) + " " + pe + ", what do you remember about it? Then add a favourite of your own."
-        : ye + " and " + pe + ", which favourite memories would you love to walk through together?",
-      "past", "names");
-    addCard(cards, "regular", "Past", "Inside Jokes and Nicknames",
-      joke ? ye + " says: " + quote(joke) + " " + pe + ", where did your favourite saying come from? When do you two use it?"
-        : ye + " and " + pe + ", what's an inside joke or nickname only you two get?",
-      "past", "names");
-    addCard(cards, "regular", "Past", "A Story You Love Telling",
-      storyTell ? ye + " loves telling this: " + quote(storyTell) + " " + pe + ", tell it your way, from the very beginning."
-        : ye + " and " + pe + ", what's a story about the two of you that you love telling?",
-      "past", "names");
-    addCard(cards, "regular", "Present", "Describe Your Partner",
-      (describeYou || describePartner)
-        ? ye + (describePartner ? " describes " + pe + " as " + quote(describePartner) : " has a picture of " + pe) + (describeYou ? ", and wonders if " + pe + " may see " + ye + " as " + quote(describeYou) : "") + ". " + pe + ", what would you add about yourself?"
-        : ye + " and " + pe + ", how would you describe each other in three warm words?",
-      "present", "names");
-    addCard(cards, "regular", "Present", "Your Hobbies",
-      bothOrOpen(hobbiesYou, hobbiesPartner,
-        ye + (hobbiesYou ? " loves this: " + quote(hobbiesYou) + ". " : "") + (hobbiesPartner ? ye + " thinks " + pe + " may love this: " + quote(hobbiesPartner) + ". " : "") + ye + ", " + pe + ", what would you love to try together one day?",
-        ye + " and " + pe + ", what would you love to try together one day?"),
-      "present", "names");
-    addCard(cards, "regular", "Present", "What You Love Doing Together",
-      togetherFun ? ye + " loves this: " + quote(togetherFun) + " " + pe + ", what's your favourite part? How would you make the next one extra special?"
-        : ye + " and " + pe + ", what do you love doing together, and how would you make the next time extra special?",
-      "present", "names");
-    addCard(cards, "regular", "Present", "Special and Loved",
-      feelLoved ? ye + " shares this: " + quote(feelLoved) + " " + pe + ", what do you love most about that? Tell each other one small thing that made you smile today."
-        : ye + " and " + pe + ", what does the other do that makes you feel loved?",
-      "present", "names");
-    addCard(cards, "regular", "Present", "Favourite Food, Drink and Treat",
-      bothOrOpen(foodYou, foodPartner,
-        (foodYou ? ye + " may love this: " + quote(foodYou) + ". " : "") + (foodPartner ? ye + " thinks " + pe + " may love this: " + quote(foodPartner) + ". " : "") + pe + ", what's the treat you'd love to share this week?",
-        ye + " and " + pe + ", what food, drink and treat would you love to share?"),
-      "present", "names");
-    addCard(cards, "regular", "Date Night", "Your Perfect Date Night",
-      bothOrOpen(dateYou, datePartner,
-        (dateYou ? ye + " suggests this: " + quote(dateYou) + ". " : "") + (datePartner ? ye + " thinks " + pe + " may plan this: " + quote(datePartner) + ". " : "") + ye + ", " + pe + ", which would you love to do first, and what would you add?",
-        ye + " and " + pe + ", how would you plan a perfect date night, and what would you each add?"),
-      "date", "names");
-    addCard(cards, "regular", "Travel", "Around the World",
-      bothOrOpen(travelYou, travelPartner,
-        (travelYou ? ye + " recommends this: " + quote(travelYou) + ". " : "") + (travelPartner ? ye + " thinks " + pe + " may prefer this: " + quote(travelPartner) + ". " : "") + "What would you love to show each other there?",
-        ye + " and " + pe + ", where would you love to go together, and what would you show each other?"),
-      "travel", "names");
-    addCard(cards, "regular", "Future", "A Big Goal Together",
-      goal ? ye + " dreams of this: " + quote(goal) + " " + ye + ", " + pe + ", what would it look like, and what's the first step you'd take together?"
-        : ye + " and " + pe + ", what's a big goal you could chase together, and what's the first step?",
-      "future", "names");
-    addCard(cards, "regular", "Future", "Still Us at 80",
-      at80 ? ye + " pictures this: " + quote(at80) + " Where are you, and what are you laughing about?"
-        : ye + " and " + pe + ", picture yourselves at 80. Where are you, and what are you laughing about?",
-      "future", "names");
-    addCard(cards, "regular", "Future", "A Little Tradition",
-      tradition ? ye + " suggests this: " + quote(tradition) + " " + ye + ", " + pe + ", how would you make it yours?"
-        : ye + " and " + pe + ", what little tradition would you love to start, just for the two of you?",
-      "future", "names");
+    pushText(cards, { cat: "Past", title: "How You Met", tone: "past", text: openMeet(meet) });
+    pushText(cards, { cat: "Past", title: "Getting Together", tone: "past", text: withFollow(together, "What do you remember about that moment?", "When did you first get together, and what do you each remember?") });
+    pushText(cards, { cat: "Past", title: "The First Thing You Noticed", tone: "past", text: withFollow(noticed, "What did the other person notice first?", "What was the first thing you noticed about each other?") });
+    pushText(cards, { cat: "Past", title: "Favourite Memories", tone: "past", text: withFollow(memories, "What would you add from your side?", "Which favourite memories would you love to walk through together?") });
+    pushText(cards, { cat: "Past", title: "Inside Jokes and Nicknames", tone: "past", text: jokeText(joke, yName, pName) });
+    pushText(cards, { cat: "Past", title: "A Story You Love Telling", tone: "past", text: withFollow(storyTell, "Where does the other person start it, and which part always gets a laugh?", "What's a story about the two of you that you love telling?") });
+    pushText(cards, { cat: "Present", title: "Describe Your Partner", tone: "present", text: describeText(describeYou, describePartner, yName, pName) });
+    pushText(cards, { cat: "Present", title: "Your Hobbies", tone: "present", text: pairedCard(hobbiesYou, hobbiesPartner, yName, pName, { empty: "What would you love to try together?", aVerb: "loves", bVerb: "would love", partnerFirst: false, invites: hobbyInvites }) });
+    pushText(cards, { cat: "Present", title: "What You Love Doing Together", tone: "present", text: withFollow(togetherFun, "What's your favourite part, and how would you make the next one extra special?", "What do you love doing together, and how would you make the next time extra special?") });
+    pushText(cards, { cat: "Present", title: "Special and Loved", tone: "present", text: lovedText(feelLoved, pName) });
+    pushText(cards, { cat: "Present", title: "Favourite Food, Drink and Treat", tone: "present", text: pairedCard(foodYou, foodPartner, yName, pName, { empty: "What food, drink and treat would you love to share?", aVerb: "loves", bVerb: "would love", partnerFirst: true }) });
+    pushText(cards, { cat: "Date Night", title: "Your Perfect Date Night", tone: "date", text: pairedCard(dateYou, datePartner, yName, pName, { empty: "How would you plan a perfect date night, and what would you each add?", aVerb: "wants", bVerb: "would love", partnerFirst: false }) });
+    pushText(cards, { cat: "Travel", title: "Around the World", tone: "travel", text: pairedCard(travelYou, travelPartner, yName, pName, { empty: "Where would you love to go together, and what would you show each other?", aVerb: "wants to go to", bVerb: "would like", partnerFirst: true, keepCap: true }) });
+    pushText(cards, { cat: "Future", title: "A Big Goal Together", tone: "future", text: withFollow(goal, "What would it look like, and what's a first step you could take together?", "What's a big goal you could chase together, and what's the first step?") });
+    pushText(cards, { cat: "Future", title: "Still Us at 80", tone: "future", text: withFollow(at80, "Where are you, and what are you still laughing about?", "Picture yourselves at 80. Where are you, and what are you laughing about?") });
+    pushText(cards, { cat: "Future", title: "A Little Tradition", tone: "future", text: withFollow(tradition, "How would you make it yours?", "What little tradition would you love to start, just for the two of you?") });
 
     var sy = sunSign(val("bdayYou"));
     var sp = sunSign(val("bdayPartner"));
     if (sy || sp) {
-      var bits = [];
-      if (sy) bits.push(signBit(y, sy));
-      if (sp) bits.push(signBit(p, sp));
-      addCard(cards, "regular", "Stars", "How You Two Shine",
-        bits.join(" ") + " What do you love about the way you two shine together?",
-        "future", "names");
+      var starBits = [];
+      if (sy) starBits.push(signSentence(tidyAnswer(val("you")) || "You", sy));
+      if (sp) starBits.push(signSentence(tidyAnswer(val("partner")) || "Your partner", sp));
+      pushText(cards, { cat: "Future", title: "How You Two Shine", tone: "future", text: starBits.join(" ") + " What do you love about the way you two shine together?" });
     }
 
-    var anyLike = false;
+    var likeRows = [];
     PAIRS.forEach(function (pair) {
-      if ((state.likes.you && state.likes.you[pair.id]) || (state.likes.partner && state.likes.partner[pair.id])) anyLike = true;
+      var a = (state.likes.you && state.likes.you[pair.id]) || "";
+      var b = (state.likes.partner && state.likes.partner[pair.id]) || "";
+      if (!a && !b) return;
+      likeRows.push([a || "\u2013", pair.left + " or " + pair.right.toLowerCase(), b || "\u2013"]);
     });
-    if (anyLike) {
-      var rows = PAIRS.map(function (pair) {
-        var a = (state.likes.you && state.likes.you[pair.id]) || "\u2014";
-        var b = (state.likes.partner && state.likes.partner[pair.id]) || "\u2014";
-        return '<div class="prr picks"><span class="pk">' + esc(a) + '</span><span class="pro">' + esc(pair.left) + " or " + esc(pair.right).toLowerCase() + '</span><span class="pk">' + esc(b) + "</span></div>";
-      }).join("");
-      addCard(cards, "regular", "Present", "What Are You Two Like?",
-        '<div class="prank"><div class="prh"><span>' + ye + "</span><span></span><span>" + pe + "</span></div>" + rows + "</div>",
-        "present", "names", ye + ", " + pe + ", which mix makes you laugh the most, and what would a perfect day look like for both of you?");
+    if (likeRows.length) {
+      pushText(cards, {
+        cat: "Present",
+        title: "What Are You Two Like?",
+        tone: "present",
+        text: "",
+        foot: "Which mix makes you laugh the most?",
+        table: { wide: true, head: [leadName(yName), "", leadName(pName)], rows: likeRows }
+      });
     }
-    if (friends) {
-      addCard(cards, "regular", "Present", "What Your Friends Would Say",
-        ye + " thinks " + pe + "'s friends would say this: " + quote(friends) + " " + pe + ", what would you add about yourself?",
-        "present", "names");
+    if (tidyAnswer(friends)) {
+      pushText(cards, { cat: "Present", title: "What Your Friends Would Say", tone: "present", text: prose(friends) + " What would you add about yourself?" });
     }
 
     addLabel(cards, "Love languages and rankings");
-    addCard(cards, "rank", "Ranking", "Love Language Ranking", rankTable("loveYou", "lovePartner", LOVE), "rank", "names",
-      pe + ", which parts did you hope " + ye + " would get right? " + ye + ", what surprised you about how " + pe + " sees you?");
-    addCard(cards, "rank", "Ranking", "Ideal Date Night", rankTable("dateYou", "datePartner", DATES), "rank", "names",
-      pe + ", which parts did you hope " + ye + " would get right? " + ye + ", what surprised you about how " + pe + " sees you? Which one of these feels most like you two right now?");
+    var loveRows = rankRows(LOVE, "loveYou", "lovePartner");
+    if (!loveRows.length) {
+      pushText(cards, { cat: "Love Languages", title: "Love Language Ranking", tone: "rank", text: "How do you like love to be shown, and how do you think your partner likes to be shown love?" });
+    } else {
+      pushText(cards, {
+        kind: "rank",
+        cat: "Love Languages",
+        title: "Love Language Ranking",
+        tone: "rank",
+        text: "",
+        foot: "Which parts feel right, and what surprised you?",
+        table: { head: [leadName(yName), "", leadName(pName)], rows: loveRows }
+      });
+    }
+    var dateRows = rankRows(DATES, "dateYou", "datePartner");
+    if (!dateRows.length) {
+      pushText(cards, { cat: "Date Night", title: "Ideal Date Night", tone: "rank", text: "Which of these date nights feels most like the two of you right now?" });
+    } else {
+      pushText(cards, {
+        kind: "rank",
+        cat: "Date Night",
+        title: "Ideal Date Night",
+        tone: "rank",
+        text: "",
+        foot: "Which one would you plan first?",
+        table: { head: [leadName(yName), "", leadName(pName)], rows: dateRows }
+      });
+    }
 
     addLabel(cards, "Role Play");
     var roleTotal = state.tier === "60" ? 30 : 15;
+    var roleYou = esc(leadName(yName));
+    var rolePartner = esc(leadName(pName));
     for (var ri = 0; ri < roleTotal; ri++) {
-      addCard(cards, "role", "Role Play", "Role Play " + (ri + 1), roleMiniScene(ri, ye, pe), "role", "names");
+      var sceneHtml = roleMiniScene(ri, roleYou, rolePartner);
+      addCard(cards, {
+        kind: "role",
+        cat: "Role Play",
+        title: "Role Play " + (ri + 1),
+        body: sceneHtml,
+        tone: "role",
+        plain: String(sceneHtml).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#39;/g, "'")
+      });
     }
 
     addLabel(cards, "Spicy Thoughts");
@@ -2210,62 +2446,27 @@
 
     if (state.tier === "60") {
       addLabel(cards, "Deeper cards");
-      addCard(cards, "regular", "Dig Deeper", "How You Met",
-        bothOrOpen(meet, noticed,
-          (meet ? ye + " remembers this: " + quote(meet) + " " : "") + (noticed ? ye + " also remembers noticing this: " + quote(noticed) + " " : "") + pe + ", what would you add, and what do you love most about how you began?",
-          ye + " and " + pe + ", what do you each love most about how you began?"),
-        "deep", "names", "", true);
-      addCard(cards, "regular", "Dig Deeper", "Favourite Memories",
-        memories ? ye + " recommends this: " + quote(memories) + " " + ye + " and " + pe + ", what would you love to do there with each other?"
-          : ye + " and " + pe + ", which memory would you love to step back into together?",
-        "deep", "names", "", true);
-      addCard(cards, "regular", "Dig Deeper", "Hobbies Side by Side",
-        bothOrOpen(hobbiesYou, hobbiesPartner,
-          (hobbiesYou ? ye + " recommends this: " + quote(hobbiesYou) + ". " : "") + (hobbiesPartner ? pe + " may prefer this: " + quote(hobbiesPartner) + ". " : "") + "What would you love to do there with each other?",
-          ye + " and " + pe + ", which hobby would you love to share, and what would you each bring to it?"),
-        "deep", "names", "", true);
-      addCard(cards, "regular", "Travel", "Around the World",
-        bothOrOpen(travelYou, travelPartner,
-          (travelYou ? ye + " recommends this: " + quote(travelYou) : ye + " has a place in mind") + (travelPartner ? ", and " + pe + " may prefer this: " + quote(travelPartner) : "") + ". What would you love to do there with each other?",
-          ye + " and " + pe + ", where would you love to go, and what would you love to do there with each other?"),
-        "travel", "names", "", true);
-      addCard(cards, "regular", "Date Night", "Your Perfect Date Night",
-        bothOrOpen(dateYou, datePartner,
-          (dateYou ? ye + " suggests this: " + quote(dateYou) + ". " : "") + (datePartner ? pe + " may lean toward this: " + quote(datePartner) + ". " : "") + "What would you love to do first, together?",
-          ye + " and " + pe + ", what would a perfect evening together include?"),
-        "date", "names", "", true);
-      addCard(cards, "regular", "Future", "Still Us at 80",
-        bothOrOpen(at80, goal,
-          (at80 ? ye + " pictures this: " + quote(at80) + " " : "") + (goal ? ye + " also dreams of this: " + quote(goal) + " " : "") + "What stories do you want to be telling?",
-          ye + " and " + pe + ", what stories do you want to be telling at 80?"),
-        "future", "names", "", true);
-      addCard(cards, "regular", "Future", "Learning Side by Side",
-        learn ? ye + " would love this: " + quote(learn) + " " + ye + ", " + pe + ", why that, and when could you start?"
-          : ye + " and " + pe + ", what would you love to learn side by side, and when could you start?",
-        "future", "names", "", true);
-      addCard(cards, "regular", "Future", "Before We're 80",
-        before80 ? ye + " dreams of this: " + quote(before80) + " " + ye + ", " + pe + ", why does it matter, and which part would you plan first?"
-          : ye + " and " + pe + ", what would you love to do together before you're 80?",
-        "future", "names", "", true);
-      addCard(cards, "regular", "Growing", "A Little More Of",
-        moreOf ? ye + "'s wish is this: " + quote(moreOf) + " " + pe + ", what's your wish? How could you make one wish come true this month?"
-          : ye + " and " + pe + ", what would you love a little more of together?",
-        "grow", "names", "", true);
-      addCard(cards, "regular", "Travel", "The Wild Adventure",
-        adventure ? ye + " dreams of this: " + quote(adventure) + " " + pe + ", what's the boldest adventure you'd love to do with " + ye + "?"
-          : ye + " and " + pe + ", what's the boldest adventure you'd love to take together?",
-        "travel", "names", "", true);
+      pushText(cards, { cat: "Past", title: "How You Met", tone: "deep", deeper: true, text: digMeet(meet, noticed) });
+      pushText(cards, { cat: "Past", title: "Favourite Memories", tone: "deep", deeper: true, text: withFollow(memories, "What would you love to do there with each other?", "Which memory would you love to step back into together?") });
+      pushText(cards, { cat: "Present", title: "Hobbies Side by Side", tone: "deep", deeper: true, text: pairedCard(hobbiesYou, hobbiesPartner, yName, pName, { empty: "Which hobby would you love to share?", aVerb: "loves", bVerb: "would love", partnerFirst: true, invites: hobbyInvites }) });
+      pushText(cards, { cat: "Travel", title: "Around the World", tone: "travel", deeper: true, text: pairedCard(travelYou, travelPartner, yName, pName, { empty: "Where would you love to go, and what would you love to do there with each other?", aVerb: "wants to go to", bVerb: "would like", partnerFirst: false, keepCap: true }) });
+      pushText(cards, { cat: "Date Night", title: "Your Perfect Date Night", tone: "date", deeper: true, text: pairedCard(dateYou, datePartner, yName, pName, { empty: "What would a perfect evening together include?", aVerb: "wants", bVerb: "would love", partnerFirst: true }) });
+      pushText(cards, { cat: "Future", title: "Still Us at 80", tone: "future", deeper: true, text: at80Deep(at80, goal) });
+      pushText(cards, { cat: "Future", title: "Learning Side by Side", tone: "future", deeper: true, text: withFollow(learn, "Why that, and when could you start?", "What would you love to learn side by side, and when could you start?") });
+      pushText(cards, { cat: "Future", title: "Before We're 80", tone: "future", deeper: true, text: withFollow(before80, "Why does it matter, and which part would you plan first?", "What would you love to do together before you're 80?") });
+      pushText(cards, { cat: "Growing", title: "A Little More Of", tone: "grow", deeper: true, text: withFollow(moreOf, "How could you make one wish come true this month?", "What would you love a little more of together?") });
+      pushText(cards, { cat: "Travel", title: "The Wild Adventure", tone: "travel", deeper: true, text: wildText(adventure, yName, pName) });
     }
     return cards;
   }
 
-  function rankTable(groupYou, groupPartner, options) {
-    var rows = options.map(function (label, i) {
-      var a = state.ranks[groupYou][i];
-      var b = state.ranks[groupPartner][i];
-      return '<div class="prr"><span class="prn">' + esc(a || "\u2013") + '</span><span class="pro">' + esc(label) + '</span><span class="prn">' + esc(b || "\u2013") + "</span></div>";
+  function tableHtml(table) {
+    var rows = table.rows.map(function (row) {
+      var rowCls = table.wide ? "prr picks" : "prr";
+      var cell = table.wide ? "pk" : "prn";
+      return '<div class="' + rowCls + '"><span class="' + cell + '">' + esc(row[0]) + '</span><span class="pro">' + esc(row[1]) + '</span><span class="' + cell + '">' + esc(row[2]) + "</span></div>";
     }).join("");
-    return '<div class="prank"><div class="prh"><span>' + esc(you()) + "</span><span></span><span>" + esc(partner()) + "</span></div>" + rows + "</div>";
+    return '<div class="prank"><div class="prh"><span>' + esc(table.head[0]) + "</span><span>" + esc(table.head[1] || "") + "</span><span>" + esc(table.head[2]) + "</span></div>" + rows + "</div>";
   }
 
   function renderCards() {
@@ -2281,20 +2482,279 @@
       if (card.label) return '<h4 class="sheet-label">' + esc(card.label) + "</h4>";
       n += 1;
       var tone = TONE[card.tone] || TONE.past;
-      var hideWho = card.kind === "role" || card.kind === "spicy" || card.who === "initials";
-      var whoLine = hideWho ? "" : '<p class="pwho">' + esc(namesWho()) + "</p>";
       var badge = card.deeper ? '<span class="badge">Deeper</span>' : "";
       var foot = card.foot ? '<p class="pfoot">' + card.foot + "</p>" : "";
-      var body = card.kind === "rank" || (card.body && card.body.indexOf("<div class=\"prank\"") === 0) ? card.body : '<p class="pbody">' + card.body + "</p>";
-      if (card.kind === "regular" && card.body.indexOf("<div class=\"prank\"") === 0) body = card.body;
-      if (card.writeOn) body = '<p class="pbody">' + card.body + '</p><div class="write-on" aria-label="Space to write your own idea"></div>';
-      return '<article class="pcard" data-kind="' + card.kind + '" style="--c1:' + tone[0] + ';--c2:' + tone[1] + '">' +
+      var body = card.table ? tableHtml(card.table) : '<p class="pbody">' + card.body + "</p>";
+      if (card.writeOn) body += '<div class="write-on" aria-label="Space to write your own idea"></div>';
+      return '<article class="pcard" data-kind="' + card.kind + '" data-deeper="' + (card.deeper ? "1" : "0") + '" style="--c1:' + tone[0] + ';--c2:' + tone[1] + '">' +
         '<div class="ptop"><span class="pcat">' + esc(card.cat) + badge + '</span><span class="pnum">' + n + "</span></div>" +
-        whoLine +
         '<h3 class="pttl">' + esc(card.title) + "</h3>" +
         body + foot + "</article>";
     }).join("");
     sheet.innerHTML = hideSavedEmail(html);
+  }
+
+  function withoutEmail(text) {
+    var raw = String(val("email") || "").trim();
+    var out = String(text || "");
+    if (raw.length < 6) return out;
+    try {
+      return out.replace(new RegExp(raw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig"), "");
+    } catch (err) {
+      return out;
+    }
+  }
+  function cardPlainText(card) {
+    var parts = [];
+    if (card.table) {
+      parts.push(card.table.head.filter(Boolean).join("   "));
+      card.table.rows.forEach(function (row) { parts.push(row.join("   ")); });
+    }
+    if (card.plain) parts.push(card.plain);
+    return withoutEmail(parts.join("\n"));
+  }
+  function cleanFileName(s) {
+    return String(s || "").replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, " ").trim();
+  }
+  function deckTitle() {
+    var a = cleanFileName(val("you"));
+    var b = cleanFileName(val("partner"));
+    if (!a && !b) return "Couples Love Cards";
+    if (a && b) return "Couples Love Cards - " + a + " and " + b;
+    return "Couples Love Cards - " + (a || b);
+  }
+  var titleBeforePrint = "";
+  function armPrintTitle() {
+    if (titleBeforePrint) return;
+    titleBeforePrint = document.title;
+    document.title = deckTitle();
+  }
+  function restorePrintTitle() {
+    if (!titleBeforePrint) return;
+    document.title = titleBeforePrint;
+    titleBeforePrint = "";
+  }
+  function printDeck() {
+    if (state.unlocked !== true) return;
+    armPrintTitle();
+    renderCards();
+    window.print();
+  }
+  function charW(ch, size) {
+    if (ch === " ") return size * 0.28;
+    if ("ijl.,;:'!|`".indexOf(ch) >= 0) return size * 0.28;
+    if ("mwMW@%".indexOf(ch) >= 0) return size * 0.78;
+    if ("frtI".indexOf(ch) >= 0) return size * 0.36;
+    return size * 0.52;
+  }
+  function textWidth(text, size) {
+    var w = 0;
+    var i;
+    for (i = 0; i < text.length; i++) w += charW(text.charAt(i), size);
+    return w;
+  }
+  function wrapLines(text, size, maxW) {
+    var paragraphs = String(text || "").split(/\n/);
+    var lines = [];
+    paragraphs.forEach(function (para) {
+      var words = para.split(/\s+/).filter(function (word) { return word; });
+      if (!words.length) return;
+      var line = "";
+      words.forEach(function (word) {
+        var trial = line ? line + " " + word : word;
+        if (textWidth(trial, size) <= maxW) {
+          line = trial;
+          return;
+        }
+        if (line) lines.push(line);
+        if (textWidth(word, size) <= maxW) {
+          line = word;
+          return;
+        }
+        var chunk = "";
+        var c;
+        for (c = 0; c < word.length; c++) {
+          var next = chunk + word.charAt(c);
+          if (chunk && textWidth(next, size) > maxW) {
+            lines.push(chunk);
+            chunk = word.charAt(c);
+          } else chunk = next;
+        }
+        line = chunk;
+      });
+      if (line) lines.push(line);
+    });
+    return lines.length ? lines : [""];
+  }
+  function pdfNum(n) { return (Math.round(n * 100) / 100).toFixed(2); }
+  function hexRgb(hex) {
+    var h = String(hex || "#000000").replace("#", "");
+    return [parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255];
+  }
+  function rgbOp(rgb, op) {
+    return rgb.map(function (n) { return pdfNum(n); }).join(" ") + " " + op + "\n";
+  }
+  function pdfEscape(text) {
+    var win = { "\u2018": 0x91, "\u2019": 0x92, "\u201C": 0x93, "\u201D": 0x94, "\u2013": 0x96, "\u2014": 0x97, "\u2022": 0x95, "\u2026": 0x85, "\u00A0": 0xA0 };
+    var s = String(text || "");
+    var out = "";
+    var i;
+    for (i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      var code = s.charCodeAt(i);
+      if (ch === "\\") out += "\\\\";
+      else if (ch === "(") out += "\\(";
+      else if (ch === ")") out += "\\)";
+      else if (ch === "\n" || ch === "\r") out += " ";
+      else if (code >= 32 && code <= 126) out += ch;
+      else if (win[ch]) out += String.fromCharCode(win[ch]);
+      else if (code >= 160 && code <= 255) out += String.fromCharCode(code);
+      else out += "?";
+    }
+    return out;
+  }
+  function pdfText(text, x, baseline, size, rgb, bold) {
+    return "BT\n" + (bold ? "/F2 " : "/F1 ") + pdfNum(size) + " Tf\n" + rgbOp(rgb, "rg") + "1 0 0 1 " + pdfNum(x) + " " + pdfNum(baseline) + " Tm\n(" + pdfEscape(text) + ") Tj\nET\n";
+  }
+  function measureCard(card, innerW) {
+    var titleLines = wrapLines(card.title || "", 12, innerW);
+    var bodyLines = wrapLines(cardPlainText(card), 9, innerW);
+    return 10 + 12 + titleLines.length * 15 + 4 + bodyLines.length * 12 + 10;
+  }
+  function drawCard(stream, card, x, top, w, h, mode, number) {
+    var tone = TONE[card.tone] || TONE.past;
+    var ink = mode === "ink";
+    var bottom = top - h;
+    var fill = ink ? [1, 1, 1] : hexRgb(tone[0]);
+    var stroke = ink ? hexRgb("#b0305a") : hexRgb("#d9a441");
+    var titleColor = ink ? hexRgb("#b0305a") : [1, 1, 1];
+    var bodyColor = ink ? hexRgb("#5a1530") : [1, 1, 1];
+    stream.push(rgbOp(fill, "rg"));
+    stream.push(pdfNum(x) + " " + pdfNum(bottom) + " " + pdfNum(w) + " " + pdfNum(h) + " re f\n");
+    stream.push(rgbOp(stroke, "RG"));
+    stream.push("1.2 w\n");
+    stream.push(pdfNum(x) + " " + pdfNum(bottom) + " " + pdfNum(w) + " " + pdfNum(h) + " re S\n");
+    if (ink) {
+      stream.push(rgbOp(hexRgb("#b0305a"), "rg"));
+      stream.push(pdfNum(x) + " " + pdfNum(top - 6) + " " + pdfNum(w) + " 6 re f\n");
+    }
+    var inner = w - 16;
+    var cursor = top - (ink ? 20 : 16);
+    var cat = String(card.cat || "").toUpperCase() + (card.deeper ? "  Deeper" : "");
+    stream.push(pdfText(cat, x + 8, cursor, 8, titleColor, true));
+    stream.push(pdfText(String(number), x + w - 22, cursor, 8, titleColor, true));
+    cursor -= 15;
+    wrapLines(card.title || "", 12, inner).forEach(function (line) {
+      stream.push(pdfText(line, x + 8, cursor, 12, titleColor, true));
+      cursor -= 15;
+    });
+    cursor -= 2;
+    wrapLines(cardPlainText(card), 9, inner).forEach(function (line) {
+      stream.push(pdfText(line, x + 8, cursor, 9, bodyColor, false));
+      cursor -= 12;
+    });
+  }
+  function buildPdfBytes(cards, mode) {
+    var pageW = 595.28, pageH = 841.89, margin = 22.68, gap = 14.17;
+    var colW = (pageW - margin * 2 - gap) / 2;
+    var innerW = colW - 16;
+    var pages = [];
+    var stream = [];
+    function startPage() {
+      if (stream.length) pages.push(stream.join(""));
+      stream = [];
+    }
+    startPage();
+    var y = pageH - margin;
+    function ensure(h) {
+      if (y - h < margin) {
+        startPage();
+        y = pageH - margin;
+      }
+    }
+    var i = 0;
+    var n = 0;
+    while (i < cards.length) {
+      var item = cards[i];
+      if (item.label) {
+        ensure(16);
+        stream.push(pdfText(item.label, margin, y - 12, 11, hexRgb("#5a1530"), true));
+        y -= 18;
+        i += 1;
+        continue;
+      }
+      var right = (i + 1 < cards.length && !cards[i + 1].label) ? cards[i + 1] : null;
+      n += 1;
+      var leftNo = n;
+      var rightNo = 0;
+      if (right) { n += 1; rightNo = n; }
+      var h = Math.max(measureCard(item, innerW), right ? measureCard(right, innerW) : 0);
+      ensure(h);
+      drawCard(stream, item, margin, y, colW, h, mode, leftNo);
+      if (right) drawCard(stream, right, margin + colW + gap, y, colW, h, mode, rightNo);
+      y -= h + gap;
+      i += right ? 2 : 1;
+    }
+    if (stream.length) pages.push(stream.join(""));
+    if (!pages.length) pages.push("");
+    var objects = [];
+    objects.push("<< /Type /Catalog /Pages 2 0 R >>");
+    objects.push("");
+    objects.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
+    objects.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
+    var kids = [];
+    pages.forEach(function (content) {
+      if (content && content.charAt(content.length - 1) !== "\n") content += "\n";
+      var contentId = objects.length + 1;
+      objects.push("<< /Length " + content.length + " >>\nstream\n" + content + "endstream");
+      var pageId = objects.length + 1;
+      objects.push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents " + contentId + " 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>");
+      kids.push(pageId + " 0 R");
+    });
+    objects[1] = "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pages.length + " >>";
+    var header = "%PDF-1.4\n";
+    var chunks = [header];
+    var offset = header.length;
+    var xref = [0];
+    objects.forEach(function (body, index) {
+      var piece = (index + 1) + " 0 obj\n" + body + "\nendobj\n";
+      xref.push(offset);
+      chunks.push(piece);
+      offset += piece.length;
+    });
+    var xrefStart = offset;
+    var xrefBody = "xref\n0 " + (objects.length + 1) + "\n0000000000 65535 f \n";
+    var xi;
+    for (xi = 1; xi < xref.length; xi++) {
+      var off = String(xref[xi]);
+      xrefBody += "0000000000".slice(off.length) + off + " 00000 n \n";
+    }
+    chunks.push(xrefBody + "trailer\n<< /Size " + (objects.length + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefStart + "\n%%EOF\n");
+    var file = chunks.join("");
+    var bytes = new Uint8Array(file.length);
+    var bi;
+    for (bi = 0; bi < file.length; bi++) bytes[bi] = file.charCodeAt(bi) & 255;
+    return bytes;
+  }
+  function downloadDeckPdf() {
+    if (state.unlocked !== true) return;
+    try {
+      renderCards();
+      var bytes = buildPdfBytes(buildCards(), state.mode);
+      var blob = new Blob([bytes], { type: "application/pdf" });
+      var link = document.createElement("a");
+      var url = URL.createObjectURL(blob);
+      link.href = url;
+      link.download = deckTitle() + ".pdf";
+      document.body.appendChild(link);
+      link.click();
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+        if (link.parentNode) link.parentNode.removeChild(link);
+      }, 1500);
+    } catch (err) {
+      printDeck();
+    }
   }
   function hideSavedEmail(html) {
     var raw = String(val("email") || "").trim();
@@ -2357,16 +2817,20 @@
       renderCharacterRows();
       paintRolePicks();
       writeStore();
-    } else if (action === "print-mode") {
+    } else if (action === "preview-mode") {
       if (state.unlocked !== true) return;
       setMode(el.getAttribute("data-mode"));
       writeStore();
       renderCards();
-      window.print();
-    } else if (action === "print") {
+    } else if (action === "print-mode") {
       if (state.unlocked !== true) return;
-      renderCards();
-      window.print();
+      setMode(el.getAttribute("data-mode"));
+      writeStore();
+      printDeck();
+    } else if (action === "print") {
+      printDeck();
+    } else if (action === "download-pdf") {
+      downloadDeckPdf();
     } else if (action === "mic") startMic(el.getAttribute("data-mic-for"));
   });
   function stripeLinkFor(tier) {
@@ -2527,7 +2991,12 @@
     });
   });
   window.addEventListener("beforeprint", function () {
-    if (state.unlocked === true) renderCards();
+    if (state.unlocked !== true) return;
+    armPrintTitle();
+    renderCards();
+  });
+  window.addEventListener("afterprint", function () {
+    restorePrintTitle();
   });
   window.addEventListener("hashchange", function () {
     if (state.unlocked) return;
