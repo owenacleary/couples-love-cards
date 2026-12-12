@@ -49,13 +49,11 @@
   .cta-intro{background:linear-gradient(160deg,var(--rose),var(--deep));color:#fff;text-align:center;padding:64px 0 48px}
   .cta-intro h2{color:#fff}
   .cta-intro .lead{color:#ffe4ea}
-  .cta-intro .permission{text-align:left;max-width:680px;margin:18px auto 0}
   button.btn{border:none;cursor:pointer}
   button.btn.ghost{background:#fff;color:var(--rose);border:2px solid var(--rose);box-shadow:none}
   .cta-intro button.btn{background:#fff;color:var(--rose)}
   button.example-mini{padding:10px 18px;font-size:1rem}
   .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;z-index:4;background:var(--blush);padding:14px 0}
-  .permission{background:#fff;border-left:4px solid var(--gold);border-radius:12px;padding:14px 16px;color:var(--deep);box-shadow:0 6px 20px rgba(90,21,48,.06)}
   .panel{background:#fff;border-radius:22px;padding:28px 22px;box-shadow:0 10px 30px rgba(90,21,48,.08);margin-top:8px}
   .step-status{text-align:center;color:var(--rose);font-weight:bold;margin:8px 0}
   .progress{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 14px}
@@ -220,9 +218,6 @@
   <div class="wrap" id="builder">
     <div class="tools no-print">
       <button type="button" class="btn ghost example-mini" data-action="clear">Use our own answers</button>
-      <div id="example-banner" class="permission" hidden style="flex:1 0 100%;margin:0">
-        <strong>Ada &amp; Craig example.</strong>
-      </div>
     </div>
     <p id="step-status" class="step-status no-print"></p>
     <nav class="progress no-print" aria-label="Questionnaire sections">
@@ -486,79 +481,9 @@
     { id: "p2", title: "A Dream Getaway Night", q: "<span class=\"nm-yi\">You</span>, what's your dream romantic getaway night with <span class=\"nm-pi\">your partner</span>?", fallback: "What romantic night away would you both love to plan?", tmpl: function (a) { return "A dream romantic getaway night for the two of you: " + a + ". Which part would you both love most?"; } },
     { id: "p3", title: "A Surprise Idea", q: "What's a surprise you'd love <span class=\"nm-pi\">your partner</span> to plan for you? (get real spicy)", fallback: "What sweet surprise would you both love to share?", tmpl: function (a) { return "A surprise idea for the two of you: " + a + ". How would you both like it to unfold?"; } }
   ];
-  var EXAMPLE = {
-    pronoun: "he",
-    fields: {
-      you: "Ada",
-      partner: "Craig",
-      bdayYou: "",
-      bdayPartner: "",
-      meet: "Meeting at a friend's barbecue, where Craig was flipping sausages and noticed my laugh from across the garden.",
-      together: "Getting together after a phone call that lasted until 2 am, one Saturday in spring.",
-      noticed: "I thought he was lovely, and so easy to talk to.",
-      memories: "The rainy weekend in the cabin when the power went out. I think Craig may pick dancing under an awning at the markets.",
-      joke: "Craig calls me Sunny, from a giant sun hat on our first picnic. He might say Team Pancake.",
-      storyTell: "Craig drove two hours with sunflowers. He might tell the story of the cat on the keyboard.",
-      describeYou: "Warm, curious and loyal",
-      describePartner: "Kind, funny and steady",
-      hobbiesYou: "Painting, baking, and reading with a cup of tea",
-      hobbiesPartner: "Fishing, tinkering in the shed, camping and long bike rides",
-      togetherFun: "Our evening video call with a cup of tea, and cooking the same recipe in two kitchens",
-      feelLoved: "A song from Craig each morning, and the little letters I write back",
-      foodYou: "Pumpkin soup and peppermint tea",
-      foodPartner: "A good cup of tea and a meat pie",
-      dateYou: "A sunset beach picnic with strawberries and bubbles",
-      datePartner: "A cosy Italian dinner and a waterfront walk",
-      travelYou: "A beach with coconut palms and little waves",
-      travelPartner: "A farm park with tractors",
-      goal: "A little home by the coast. I think Craig may love building a tiny cabin together.",
-      at80: "On a porch by the sea, or a caravan trip, still teasing each other",
-      tradition: "Sunday pancakes, even on a video call",
-      before80: "Seeing the northern lights together. I think Craig may want a long train journey.",
-      learn: "Italian cooking side by side. I think Craig may choose salsa dancing.",
-      adventure: "A sunrise hot air balloon ride. I think Craig may choose a safari.",
-      moreOf: "A little more slow time together, with no phones",
-      friends: "Easy-going and always up for a laugh, with a thoughtful, gentle side behind the joker",
-      rp1: "going to a bar and pretending you don't know each other",
-      rp2: "meeting as strangers at a fancy hotel bar",
-      rp3: "acting out a scene from a classic romantic film, dancing in the rain",
-      rp4: "a spy movie scene with secret code words",
-      rp5: "meeting as strangers at a hotel bar, then slipping into a spy movie scene with secret code words and dancing in the rain",
-      rp6: "a slow dance in the kitchen at midnight with the fairy lights on",
-      rp7: "a sunset walk and a slow kiss as the waves roll in",
-      rp8: "swapping secret notes over a candlelit dinner",
-      rp9: "sharing one umbrella and dancing in the rain",
-      rp10: "a fancy dinner where you meet all over again",
-      q1: "a long, slow kiss goodnight, and ending the night cuddled up close, whispering sweet nothings",
-      q2: "a whispered something sweet at the airport hello, and a slow, lingering kiss",
-      q3: "that slow smile across the room, and a cheeky good-morning message",
-      q4: "a goodnight, gorgeous at the end of the call, and laughing together at the silliest jokes",
-      q5: "holding each other close and not wanting to let go",
-      r3: "a candlelit dinner, a slow shoulder massage afterwards, and a sweet note on the pillow",
-      r4: "a cosy cabin with a roaring fire, or a quiet beach house at sunset",
-      r5: "a couples' dance class, then a moonlit walk home",
-      r6: "a cheeky pillow fight, then collapse laughing, or a silly dance-off in the kitchen",
-      r7: "a blindfolded taste test of chocolate and strawberries, with lots of giggling",
-      p1: "a sunset walk and a slow kiss as the waves roll in, or lying on a blanket under the stars",
-      p2: "a boutique hotel with a spa bath, rose petals and champagne, or a treehouse retreat with fairy lights",
-      p3: "a weekend away with a handwritten itinerary of romantic little moments, or a candlelit dinner with our song playing"
-    },
-    ranks: {
-      loveYou: { 0: 3, 1: 1, 2: 2, 3: 4, 4: 5 },
-      lovePartner: { 0: 4, 1: 2, 2: 1, 3: 3, 4: 5 },
-      dateYou: { 0: 3, 1: 2, 2: 5, 3: 1, 4: 4 },
-      datePartner: { 0: 2, 1: 4, 2: 3, 3: 5, 4: 1 }
-    },
-    likes: {
-      you: { home: "Homebody", plan: "Planner", bird: "Early bird", talk: "Listener" },
-      partner: { home: "Adventurer", plan: "Spontaneous", bird: "Night owl", talk: "Talker" }
-    }
-  };
-
   var state = {
     step: 0,
     tier: "40",
-    example: false,
     mode: "bg",
     pronoun: "",
     pronounYou: "",
@@ -602,7 +527,6 @@
     return (a ? a.charAt(0).toUpperCase() : "\u2022") + " & " + (b ? b.charAt(0).toUpperCase() : "\u2022");
   }
   function namesWho() { return you() + " & " + partner(); }
-  function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function emptyRanks() { return { loveYou: {}, lovePartner: {}, dateYou: {}, datePartner: {} }; }
   function emptyLikes() { return { you: {}, partner: {} }; }
 
@@ -728,10 +652,6 @@
         : "The $40 deck is selected.";
     }
   }
-  function paintExample() {
-    var banner = document.getElementById("example-banner");
-    if (banner) banner.hidden = !state.example;
-  }
   function paintProgress() {
     var status = document.getElementById("step-status");
     if (status) status.textContent = "Step " + (state.step + 1) + " of 6 \u00b7 " + LABELS[state.step];
@@ -748,7 +668,6 @@
     paintLikes();
     paintPronoun();
     paintTier();
-    paintExample();
     paintProgress();
   }
   function setMode(mode) {
@@ -1003,26 +922,9 @@
     writeStore();
   }
 
-  function loadExample() {
-    state.example = true;
-    Object.keys(EXAMPLE.fields).forEach(function (id) {
-      var el = document.querySelector('[data-field="' + id + '"]');
-      if (el) el.value = EXAMPLE.fields[id];
-    });
-    state.pronoun = EXAMPLE.pronoun;
-    state.pronounPartner = EXAMPLE.pronoun;
-    state.pronounYou = EXAMPLE.pronounYou || "";
-    state.ranks = clone(EXAMPLE.ranks);
-    state.likes = clone(EXAMPLE.likes);
-    paintAll();
-    var banner = document.getElementById("example-banner");
-    if (state.step === 5) renderCards();
-    if (banner && banner.scrollIntoView) banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }
   function clearOwn() {
     stopMic();
     persistSuspended = true;
-    state.example = false;
     state.pronoun = "";
     state.pronounYou = "";
     state.pronounPartner = "";
@@ -1292,7 +1194,6 @@
         ? "A live preview of cards written from these answers, for the $60 deck. You can double your cards for an extra $20, with 2 Role Play cards and a deeper set of conversation cards in this preview."
         : "A live preview of cards written from these answers, for the $40 deck, including 2 Role Play cards and over 14 Spicy Thoughts bonus cards. You can double your cards for an extra $20.";
     }
-    paintExample();
     var n = 0;
     var html = buildCards().map(function (card) {
       if (card.label) return '<h4 class="sheet-label">' + esc(card.label) + "</h4>";
@@ -1316,8 +1217,7 @@
     var el = e.target.closest("[data-action]");
     if (!el) return;
     var action = el.getAttribute("data-action");
-    if (action === "example") loadExample();
-    else if (action === "clear") clearOwn();
+    if (action === "clear") clearOwn();
     else if (action === "next") { if (state.step < 5) showStep(state.step + 1, true); }
     else if (action === "back") { if (state.step > 0) showStep(state.step - 1, true); }
     else if (action === "goto") showStep(Number(el.getAttribute("data-step")), true);
