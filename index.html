@@ -65,6 +65,8 @@
   .mode-bg .pttl,.mode-bg .pwho,.mode-bg .pbody,.mode-bg .pcat,.mode-bg .pfoot,.mode-bg .pro,.mode-bg .prh{color:#fff}
   .group-title{color:var(--rose);margin:22px 0 8px;font-size:1.25rem}
   .hint{color:#7a5a66;margin-top:0}
+  .encourage{margin:2px 0 14px;padding:10px 14px;background:var(--blush);border-left:3px solid var(--gold);border-radius:10px;color:var(--deep);font-style:italic}
+  .memory-prompt{display:block;margin-top:4px;font-weight:normal;font-style:italic;color:#7a5a66;font-size:.92rem;line-height:1.45}
   .opt{color:#7a5a66;font-weight:normal;font-size:.9rem}
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .field{margin:0 0 16px}
@@ -417,17 +419,46 @@
     { group: "Date night", id: "foodPartner", label: "What do you think are <span class=\"nm-partner\">your partner</span>'s favourite food, drink and treat?", ph: "Your best guess" },
     { group: "Date night", id: "dateYou", label: "How would you plan a perfect date night or anniversary with <span class=\"nm-partner\">your partner</span>?", ph: "Where you would go, and how the evening feels" },
     { group: "Date night", id: "datePartner", label: "What kind of date night do you think <span class=\"nm-partner\">your partner</span> would love to plan?", ph: "Your best guess" },
-    { group: "Looking ahead", id: "travelYou", label: "If you could go anywhere together, where would you love to go, and why?", ph: "A place, and what draws you" },
-    { group: "Looking ahead", id: "travelPartner", label: "Where do you think <span class=\"nm-partner\">your partner</span> would pick?", ph: "Your best guess of their place" },
-    { group: "Looking ahead", id: "goal", label: "What's a big goal you and <span class=\"nm-partner\">your partner</span> could chase together?", ph: "What it would look like, and a first step" },
-    { group: "Looking ahead", id: "at80", label: "Picture you and <span class=\"nm-partner\">your partner</span> at 80. Where are you, and what are you laughing about?", ph: "The picture you hope for" },
-    { group: "Looking ahead", id: "tradition", label: "What's a little tradition you'd love to start, just for the two of you?", ph: "Paint the picture" },
-    { group: "Looking ahead", id: "before80", label: "What would you love to do together before you're 80?", ph: "Why it matters to you" },
-    { group: "Looking ahead", id: "learn", label: "What's something new you'd love to learn side by side?", ph: "Why that, and when you could start" },
-    { group: "Looking ahead", id: "adventure", label: "What's a wild adventure you'd love to take together?", ph: "What draws you to it" },
-    { group: "Looking ahead", id: "moreOf", label: "What would you love a little more of together? Share it as a wish.", ph: "A wish, in your own words" },
+    { group: "Future", id: "travelYou", label: "If you could go anywhere together, where would you love to go, and why?", ph: "A place, and what draws you" },
+    { group: "Future", id: "travelPartner", label: "Where do you think <span class=\"nm-partner\">your partner</span> would pick?", ph: "Your best guess of their place" },
+    { group: "Future", id: "goal", label: "What's a big goal you and <span class=\"nm-partner\">your partner</span> could chase together?", ph: "What it would look like, and a first step" },
+    { group: "Future", id: "at80", label: "Picture you and <span class=\"nm-partner\">your partner</span> at 80. Where are you, and what are you laughing about?", ph: "The picture you hope for" },
+    { group: "Future", id: "tradition", label: "What's a little tradition you'd love to start, just for the two of you?", ph: "Paint the picture" },
+    { group: "Future", id: "before80", label: "What would you love to do together before you're 80?", ph: "Why it matters to you" },
+    { group: "Future", id: "learn", label: "What's something new you'd love to learn side by side?", ph: "Why that, and when you could start" },
+    { group: "Future", id: "adventure", label: "What's a wild adventure you'd love to take together?", ph: "What draws you to it" },
+    { group: "Future", id: "moreOf", label: "What would you love a little more of together? Share it as a wish.", ph: "A wish, in your own words" },
     { group: "Friends", id: "friends", label: "How do you think <span class=\"nm-partner\">your partner</span>'s friends would describe <span class=\"nm-partner\">your partner</span>?", ph: "The words you think they would use" }
   ];
+  var STORY_PROMPTS = {
+    meet: "[How did you and <span class=\"nm-partner\">your partner</span> first meet? Where were you, and what do you remember most about that day?]",
+    together: "[What day was it, and what were you and <span class=\"nm-partner\">your partner</span> doing when you knew you were together?]",
+    noticed: "[Was it their smile, their voice, or the way they moved? What did you think in that first moment?]",
+    memories: "[Which moments with <span class=\"nm-partner\">your partner</span> do you love to replay, and what made them feel so special?]",
+    joke: "[Where did it come from, and when do you and <span class=\"nm-partner\">your partner</span> still say it?]",
+    storyTell: "[How does the story start, and which part always makes you and <span class=\"nm-partner\">your partner</span> smile?]",
+    describeYou: "[Which three words feel most like you, and what do you do that shows them?]",
+    describePartner: "[Which three words fit <span class=\"nm-partner\">your partner</span>, and what little thing they do proves it?]",
+    hobbiesYou: "[What do you love doing when you have a free hour, and why does it make you happy?]",
+    hobbiesPartner: "[What do you picture <span class=\"nm-partner\">your partner</span> lighting up over, even as a best guess?]",
+    togetherFun: "[What does a favourite day or evening with <span class=\"nm-partner\">your partner</span> look like from start to finish?]",
+    feelLoved: "[When did <span class=\"nm-partner\">your partner</span> last make you feel loved, and what did it mean to you?]",
+    foodYou: "[Which food, drink, or little treat would you love to share, and when do you crave it most?]",
+    foodPartner: "[What meal, drink, or treat do you think <span class=\"nm-partner\">your partner</span> would choose first?]",
+    dateYou: "[Where would you take <span class=\"nm-partner\">your partner</span>, and how would the evening feel?]",
+    datePartner: "[What kind of night do you think <span class=\"nm-partner\">your partner</span> would plan, and what would they love most about it?]",
+    travelYou: "[Where would you go with <span class=\"nm-partner\">your partner</span>, and what would you do there first?]",
+    travelPartner: "[If <span class=\"nm-partner\">your partner</span> picked the place, where do you picture them choosing, and why?]",
+    goal: "[What would that goal look like for you and <span class=\"nm-partner\">your partner</span>, and what's a first step?]",
+    at80: "[Where are you and <span class=\"nm-partner\">your partner</span> sitting, and what are you still laughing about?]",
+    tradition: "[What little ritual would you love you and <span class=\"nm-partner\">your partner</span> to keep, and when would it happen?]",
+    before80: "[What would you love to do with <span class=\"nm-partner\">your partner</span> before then, and why does it matter?]",
+    learn: "[What would you love to learn beside <span class=\"nm-partner\">your partner</span>, and when could you start?]",
+    adventure: "[What wild adventure calls to you and <span class=\"nm-partner\">your partner</span>, and what draws you to it?]",
+    moreOf: "[What would a little more of that time with <span class=\"nm-partner\">your partner</span> look like?]",
+    friends: "[What would <span class=\"nm-partner\">your partner</span>'s friends say first, and what quieter side might they mention?]"
+  };
+  var ENCOURAGE = "Tell us as much as you like \u2014 the more you share, the more personal and special your cards will be.";
   var PAIRS = [
     { id: "home", left: "Homebody", right: "Adventurer" },
     { id: "plan", left: "Planner", right: "Spontaneous" },
@@ -583,8 +614,9 @@
   function emptyRanks() { return { loveYou: {}, lovePartner: {}, dateYou: {}, datePartner: {} }; }
   function emptyLikes() { return { you: {}, partner: {} }; }
 
-  function fieldHtml(id, labelHtml, placeholder) {
-    return '<div class="field"><label class="qlabel" for="f-' + id + '">' + labelHtml + '</label><textarea id="f-' + id + '" data-field="' + id + '" rows="2" placeholder="' + esc(placeholder || "") + '"></textarea></div>';
+  function fieldHtml(id, labelHtml, placeholder, promptHtml) {
+    var prompt = promptHtml ? '<span class="memory-prompt">' + promptHtml + "</span>" : "";
+    return '<div class="field"><label class="qlabel" for="f-' + id + '">' + labelHtml + prompt + '</label><textarea id="f-' + id + '" data-field="' + id + '" rows="2" placeholder="' + esc(placeholder || "") + '"></textarea></div>';
   }
 
   function buildFields() {
@@ -594,8 +626,11 @@
       if (item.group !== group) {
         group = item.group;
         story += '<h4 class="group-title">' + esc(group) + "</h4>";
+        if (group === "Past" || group === "Present" || group === "Future") {
+          story += '<p class="encourage">' + esc(ENCOURAGE) + "</p>";
+        }
       }
-      story += fieldHtml(item.id, item.label, item.ph);
+      story += fieldHtml(item.id, item.label, item.ph, STORY_PROMPTS[item.id]);
     });
     document.getElementById("story-fields").innerHTML = story;
 
