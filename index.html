@@ -7,6 +7,7 @@
 <meta name="description" content="Over 60 personalised printable love connection cards for couples, made from your own answers. Ready in less than 10 minutes.">
 <style>
   :root{--rose:#b0305a;--deep:#5a1530;--blush:#fff3f6;--peach:#ffe4ea;--gold:#d9a441;--ink:#3a2a30}
+  html{scroll-behavior:smooth}
   *{box-sizing:border-box}
   body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--blush);line-height:1.6}
   a{color:inherit}
@@ -43,6 +44,95 @@
   .cta h2{color:#fff}
   .cta .btn{background:#fff;color:var(--rose)}
   footer{text-align:center;padding:28px 0;font-size:.9rem;color:#7a5a66}
+  #start{scroll-margin-top:8px;padding:0 0 72px;background:var(--blush)}
+  .cta-intro{background:linear-gradient(160deg,var(--rose),var(--deep));color:#fff;text-align:center;padding:64px 0 48px}
+  .cta-intro h2{color:#fff}
+  .cta-intro .lead{color:#ffe4ea}
+  .cta-intro .permission{text-align:left;max-width:680px;margin:18px auto 0}
+  button.btn{border:none;cursor:pointer}
+  button.btn.ghost{background:#fff;color:var(--rose);border:2px solid var(--rose);box-shadow:none}
+  .cta-intro button.btn{background:#fff;color:var(--rose)}
+  button.example-mini{padding:10px 18px;font-size:1rem}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;z-index:4;background:var(--blush);padding:14px 0}
+  .permission{background:#fff;border-left:4px solid var(--gold);border-radius:12px;padding:14px 16px;color:var(--deep);box-shadow:0 6px 20px rgba(90,21,48,.06)}
+  .panel{background:#fff;border-radius:22px;padding:28px 22px;box-shadow:0 10px 30px rgba(90,21,48,.08);margin-top:8px}
+  .step-status{text-align:center;color:var(--rose);font-weight:bold;margin:8px 0}
+  .progress{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 14px}
+  .progress button{font-family:inherit;color:var(--deep);background:#fff;border:2px solid var(--peach);border-radius:999px;padding:8px 12px;min-height:44px;cursor:pointer}
+  .progress button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+  .panel h3{color:var(--deep);margin:0 0 8px;text-align:left;scroll-margin-top:180px}
+  .mode-bg .pttl,.mode-bg .pwho,.mode-bg .pbody,.mode-bg .pcat,.mode-bg .pfoot,.mode-bg .pro,.mode-bg .prh{color:#fff}
+  .group-title{color:var(--rose);margin:22px 0 8px;font-size:1.25rem}
+  .hint{color:#7a5a66;margin-top:0}
+  .opt{color:#7a5a66;font-weight:normal;font-size:.9rem}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{margin:0 0 16px}
+  .field .qlabel, .field label, .like-cap{display:block;font-weight:bold;color:var(--deep);margin-bottom:6px}
+  .field input[type="text"], .field input[type="date"], .field textarea{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--peach);background:#fff;font:inherit;color:var(--ink)}
+  .field textarea{min-height:72px;resize:vertical}
+  ::placeholder{color:#b08996}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  button.price{font-family:inherit;text-align:left;width:100%;cursor:pointer;color:inherit;display:block}
+  button.price .amt{display:block}
+  .tier-lines{display:block;margin-top:12px;line-height:1.7}
+  .tier-selected{color:var(--deep);font-weight:bold}
+  .pronouns, .nums, .choice-row{display:flex;flex-wrap:wrap;gap:8px}
+  .choice, .num-btn{font-family:inherit;min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--peach);background:#fff;color:var(--rose);cursor:pointer}
+  .choice{padding:8px 14px;border-radius:999px;color:var(--deep)}
+  .choice[aria-pressed="true"], .num-btn[aria-pressed="true"]{background:var(--rose);color:#fff;border-color:var(--rose)}
+  fieldset.rank-set, .pair{border:2px solid var(--peach);border-radius:16px;margin:0 0 16px;padding:12px 14px}
+  legend{color:var(--deep);font-weight:bold;padding:0 6px}
+  .rank-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--peach)}
+  .rank-row:last-child{border-bottom:none}
+  .slot{width:44px;height:44px;border-radius:12px;background:var(--peach);color:var(--deep);display:flex;align-items:center;justify-content:center;font-weight:bold}
+  .pair h4{margin:0 0 8px;color:var(--rose);font-size:1rem}
+  .nav{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+  .toggles{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px}
+  .sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .sheet-label{grid-column:1 / -1;margin:10px 0 0;color:var(--deep)}
+  .pcard{border-radius:16px;padding:16px 16px 12px;min-height:200px;display:flex;flex-direction:column;position:relative;box-shadow:0 8px 24px rgba(90,21,48,.12)}
+  .mode-bg .pcard{color:#fff;background:linear-gradient(155deg,var(--c1),var(--c2));border:2px solid var(--gold);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mode-ink .pcard{color:var(--deep);background:#fff;border:1px solid var(--peach);border-top:8px solid var(--rose)}
+  .ptop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .pcat{font-size:.72rem;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
+  .pnum{font-size:.78rem;font-weight:bold;border-radius:99px;padding:2px 8px}
+  .mode-bg .pnum{background:rgba(255,255,255,.28)}
+  .mode-ink .pnum,.mode-ink .pcat,.mode-ink .pttl{color:var(--rose)}
+  .mode-ink .pnum{border:1.5px solid var(--rose)}
+  .pwho{margin:8px 0 0;font-weight:bold}
+  .pttl{margin:4px 0 8px;font-size:1.25rem;line-height:1.2;border-bottom:1px solid rgba(217,164,65,.75);padding-bottom:6px}
+  .pbody{margin:0;flex:1;line-height:1.45;overflow-wrap:anywhere}
+  .pfoot{margin:10px 0 0;padding-top:8px;border-top:1px solid currentColor;font-size:.78rem;text-align:center}
+  .prank{width:100%}
+  .prh,.prr{display:grid;grid-template-columns:42px 1fr 42px;gap:6px;align-items:center}
+  .prr.picks{grid-template-columns:1fr 1.15fr 1fr}
+  .prh{font-weight:bold;font-size:.85rem;text-align:center;margin-bottom:4px}
+  .prn,.pk{display:flex;align-items:center;justify-content:center;min-height:26px;border-radius:6px;font-weight:bold;text-align:center}
+  .pk{font-size:.78rem;border-radius:99px;padding:3px 4px}
+  .pro{text-align:center;font-size:.92rem;line-height:1.25;overflow-wrap:anywhere}
+  .mode-bg .prn,.mode-bg .pk{background:rgba(255,255,255,.9);color:var(--deep)}
+  .mode-ink .prn,.mode-ink .pk{border:1.5px solid var(--rose);color:var(--rose);background:transparent}
+  .badge{display:inline-block;margin-left:6px;background:var(--gold);color:var(--deep);border-radius:99px;padding:1px 8px;letter-spacing:0;text-transform:none;font-size:.72rem}
+  .demo-pay{margin-top:26px;background:var(--blush);border:2px dashed var(--gold);border-radius:22px;padding:26px 18px;text-align:center}
+  .demo-pay h3{color:var(--deep);margin:6px 0 8px}
+  .demo-kicker{letter-spacing:.08em;text-transform:uppercase;color:var(--rose);font-size:.85rem;margin:0}
+  .print-only{display:none}
+  @media (max-width:700px){
+    .two-col,.rank-row{grid-template-columns:1fr}
+    .nums{grid-column:1 / -1}
+    .slot{justify-self:start}
+    .panel{padding:22px 16px}
+  }
+  @media print{
+    @page{size:A4;margin:8mm}
+    header,.hero,#pricing,#features,#trust,footer,.cta-intro,.no-print,.qstep{display:none !important}
+    #start,#builder{background:#fff !important;padding:0 !important;max-width:none !important;box-shadow:none !important}
+    #step-preview{display:block !important;background:#fff !important;box-shadow:none !important;padding:0 !important}
+    #step-preview .no-print{display:none !important}
+    #card-sheet{display:grid !important;grid-template-columns:1fr 1fr !important;gap:5mm !important}
+    .pcard{break-inside:avoid;page-break-inside:avoid;box-shadow:none !important;min-height:0}
+    .mode-bg .pcard{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
 </style>
 </head>
 <body>
@@ -67,7 +157,7 @@
         <li>Including 5 Role Play cards</li>
         <li>Plus over 14 Spicy Thoughts bonus cards</li>
       </ul>
-      <a class="btn" href="#start">Choose $40</a>
+      <a class="btn" href="#start" data-tier="40">Choose $40</a>
     </div>
     <div class="price best">
       <span class="tag">Double the love</span>
@@ -77,7 +167,7 @@
         <li>Over 120 personalised printable cards</li>
         <li>Including 5 extra Role Play cards</li>
       </ul>
-      <a class="btn" href="#start">Choose $60</a>
+      <a class="btn" href="#start" data-tier="60">Choose $60</a>
     </div>
   </div>
 </div></section>
@@ -90,7 +180,7 @@
     <div class="card"><h3>Print with or without background</h3><p>Choose a full-colour background, or a lighter version that saves ink.</p></div>
     <div class="card"><h3>Your names on every card</h3><p>Cards show both your first names, so every card feels like it was written for you.</p></div>
     <div class="card"><h3>Role Play cards</h3><p>Each one suggests a playful scenario, then asks you both: <span class="quote">"What's your idea? What would you like to do?"</span></p></div>
-    <div class="card"><h3>Spicy Thoughts bonus cards</h3><p>For privacy, these cards use only the first letter of your names.</p></div>
+    <div class="card"><h3>Spicy Thoughts bonus cards</h3><p>For privacy, these cards use only the first letter of your names. <span class="quote">"Get as naughty as you like, it's your cards."</span></p></div>
     <div class="card"><h3>A conversation, not a verdict</h3><p>Cards never speak for your partner. Your answers become ideas with an open question for you both.</p></div>
   </div>
 </div></section>
@@ -105,13 +195,880 @@
   </div>
 </div></section>
 
-<section class="cta" id="start"><div class="wrap">
-  <h2>Ready to fall for each other all over again?</h2>
-  <p class="lead" style="color:#ffe4ea">Answer the questions, and your personalised deck is ready in less than 10 minutes.</p>
-  <a class="btn" href="#start">Create our cards</a>
-  <p style="margin-top:18px;font-size:.9rem;color:#ffd6e0">Opening soon</p>
-</div></section>
+<section id="start">
+  <div class="cta-intro">
+    <div class="wrap">
+      <h2>Ready to fall for each other all over again?</h2>
+      <p class="lead">Answer the questions, and your personalised deck is ready in less than 10 minutes.</p>
+      <button type="button" class="btn" data-action="example">Try the Ada &amp; Craig example</button>
+      <p class="permission">Ada and Craig have given their permission for their example to be featured on the website.</p>
+    </div>
+  </div>
+  <div class="wrap" id="builder">
+    <div class="tools no-print">
+      <button type="button" class="btn example-mini" data-action="example">Try the Ada &amp; Craig example</button>
+      <button type="button" class="btn ghost example-mini" data-action="clear">Use our own answers</button>
+      <div id="example-banner" class="permission" hidden style="flex:1 0 100%;margin:0">
+        <strong>Ada &amp; Craig example.</strong>
+        Ada and Craig have given their permission for their example to be featured on the website.
+      </div>
+    </div>
+    <p id="step-status" class="step-status no-print"></p>
+    <nav class="progress no-print" aria-label="Questionnaire sections">
+      <button type="button" data-action="goto" data-step="0">1. Names &amp; Tier</button>
+      <button type="button" data-action="goto" data-step="1">2. Your Story</button>
+      <button type="button" data-action="goto" data-step="2">3. Love Languages</button>
+      <button type="button" data-action="goto" data-step="3">4. Role Play</button>
+      <button type="button" data-action="goto" data-step="4">5. Spicy Thoughts</button>
+      <button type="button" data-action="goto" data-step="5">6. Preview &amp; Print</button>
+    </nav>
+
+    <div class="qstep panel" data-panel="0">
+      <h3 tabindex="-1">Names &amp; Tier</h3>
+      <p class="hint">First names are enough. Regular cards use both full first names. Spicy Thoughts cards use initials only.</p>
+      <div class="two-col">
+        <div class="field">
+          <label for="f-you">Your first name</label>
+          <input id="f-you" type="text" data-field="you" autocomplete="given-name" placeholder="Your first name">
+        </div>
+        <div class="field">
+          <label for="f-partner">Your partner's first name</label>
+          <input id="f-partner" type="text" data-field="partner" autocomplete="off" placeholder="Their first name">
+        </div>
+      </div>
+      <div class="field">
+        <span class="qlabel" id="pronoun-label">Your partner's pronouns <span class="opt">(optional)</span></span>
+        <div class="pronouns" role="group" aria-labelledby="pronoun-label">
+          <button type="button" class="choice" data-action="pronoun" data-val="she">she</button>
+          <button type="button" class="choice" data-action="pronoun" data-val="he">he</button>
+          <button type="button" class="choice" data-action="pronoun" data-val="they">they</button>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label for="f-bdayYou">Your birthday <span class="opt">(optional, for a stars card)</span></label>
+          <input id="f-bdayYou" type="date" data-field="bdayYou">
+        </div>
+        <div class="field">
+          <label for="f-bdayPartner"><span class="nm-partner">Your partner</span>'s birthday <span class="opt">(optional)</span></label>
+          <input id="f-bdayPartner" type="date" data-field="bdayPartner">
+        </div>
+      </div>
+      <h4 class="group-title">Choose your deck</h4>
+      <div class="two-col">
+        <button type="button" class="price tier-pick best" data-action="tier" data-tier-pick="40" aria-pressed="true">
+          <span class="tag">Our deck</span>
+          <span class="amt">$40</span>
+          <span class="tier-lines">Over 60 personalised printable cards<br>Including 5 Role Play cards<br>Plus over 14 Spicy Thoughts bonus cards</span>
+        </button>
+        <button type="button" class="price tier-pick" data-action="tier" data-tier-pick="60" aria-pressed="false">
+          <span class="tag">Double the love</span>
+          <span class="amt">$60</span>
+          <span class="tier-lines">You can double your cards for an extra $20<br>Over 120 personalised printable cards<br>Including 5 extra Role Play cards</span>
+        </button>
+      </div>
+      <p id="tier-selected" class="tier-selected">The $40 deck is selected.</p>
+      <div class="nav">
+        <span></span>
+        <button type="button" class="btn" data-action="next">Next</button>
+      </div>
+    </div>
+
+    <div class="qstep panel" data-panel="1" hidden>
+      <h3 tabindex="-1">Your Story</h3>
+      <p class="hint">Get-to-know-you questions, for the two of you. Every question is optional. Answer the ones that feel right, and tell us your story your way. Where you guess for <span class="nm-partner">your partner</span>, the cards treat it as a possibility, with an open question for you both.</p>
+      <div id="story-fields"></div>
+      <h4 class="group-title">What are you two like?</h4>
+      <p class="hint">Playful picks. Choose one for yourself, and your best guess for <span class="nm-partner">your partner</span>.</p>
+      <div id="likes-root"></div>
+      <div class="nav">
+        <button type="button" class="btn ghost" data-action="back">Back</button>
+        <button type="button" class="btn" data-action="next">Next</button>
+      </div>
+    </div>
+
+    <div class="qstep panel" data-panel="2" hidden>
+      <h3 tabindex="-1">Love Languages</h3>
+      <p class="hint">Rank with the number buttons, 1 to 5. Each number lands in the slot beside that line, and each number is used once. 1 is the one you would put first. Then take your best guess for <span class="nm-partner">your partner</span>. The card opens a warm conversation. It never scores a guess.</p>
+      <div id="rank-root"></div>
+      <div class="nav">
+        <button type="button" class="btn ghost" data-action="back">Back</button>
+        <button type="button" class="btn" data-action="next">Next</button>
+      </div>
+    </div>
+
+    <div class="qstep panel" data-panel="3" hidden>
+      <h3 tabindex="-1">Role Play</h3>
+      <p class="hint">Each Role Play card suggests a playful scenario, then asks you both: <span class="quote">"What's your idea? What would you like to do?"</span> The $40 deck includes 5 Role Play cards. You can double your cards for an extra $20 and add 5 extra Role Play cards.</p>
+      <div id="role-fields"></div>
+      <div class="nav">
+        <button type="button" class="btn ghost" data-action="back">Back</button>
+        <button type="button" class="btn" data-action="next">Next</button>
+      </div>
+    </div>
+
+    <div class="qstep panel" data-panel="4" hidden>
+      <h3 tabindex="-1">Spicy Thoughts</h3>
+      <p class="quote">"Get as naughty as you like, it's your cards."</p>
+      <p class="hint">For privacy, we only use the first letter of your name. You can choose to answer these. Every question is optional. Your answers become a suggested scenario and an open question for you both, never a statement about one of you.</p>
+      <div id="spicy-fields"></div>
+      <div class="nav">
+        <button type="button" class="btn ghost" data-action="back">Back</button>
+        <button type="button" class="btn" data-action="next">Preview &amp; Print</button>
+      </div>
+    </div>
+
+    <div class="qstep panel" id="step-preview" data-panel="5" hidden>
+      <div class="no-print">
+        <h3 tabindex="-1">Preview &amp; Print</h3>
+        <p id="preview-blurb" class="hint"></p>
+        <div class="toggles">
+          <button type="button" class="choice" data-action="print-mode" data-mode="bg" aria-pressed="true">Print with background</button>
+          <button type="button" class="choice" data-action="print-mode" data-mode="ink" aria-pressed="false">Print without background</button>
+          <button type="button" class="btn" data-action="print">Print sample cards</button>
+        </div>
+      </div>
+      <div id="card-sheet" class="sheet mode-bg" aria-live="polite"></div>
+      <div class="demo-pay no-print">
+        <p class="demo-kicker">Interactive demo preview</p>
+        <h3>Opening soon — Stripe checkout coming soon</h3>
+        <p>This walkthrough is here so you can click through your cards. Your full deck is part of checkout, which is not open yet.</p>
+      </div>
+      <div class="nav no-print">
+        <button type="button" class="btn ghost" data-action="back">Back</button>
+        <span></span>
+      </div>
+    </div>
+  </div>
+</section>
 
 <footer><div class="wrap">&copy; 2026 Couples Love Cards &middot; Development and Growth Pty Ltd &middot; ABN 75 134 879 315</div></footer>
+<script>
+(function () {
+  var PERMISSION = "Ada and Craig have given their permission for their example to be featured on the website.";
+  var LABELS = ["Names & Tier", "Your Story", "Love Languages", "Role Play", "Spicy Thoughts", "Preview & Print"];
+  var TONE = {
+    past: ["#b0305a", "#5a1530"],
+    present: ["#7a2044", "#b0305a"],
+    future: ["#6e4a16", "#5a1530"],
+    date: ["#b0305a", "#6e4a16"],
+    rank: ["#b0305a", "#6e2040"],
+    role: ["#5a1530", "#b0305a"],
+    spicy: ["#3d1020", "#7a2044"],
+    travel: ["#7a2044", "#5a1530"],
+    deep: ["#3d1020", "#5a1530"],
+    grow: ["#6e4a16", "#b0305a"]
+  };
+  var SIGN_RANGES = [
+    [101, 119, "Capricorn"], [120, 218, "Aquarius"], [219, 320, "Pisces"], [321, 419, "Aries"],
+    [420, 520, "Taurus"], [521, 620, "Gemini"], [621, 722, "Cancer"], [723, 822, "Leo"],
+    [823, 922, "Virgo"], [923, 1022, "Libra"], [1023, 1121, "Scorpio"], [1122, 1221, "Sagittarius"],
+    [1222, 1231, "Capricorn"]
+  ];
+  var SIGN_LINE = {
+    Aries: "bold, bright and full of spark",
+    Taurus: "warm, steady and wonderfully loyal",
+    Gemini: "bright, curious and always fun",
+    Cancer: "tender, caring and deeply intuitive",
+    Leo: "radiant, generous and big-hearted",
+    Virgo: "thoughtful, kind and quietly devoted",
+    Libra: "graceful, romantic and fair-minded",
+    Scorpio: "passionate, loyal and magnetic",
+    Sagittarius: "adventurous, optimistic and joyful",
+    Capricorn: "dependable, determined and quietly romantic",
+    Aquarius: "original, kind-hearted and endlessly interesting",
+    Pisces: "dreamy, gentle and endlessly compassionate"
+  };
+  var STORY = [
+    { group: "Past", id: "meet", label: "How did you and <span class=\"nm-partner\">your partner</span> first meet? Where were you, and what do you remember most about that day?", ph: "Where you were, and the moment you still picture" },
+    { group: "Past", id: "together", label: "When did you and <span class=\"nm-partner\">your partner</span> first get together?", ph: "The day, and what was happening around it" },
+    { group: "Past", id: "noticed", label: "What was the first thing you noticed about <span class=\"nm-partner\">your partner</span>?", ph: "What you noticed, and what you thought" },
+    { group: "Past", id: "memories", label: "What are your favourite memories of you and <span class=\"nm-partner\">your partner</span> together?", ph: "One or more memories you love to walk through" },
+    { group: "Past", id: "joke", label: "What's an inside joke, nickname or saying only you and <span class=\"nm-partner\">your partner</span> get?", ph: "Where it came from, and when you use it" },
+    { group: "Past", id: "storyTell", label: "What's a story about you and <span class=\"nm-partner\">your partner</span> that you love telling?", ph: "Tell it from the beginning" },
+    { group: "Present", id: "describeYou", label: "Describe yourself. Three words, and something you do that shows it.", ph: "Three words, and a little example" },
+    { group: "Present", id: "describePartner", label: "Describe <span class=\"nm-partner\">your partner</span>. Three words, and something they do that shows it.", ph: "Your best sense of them" },
+    { group: "Present", id: "hobbiesYou", label: "What do you like to do for fun?", ph: "Hobbies and little pleasures" },
+    { group: "Present", id: "hobbiesPartner", label: "What do you think <span class=\"nm-partner\">your partner</span> loves to do for fun?", ph: "Your best guess" },
+    { group: "Present", id: "togetherFun", label: "What do you and <span class=\"nm-partner\">your partner</span> love doing together?", ph: "A favourite day or evening" },
+    { group: "Present", id: "feelLoved", label: "What does <span class=\"nm-partner\">your partner</span> do that makes you feel loved?", ph: "A recent time, and what it meant to you" },
+    { group: "Date night", id: "foodYou", label: "What are your favourite food, drink and treat?", ph: "The ones you would love to share" },
+    { group: "Date night", id: "foodPartner", label: "What do you think are <span class=\"nm-partner\">your partner</span>'s favourite food, drink and treat?", ph: "Your best guess" },
+    { group: "Date night", id: "dateYou", label: "How would you plan a perfect date night or anniversary with <span class=\"nm-partner\">your partner</span>?", ph: "Where you would go, and how the evening feels" },
+    { group: "Date night", id: "datePartner", label: "What kind of date night do you think <span class=\"nm-partner\">your partner</span> would love to plan?", ph: "Your best guess" },
+    { group: "Looking ahead", id: "travelYou", label: "If you could go anywhere together, where would you love to go, and why?", ph: "A place, and what draws you" },
+    { group: "Looking ahead", id: "travelPartner", label: "Where do you think <span class=\"nm-partner\">your partner</span> would pick?", ph: "Your best guess of their place" },
+    { group: "Looking ahead", id: "goal", label: "What's a big goal you and <span class=\"nm-partner\">your partner</span> could chase together?", ph: "What it would look like, and a first step" },
+    { group: "Looking ahead", id: "at80", label: "Picture you and <span class=\"nm-partner\">your partner</span> at 80. Where are you, and what are you laughing about?", ph: "The picture you hope for" },
+    { group: "Looking ahead", id: "tradition", label: "What's a little tradition you'd love to start, just for the two of you?", ph: "Paint the picture" },
+    { group: "Looking ahead", id: "before80", label: "What would you love to do together before you're 80?", ph: "Why it matters to you" },
+    { group: "Looking ahead", id: "learn", label: "What's something new you'd love to learn side by side?", ph: "Why that, and when you could start" },
+    { group: "Looking ahead", id: "adventure", label: "What's a wild adventure you'd love to take together?", ph: "What draws you to it" },
+    { group: "Looking ahead", id: "moreOf", label: "What would you love a little more of together? Share it as a wish.", ph: "A wish, in your own words" },
+    { group: "Friends", id: "friends", label: "How do you think <span class=\"nm-partner\">your partner</span>'s friends would describe <span class=\"nm-partner\">your partner</span>?", ph: "The words you think they would use" }
+  ];
+  var PAIRS = [
+    { id: "home", left: "Homebody", right: "Adventurer" },
+    { id: "plan", left: "Planner", right: "Spontaneous" },
+    { id: "bird", left: "Early bird", right: "Night owl" },
+    { id: "talk", left: "Talker", right: "Listener" }
+  ];
+  var LOVE = ["Words of affirmation", "Quality time", "Physical touch", "Acts of service", "Gifts"];
+  var DATES = ["Dinner somewhere new", "A night in with a film", "Dancing or live music", "A picnic outdoors", "Cooking together at home"];
+  var ROLE = [
+    { id: "rp1", q: "<span class=\"nm-you\">You</span>, what's a role play you'd love to try with <span class=\"nm-partner\">your partner</span>?" },
+    { id: "rp2", q: "What's another way you'd love to meet <span class=\"nm-partner\">your partner</span> as if you were strangers?" },
+    { id: "rp3", q: "What's a film or story scene you'd love to act out together?" },
+    { id: "rp4", q: "What's a playful spy scene you'd love to try with <span class=\"nm-partner\">your partner</span>?" },
+    { id: "rp5", q: "What's a mix-and-match of scenes you'd love to share?" },
+    { id: "rp6", extra: true, q: "What's a slow dance at home you'd love to act out?" },
+    { id: "rp7", extra: true, q: "What's a beach or sunset scene you'd love to step into together?" },
+    { id: "rp8", extra: true, q: "What's a dinner scene with a secret little game you'd love to play?" },
+    { id: "rp9", extra: true, q: "What's a rainy-night scene you'd love to share under one umbrella?" },
+    { id: "rp10", extra: true, q: "What's a fancy dinner where you'd love to meet all over again?" }
+  ];
+  var SPICY = [
+    { id: "q1", title: "Something You Both Love", q: "Describe something you absolutely love that you do with <span class=\"nm-pi\">your partner</span> (get real spicy)", fallback: "What's something you both love doing together?", tmpl: function (a) { return "Scenario idea: " + a + ", something to enjoy together. What would you both love about it?"; } },
+    { id: "q2", title: "A Little Idea", q: "I love it when <span class=\"nm-pi\">your partner</span> does... (get real spicy)", fallback: "What's a little thing that would make you both smile?", tmpl: function (a) { return "A little idea for the two of you: " + a + ". How would you both feel about making it happen soon?"; } },
+    { id: "q3", title: "A Spicy Idea", q: "<span class=\"nm-yi\">You</span>, what's something that <span class=\"nm-pi\">your partner</span> does for you that really gets you a bit hot and bothered?", fallback: "What's a sweet moment you both would love more of?", tmpl: function (a) { return "Here's a spicy idea: " + a + ". Would you both be interested in trying it?"; } },
+    { id: "q4", title: "A Sweet Idea to Share", q: "<span class=\"nm-pi\">Your partner</span>, what's something that <span class=\"nm-yi\">you</span> <span class=\"nm-verb\">do</span> that just makes you melt? Answer as your best guess.", fallback: "What would make you both melt, just a little?", tmpl: function (a) { return "A sweet idea to share: " + a + ". What would you both enjoy most about it?"; } },
+    { id: "q5", title: "Something Lovely to Share", q: "What's something else that you enjoy about <span class=\"nm-pi\">your partner</span>? (get real spicy)", fallback: "What's a little thing you both enjoy about spending time together?", tmpl: function (a) { return "Something lovely to share: " + a + ". How could you both enjoy more of it?"; } },
+    { id: "r3", title: "A Little Idea", q: "<span class=\"nm-yi\">You</span>, what's something you'd love <span class=\"nm-pi\">your partner</span> to do for you?", fallback: "What sweet surprise could you both plan for each other soon?", tmpl: function (a) { return "A little idea: " + a + ". Would you both be up for it?"; } },
+    { id: "r4", title: "A Setting for Two", q: "Where or in what setting would you love to share a spicy moment with <span class=\"nm-pi\">your partner</span>?", fallback: "What kind of evening would you both love to share soon?", tmpl: function (a) { return "A setting for a spicy moment together: " + a + ". What would you both add to make it special?"; } },
+    { id: "r5", title: "Explore Together", q: "What's something you'd love the two of you to explore together?", fallback: "What's something new you'd both love to try one day?", tmpl: function (a) { return "Something new to explore together: " + a + ". Where would you both like to start?"; } },
+    { id: "r6", title: "A Playful Idea", q: "What's something you'd love to do with <span class=\"nm-pi\">your partner</span>?", fallback: "What fun thing would you both love to try soon?", tmpl: function (a) { return "A playful idea for the two of you: " + a + ". What would you both add to it?"; } },
+    { id: "r7", title: "For Shits and Giggles", q: "For shits and giggles, what's something that you'd love to do that's intimate, but is also fun and exciting?", fallback: "What's something fun and intimate you'd both love to plan?", tmpl: function (a) { return "For shits and giggles, here's an idea that's intimate, fun and exciting: " + a + ". How would you both like to enjoy it?"; } },
+    { id: "p1", title: "A Beach Moment", q: "<span class=\"nm-yi\">You</span>, describe a romantic moment on the beach you'd love to share with <span class=\"nm-pi\">your partner</span>, just the two of you. (get real spicy)", fallback: "What would a perfect beach evening for the two of you look like?", tmpl: function (a) { return "A romantic moment on the beach, just the two of you: " + a + ". What would make it perfect for you both?"; } },
+    { id: "p2", title: "A Dream Getaway Night", q: "<span class=\"nm-yi\">You</span>, what's your dream romantic getaway night with <span class=\"nm-pi\">your partner</span>?", fallback: "What romantic night away would you both love to plan?", tmpl: function (a) { return "A dream romantic getaway night for the two of you: " + a + ". Which part would you both love most?"; } },
+    { id: "p3", title: "A Surprise Idea", q: "What's a surprise you'd love <span class=\"nm-pi\">your partner</span> to plan for you? (get real spicy)", fallback: "What sweet surprise would you both love to share?", tmpl: function (a) { return "A surprise idea for the two of you: " + a + ". How would you both like it to unfold?"; } }
+  ];
+  var EXAMPLE = {
+    pronoun: "he",
+    fields: {
+      you: "Ada",
+      partner: "Craig",
+      bdayYou: "",
+      bdayPartner: "",
+      meet: "Meeting at a friend's barbecue, where Craig was flipping sausages and noticed my laugh from across the garden.",
+      together: "Getting together after a phone call that lasted until 2 am, one Saturday in spring.",
+      noticed: "I thought he was lovely, and so easy to talk to.",
+      memories: "The rainy weekend in the cabin when the power went out. I think Craig may pick dancing under an awning at the markets.",
+      joke: "Craig calls me Sunny, from a giant sun hat on our first picnic. He might say Team Pancake.",
+      storyTell: "Craig drove two hours with sunflowers. He might tell the story of the cat on the keyboard.",
+      describeYou: "Warm, curious and loyal",
+      describePartner: "Kind, funny and steady",
+      hobbiesYou: "Painting, baking, and reading with a cup of tea",
+      hobbiesPartner: "Fishing, tinkering in the shed, camping and long bike rides",
+      togetherFun: "Our evening video call with a cup of tea, and cooking the same recipe in two kitchens",
+      feelLoved: "A song from Craig each morning, and the little letters I write back",
+      foodYou: "Pumpkin soup and peppermint tea",
+      foodPartner: "A good cup of tea and a meat pie",
+      dateYou: "A sunset beach picnic with strawberries and bubbles",
+      datePartner: "A cosy Italian dinner and a waterfront walk",
+      travelYou: "A beach with coconut palms and little waves",
+      travelPartner: "A farm park with tractors",
+      goal: "A little home by the coast. I think Craig may love building a tiny cabin together.",
+      at80: "On a porch by the sea, or a caravan trip, still teasing each other",
+      tradition: "Sunday pancakes, even on a video call",
+      before80: "Seeing the northern lights together. I think Craig may want a long train journey.",
+      learn: "Italian cooking side by side. I think Craig may choose salsa dancing.",
+      adventure: "A sunrise hot air balloon ride. I think Craig may choose a safari.",
+      moreOf: "A little more slow time together, with no phones",
+      friends: "Easy-going and always up for a laugh, with a thoughtful, gentle side behind the joker",
+      rp1: "going to a bar and pretending you don't know each other",
+      rp2: "meeting as strangers at a fancy hotel bar",
+      rp3: "acting out a scene from a classic romantic film, dancing in the rain",
+      rp4: "a spy movie scene with secret code words",
+      rp5: "meeting as strangers at a hotel bar, then slipping into a spy movie scene with secret code words and dancing in the rain",
+      rp6: "a slow dance in the kitchen at midnight with the fairy lights on",
+      rp7: "a sunset walk and a slow kiss as the waves roll in",
+      rp8: "swapping secret notes over a candlelit dinner",
+      rp9: "sharing one umbrella and dancing in the rain",
+      rp10: "a fancy dinner where you meet all over again",
+      q1: "a long, slow kiss goodnight, and ending the night cuddled up close, whispering sweet nothings",
+      q2: "a whispered something sweet at the airport hello, and a slow, lingering kiss",
+      q3: "that slow smile across the room, and a cheeky good-morning message",
+      q4: "a goodnight, gorgeous at the end of the call, and laughing together at the silliest jokes",
+      q5: "holding each other close and not wanting to let go",
+      r3: "a candlelit dinner, a slow shoulder massage afterwards, and a sweet note on the pillow",
+      r4: "a cosy cabin with a roaring fire, or a quiet beach house at sunset",
+      r5: "a couples' dance class, then a moonlit walk home",
+      r6: "a cheeky pillow fight, then collapse laughing, or a silly dance-off in the kitchen",
+      r7: "a blindfolded taste test of chocolate and strawberries, with lots of giggling",
+      p1: "a sunset walk and a slow kiss as the waves roll in, or lying on a blanket under the stars",
+      p2: "a boutique hotel with a spa bath, rose petals and champagne, or a treehouse retreat with fairy lights",
+      p3: "a weekend away with a handwritten itinerary of romantic little moments, or a candlelit dinner with our song playing"
+    },
+    ranks: {
+      loveYou: { 0: 3, 1: 1, 2: 2, 3: 4, 4: 5 },
+      lovePartner: { 0: 4, 1: 2, 2: 1, 3: 3, 4: 5 },
+      dateYou: { 0: 3, 1: 2, 2: 5, 3: 1, 4: 4 },
+      datePartner: { 0: 2, 1: 4, 2: 3, 3: 5, 4: 1 }
+    },
+    likes: {
+      you: { home: "Homebody", plan: "Planner", bird: "Early bird", talk: "Listener" },
+      partner: { home: "Adventurer", plan: "Spontaneous", bird: "Night owl", talk: "Talker" }
+    }
+  };
+
+  var state = {
+    step: 0,
+    tier: "40",
+    example: false,
+    mode: "bg",
+    pronoun: "",
+    ranks: { loveYou: {}, lovePartner: {}, dateYou: {}, datePartner: {} },
+    likes: { you: {}, partner: {} }
+  };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function quote(s) { return "\u201C" + esc(s) + "\u201D"; }
+  function val(id) {
+    var el = document.querySelector('[data-field="' + id + '"]');
+    return el ? String(el.value || "").trim() : "";
+  }
+  function you() { return val("you") || "You"; }
+  function partner() { return val("partner") || "your partner"; }
+  function poss(name) { return /s$/i.test(name) ? name + "'" : name + "'s"; }
+  function tidy(s) { return String(s || "").trim().replace(/\s+/g, " ").replace(/[.?!]+$/, ""); }
+  function toInitials(text) {
+    var t = text;
+    var pairs = [];
+    var a = val("you");
+    var b = val("partner");
+    if (a.length > 1) pairs.push([a, a.charAt(0).toUpperCase()]);
+    if (b.length > 1) pairs.push([b, b.charAt(0).toUpperCase()]);
+    pairs.sort(function (x, y) { return y[0].length - x[0].length; });
+    pairs.forEach(function (pair) {
+      var re = new RegExp("\\b" + pair[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "gi");
+      t = t.replace(re, pair[1]);
+    });
+    return t;
+  }
+  function spicyWho() {
+    var a = val("you");
+    var b = val("partner");
+    if (!a && !b) return "Initials only";
+    return (a ? a.charAt(0).toUpperCase() : "\u2022") + " & " + (b ? b.charAt(0).toUpperCase() : "\u2022");
+  }
+  function namesWho() { return you() + " & " + partner(); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function emptyRanks() { return { loveYou: {}, lovePartner: {}, dateYou: {}, datePartner: {} }; }
+  function emptyLikes() { return { you: {}, partner: {} }; }
+
+  function fieldHtml(id, labelHtml, placeholder) {
+    return '<div class="field"><label class="qlabel" for="f-' + id + '">' + labelHtml + '</label><textarea id="f-' + id + '" data-field="' + id + '" rows="2" placeholder="' + esc(placeholder || "") + '"></textarea></div>';
+  }
+
+  function buildFields() {
+    var story = "";
+    var group = "";
+    STORY.forEach(function (item) {
+      if (item.group !== group) {
+        group = item.group;
+        story += '<h4 class="group-title">' + esc(group) + "</h4>";
+      }
+      story += fieldHtml(item.id, item.label, item.ph);
+    });
+    document.getElementById("story-fields").innerHTML = story;
+
+    var likes = "";
+    PAIRS.forEach(function (pair) {
+      likes += '<div class="pair"><h4>' + esc(pair.left) + " or " + esc(pair.right).toLowerCase() + "</h4><div class=\"two-col\">";
+      ["you", "partner"].forEach(function (who) {
+        likes += '<div><span class="like-cap">' + (who === "you" ? '<span class="nm-you">You</span>' : '<span class="nm-partner">Your partner</span> <span class="opt">(your best guess)</span>') + '</span><div class="choice-row">';
+        [pair.left, pair.right].forEach(function (word) {
+          likes += '<button type="button" class="choice" data-action="like" data-who="' + who + '" data-pair="' + pair.id + '" data-val="' + esc(word) + '">' + esc(word) + "</button>";
+        });
+        likes += "</div></div>";
+      });
+      likes += "</div></div>";
+    });
+    document.getElementById("likes-root").innerHTML = likes;
+
+    var ranks = "";
+    ranks += rankSet("loveYou", '<span class="nm-you">You</span>, rank how you love <span class="nm-partner">your partner</span> to show love.', LOVE);
+    ranks += rankSet("lovePartner", '<span class="nm-you">You</span>, rank how you think <span class="nm-partner">your partner</span> loves to be shown love.', LOVE);
+    ranks += rankSet("dateYou", '<span class="nm-you">You</span>, rank your ideal date nights with <span class="nm-partner">your partner</span>.', DATES);
+    ranks += rankSet("datePartner", '<span class="nm-you">You</span>, rank the date nights you think <span class="nm-partner">your partner</span> would love.', DATES);
+    document.getElementById("rank-root").innerHTML = ranks;
+
+    var role = "";
+    var extra = false;
+    ROLE.forEach(function (item) {
+      if (item.extra && !extra) {
+        extra = true;
+        role += '<h4 class="group-title">5 extra Role Play cards</h4><p id="role-extra-note" class="hint"></p>';
+      }
+      role += fieldHtml(item.id, item.q, "A playful scenario, in a short phrase");
+    });
+    document.getElementById("role-fields").innerHTML = role;
+
+    var spicy = "";
+    SPICY.forEach(function (item) {
+      spicy += fieldHtml(item.id, item.q, "A scenario for the two of you");
+    });
+    document.getElementById("spicy-fields").innerHTML = spicy;
+  }
+
+  function rankSet(group, legend, options) {
+    var html = '<fieldset class="rank-set"><legend>' + legend + "</legend>";
+    options.forEach(function (label, i) {
+      html += '<div class="rank-row"><div class="nums">';
+      for (var n = 1; n <= 5; n++) {
+        html += '<button type="button" class="num-btn" data-action="rank" data-group="' + group + '" data-opt="' + i + '" data-rank="' + n + '" aria-pressed="false" aria-label="' + n + " for " + esc(label) + '">' + n + "</button>";
+      }
+      html += '</div><span>' + esc(label) + '</span><span class="slot" data-slot="' + group + ":" + i + '">\u2013</span></div>';
+    });
+    return html + "</fieldset>";
+  }
+
+  function paintNames() {
+    var y = you();
+    var p = partner();
+    document.querySelectorAll(".nm-you").forEach(function (el) { el.textContent = y; });
+    document.querySelectorAll(".nm-partner").forEach(function (el) { el.textContent = p; });
+    var yi = val("you");
+    var pi = val("partner");
+    document.querySelectorAll(".nm-yi").forEach(function (el) { el.textContent = yi ? yi.charAt(0).toUpperCase() : "you"; });
+    document.querySelectorAll(".nm-pi").forEach(function (el) { el.textContent = pi ? pi.charAt(0).toUpperCase() : "your partner"; });
+    document.querySelectorAll(".nm-verb").forEach(function (el) { el.textContent = yi ? "does" : "do"; });
+  }
+  function paintRanks() {
+    document.querySelectorAll(".num-btn").forEach(function (btn) {
+      var g = state.ranks[btn.getAttribute("data-group")] || {};
+      var on = Number(g[btn.getAttribute("data-opt")]) === Number(btn.getAttribute("data-rank"));
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.querySelectorAll("[data-slot]").forEach(function (slot) {
+      var bits = slot.getAttribute("data-slot").split(":");
+      var g = state.ranks[bits[0]] || {};
+      var v = g[bits[1]];
+      slot.textContent = v ? String(v) : "\u2013";
+    });
+  }
+  function paintLikes() {
+    document.querySelectorAll('[data-action="like"]').forEach(function (btn) {
+      var who = btn.getAttribute("data-who");
+      var pair = btn.getAttribute("data-pair");
+      var on = state.likes[who] && state.likes[who][pair] === btn.getAttribute("data-val");
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function paintPronoun() {
+    document.querySelectorAll('[data-action="pronoun"]').forEach(function (btn) {
+      btn.setAttribute("aria-pressed", state.pronoun === btn.getAttribute("data-val") ? "true" : "false");
+    });
+  }
+  function paintTier() {
+    document.querySelectorAll("[data-tier-pick]").forEach(function (btn) {
+      var on = btn.getAttribute("data-tier-pick") === state.tier;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.classList.toggle("best", on);
+    });
+    var selected = document.getElementById("tier-selected");
+    if (selected) {
+      selected.textContent = state.tier === "60"
+        ? "The $60 deck is selected. You can double your cards for an extra $20."
+        : "The $40 deck is selected.";
+    }
+    var extra = document.getElementById("role-extra-note");
+    if (extra) {
+      extra.textContent = state.tier === "60"
+        ? "Included in the $60 deck you selected."
+        : "Included when you double your cards for an extra $20.";
+    }
+  }
+  function paintExample() {
+    var banner = document.getElementById("example-banner");
+    if (banner) banner.hidden = !state.example;
+  }
+  function paintProgress() {
+    var status = document.getElementById("step-status");
+    if (status) status.textContent = "Step " + (state.step + 1) + " of 6 \u00b7 " + LABELS[state.step];
+    document.querySelectorAll('[data-action="goto"]').forEach(function (btn) {
+      var on = Number(btn.getAttribute("data-step")) === state.step;
+      btn.classList.toggle("on", on);
+      if (on) btn.setAttribute("aria-current", "step");
+      else btn.removeAttribute("aria-current");
+    });
+  }
+  function paintAll() {
+    paintNames();
+    paintRanks();
+    paintLikes();
+    paintPronoun();
+    paintTier();
+    paintExample();
+    paintProgress();
+  }
+  function setMode(mode) {
+    state.mode = mode === "ink" ? "ink" : "bg";
+    var sheet = document.getElementById("card-sheet");
+    sheet.classList.toggle("mode-bg", state.mode === "bg");
+    sheet.classList.toggle("mode-ink", state.mode === "ink");
+    document.querySelectorAll('[data-action="print-mode"]').forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-mode") === state.mode ? "true" : "false");
+    });
+  }
+
+  function showStep(i, doScroll) {
+    state.step = i;
+    document.querySelectorAll(".qstep").forEach(function (el, n) { el.hidden = n !== i; });
+    paintProgress();
+    if (i === 5) renderCards();
+    if (doScroll) {
+      var builder = document.getElementById("builder");
+      if (builder && builder.scrollIntoView) builder.scrollIntoView({ behavior: "smooth", block: "start" });
+      var heading = document.querySelector(".qstep:not([hidden]) h3");
+      if (heading) heading.focus();
+    }
+  }
+
+  function loadExample() {
+    state.example = true;
+    Object.keys(EXAMPLE.fields).forEach(function (id) {
+      var el = document.querySelector('[data-field="' + id + '"]');
+      if (el) el.value = EXAMPLE.fields[id];
+    });
+    state.pronoun = EXAMPLE.pronoun;
+    state.ranks = clone(EXAMPLE.ranks);
+    state.likes = clone(EXAMPLE.likes);
+    paintAll();
+    var banner = document.getElementById("example-banner");
+    if (state.step === 5) renderCards();
+    if (banner && banner.scrollIntoView) banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function clearOwn() {
+    state.example = false;
+    state.pronoun = "";
+    state.ranks = emptyRanks();
+    state.likes = emptyLikes();
+    document.querySelectorAll("[data-field]").forEach(function (el) { el.value = ""; });
+    paintAll();
+    showStep(0, true);
+  }
+  function setRank(group, opt, rank) {
+    var g = state.ranks[group];
+    if (!g) return;
+    if (Number(g[opt]) === rank) {
+      delete g[opt];
+    } else {
+      Object.keys(g).forEach(function (k) { if (Number(g[k]) === rank) delete g[k]; });
+      g[opt] = rank;
+    }
+    paintRanks();
+  }
+  function setLike(who, pair, value) {
+    if (!state.likes[who]) state.likes[who] = {};
+    if (state.likes[who][pair] === value) delete state.likes[who][pair];
+    else state.likes[who][pair] = value;
+    paintLikes();
+  }
+
+  function sunSign(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    if (!m) return "";
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if (y < 1900 || y > 2100) return "";
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return "";
+    var md = mo * 100 + d;
+    for (var i = 0; i < SIGN_RANGES.length; i++) {
+      if (md >= SIGN_RANGES[i][0] && md <= SIGN_RANGES[i][1]) return SIGN_RANGES[i][2];
+    }
+    return "";
+  }
+  function signBit(name, sign) {
+    var art = (sign === "Aries" || sign === "Aquarius") ? "an" : "a";
+    return esc(name) + " is " + art + " " + esc(sign) + " \u2014 " + esc(SIGN_LINE[sign]);
+  }
+
+  function addCard(list, kind, cat, title, body, tone, who, foot, deeper) {
+    list.push({ kind: kind, cat: cat, title: title, body: body, tone: tone, who: who, foot: foot || "", deeper: !!deeper });
+  }
+  function addLabel(list, text) { list.push({ label: text }); }
+
+  function bothOrOpen(answerA, answerB, filled, open) {
+    if (answerA || answerB) return filled;
+    return open;
+  }
+
+  function buildCards() {
+    var y = you();
+    var p = partner();
+    var ye = esc(y);
+    var pe = esc(p);
+    var cards = [];
+    var meet = val("meet"), together = val("together"), noticed = val("noticed");
+    var memories = val("memories"), joke = val("joke"), storyTell = val("storyTell");
+    var describeYou = val("describeYou"), describePartner = val("describePartner");
+    var hobbiesYou = val("hobbiesYou"), hobbiesPartner = val("hobbiesPartner");
+    var togetherFun = val("togetherFun"), feelLoved = val("feelLoved");
+    var foodYou = val("foodYou"), foodPartner = val("foodPartner");
+    var dateYou = val("dateYou"), datePartner = val("datePartner");
+    var travelYou = val("travelYou"), travelPartner = val("travelPartner");
+    var goal = val("goal"), at80 = val("at80"), tradition = val("tradition");
+    var before80 = val("before80"), learn = val("learn"), adventure = val("adventure"), moreOf = val("moreOf");
+    var friends = val("friends");
+
+    addLabel(cards, "Your cards");
+    addCard(cards, "regular", "Past", "How You Met",
+      meet ? ye + " remembers it like this: " + quote(meet) + " " + pe + ", what do you remember most about that day?"
+        : ye + " and " + pe + ", how did you first meet? What do you each remember most about that day?",
+      "past", "names");
+    addCard(cards, "regular", "Past", "Getting Together",
+      together ? ye + " remembers it like this: " + quote(together) + " " + pe + ", what do you remember about that moment?"
+        : ye + " and " + pe + ", when did you first get together, and what do you each remember?",
+      "past", "names");
+    addCard(cards, "regular", "Past", "The First Thing You Noticed",
+      noticed ? ye + " remembers noticing this: " + quote(noticed) + " " + pe + ", what do you remember noticing first?"
+        : ye + " and " + pe + ", what was the first thing you noticed about each other?",
+      "past", "names");
+    addCard(cards, "regular", "Past", "Favourite Memories",
+      memories ? ye + " recommends this one: " + quote(memories) + " " + pe + ", what do you remember about it? Then add a favourite of your own."
+        : ye + " and " + pe + ", which favourite memories would you love to walk through together?",
+      "past", "names");
+    addCard(cards, "regular", "Past", "Inside Jokes and Nicknames",
+      joke ? ye + " says: " + quote(joke) + " " + pe + ", where did your favourite saying come from? When do you two use it?"
+        : ye + " and " + pe + ", what's an inside joke or nickname only you two get?",
+      "past", "names");
+    addCard(cards, "regular", "Past", "A Story You Love Telling",
+      storyTell ? ye + " loves telling this: " + quote(storyTell) + " " + pe + ", tell it your way, from the very beginning."
+        : ye + " and " + pe + ", what's a story about the two of you that you love telling?",
+      "past", "names");
+    addCard(cards, "regular", "Present", "Describe Your Partner",
+      (describeYou || describePartner)
+        ? ye + (describePartner ? " describes " + pe + " as " + quote(describePartner) : " has a picture of " + pe) + (describeYou ? ", and wonders if " + pe + " may see " + ye + " as " + quote(describeYou) : "") + ". " + pe + ", what would you add about yourself?"
+        : ye + " and " + pe + ", how would you describe each other in three warm words?",
+      "present", "names");
+    addCard(cards, "regular", "Present", "Your Hobbies",
+      bothOrOpen(hobbiesYou, hobbiesPartner,
+        ye + (hobbiesYou ? " loves this: " + quote(hobbiesYou) + ". " : "") + (hobbiesPartner ? ye + " thinks " + pe + " may love this: " + quote(hobbiesPartner) + ". " : "") + ye + ", " + pe + ", what would you love to try together one day?",
+        ye + " and " + pe + ", what would you love to try together one day?"),
+      "present", "names");
+    addCard(cards, "regular", "Present", "What You Love Doing Together",
+      togetherFun ? ye + " loves this: " + quote(togetherFun) + " " + pe + ", what's your favourite part? How would you make the next one extra special?"
+        : ye + " and " + pe + ", what do you love doing together, and how would you make the next time extra special?",
+      "present", "names");
+    addCard(cards, "regular", "Present", "Special and Loved",
+      feelLoved ? ye + " shares this: " + quote(feelLoved) + " " + pe + ", what do you love most about that? Tell each other one small thing that made you smile today."
+        : ye + " and " + pe + ", what does the other do that makes you feel loved?",
+      "present", "names");
+    addCard(cards, "regular", "Present", "Favourite Food, Drink and Treat",
+      bothOrOpen(foodYou, foodPartner,
+        (foodYou ? ye + " may love this: " + quote(foodYou) + ". " : "") + (foodPartner ? ye + " thinks " + pe + " may love this: " + quote(foodPartner) + ". " : "") + pe + ", what's the treat you'd love to share this week?",
+        ye + " and " + pe + ", what food, drink and treat would you love to share?"),
+      "present", "names");
+    addCard(cards, "regular", "Date Night", "Your Perfect Date Night",
+      bothOrOpen(dateYou, datePartner,
+        (dateYou ? ye + " suggests this: " + quote(dateYou) + ". " : "") + (datePartner ? ye + " thinks " + pe + " may plan this: " + quote(datePartner) + ". " : "") + ye + ", " + pe + ", which would you love to do first, and what would you add?",
+        ye + " and " + pe + ", how would you plan a perfect date night, and what would you each add?"),
+      "date", "names");
+    addCard(cards, "regular", "Travel", "Around the World",
+      bothOrOpen(travelYou, travelPartner,
+        (travelYou ? ye + " recommends this: " + quote(travelYou) + ". " : "") + (travelPartner ? ye + " thinks " + pe + " may prefer this: " + quote(travelPartner) + ". " : "") + "What would you love to show each other there?",
+        ye + " and " + pe + ", where would you love to go together, and what would you show each other?"),
+      "travel", "names");
+    addCard(cards, "regular", "Future", "A Big Goal Together",
+      goal ? ye + " dreams of this: " + quote(goal) + " " + ye + ", " + pe + ", what would it look like, and what's the first step you'd take together?"
+        : ye + " and " + pe + ", what's a big goal you could chase together, and what's the first step?",
+      "future", "names");
+    addCard(cards, "regular", "Future", "Still Us at 80",
+      at80 ? ye + " pictures this: " + quote(at80) + " Where are you, and what are you laughing about?"
+        : ye + " and " + pe + ", picture yourselves at 80. Where are you, and what are you laughing about?",
+      "future", "names");
+    addCard(cards, "regular", "Future", "A Little Tradition",
+      tradition ? ye + " suggests this: " + quote(tradition) + " " + ye + ", " + pe + ", how would you make it yours?"
+        : ye + " and " + pe + ", what little tradition would you love to start, just for the two of you?",
+      "future", "names");
+
+    var sy = sunSign(val("bdayYou"));
+    var sp = sunSign(val("bdayPartner"));
+    if (sy || sp) {
+      var bits = [];
+      if (sy) bits.push(signBit(y, sy));
+      if (sp) bits.push(signBit(p, sp));
+      addCard(cards, "regular", "Stars", "How You Two Shine",
+        bits.join(" ") + " What do you love about the way you two shine together?",
+        "future", "names");
+    }
+
+    var anyLike = false;
+    PAIRS.forEach(function (pair) {
+      if ((state.likes.you && state.likes.you[pair.id]) || (state.likes.partner && state.likes.partner[pair.id])) anyLike = true;
+    });
+    if (anyLike) {
+      var rows = PAIRS.map(function (pair) {
+        var a = (state.likes.you && state.likes.you[pair.id]) || "\u2014";
+        var b = (state.likes.partner && state.likes.partner[pair.id]) || "\u2014";
+        return '<div class="prr picks"><span class="pk">' + esc(a) + '</span><span class="pro">' + esc(pair.left) + " or " + esc(pair.right).toLowerCase() + '</span><span class="pk">' + esc(b) + "</span></div>";
+      }).join("");
+      addCard(cards, "regular", "Present", "What Are You Two Like?",
+        '<div class="prank"><div class="prh"><span>' + ye + "</span><span></span><span>" + pe + "</span></div>" + rows + "</div>",
+        "present", "names", ye + ", " + pe + ", which mix makes you laugh the most, and what would a perfect day look like for both of you?");
+    }
+    if (friends) {
+      addCard(cards, "regular", "Present", "What Your Friends Would Say",
+        ye + " thinks " + pe + "'s friends would say this: " + quote(friends) + " " + pe + ", what would you add about yourself?",
+        "present", "names");
+    }
+
+    addLabel(cards, "Love languages and rankings");
+    addCard(cards, "rank", "Ranking", "Love Language Ranking", rankTable("loveYou", "lovePartner", LOVE), "rank", "names",
+      pe + ", which parts did you hope " + ye + " would get right? " + ye + ", what surprised you about how " + pe + " sees you?");
+    addCard(cards, "rank", "Ranking", "Ideal Date Night", rankTable("dateYou", "datePartner", DATES), "rank", "names",
+      pe + ", which parts did you hope " + ye + " would get right? " + ye + ", what surprised you about how " + pe + " sees you? Which one of these feels most like you two right now?");
+
+    var roleCount = state.tier === "60" ? ROLE.length : 5;
+    addLabel(cards, "Role Play");
+    for (var r = 0; r < roleCount; r++) {
+      var answer = tidy(val(ROLE[r].id));
+      var end = "What's your idea? What would you like to do?";
+      var body = answer
+        ? ye + " and " + pe + ", would you both be interested in a role play scenario of " + esc(answer) + "? " + end
+        : ye + " and " + pe + ", what role play scenario would you both be curious to try? " + end;
+      addCard(cards, "role", "Role Play", "Role Play " + (r + 1), body, "role", "names");
+    }
+
+    addLabel(cards, "Spicy Thoughts");
+    SPICY.forEach(function (item) {
+      var raw = tidy(toInitials(val(item.id)));
+      var body = raw ? item.tmpl(esc(raw)) : esc(item.fallback);
+      addCard(cards, "spicy", "Spicy Thoughts", item.title, body, "spicy", "initials", "For privacy, we only use the first letter of your name.");
+    });
+
+    if (state.tier === "60") {
+      addLabel(cards, "Deeper cards");
+      addCard(cards, "regular", "Dig Deeper", "How You Met",
+        bothOrOpen(meet, noticed,
+          (meet ? ye + " remembers this: " + quote(meet) + " " : "") + (noticed ? ye + " also remembers noticing this: " + quote(noticed) + " " : "") + pe + ", what would you add, and what do you love most about how you began?",
+          ye + " and " + pe + ", what do you each love most about how you began?"),
+        "deep", "names", "", true);
+      addCard(cards, "regular", "Dig Deeper", "Favourite Memories",
+        memories ? ye + " recommends this: " + quote(memories) + " " + ye + " and " + pe + ", what would you love to do there with each other?"
+          : ye + " and " + pe + ", which memory would you love to step back into together?",
+        "deep", "names", "", true);
+      addCard(cards, "regular", "Dig Deeper", "Hobbies Side by Side",
+        bothOrOpen(hobbiesYou, hobbiesPartner,
+          (hobbiesYou ? ye + " recommends this: " + quote(hobbiesYou) + ". " : "") + (hobbiesPartner ? pe + " may prefer this: " + quote(hobbiesPartner) + ". " : "") + "What would you love to do there with each other?",
+          ye + " and " + pe + ", which hobby would you love to share, and what would you each bring to it?"),
+        "deep", "names", "", true);
+      addCard(cards, "regular", "Travel", "Around the World",
+        bothOrOpen(travelYou, travelPartner,
+          (travelYou ? ye + " recommends this: " + quote(travelYou) : ye + " has a place in mind") + (travelPartner ? ", and " + pe + " may prefer this: " + quote(travelPartner) : "") + ". What would you love to do there with each other?",
+          ye + " and " + pe + ", where would you love to go, and what would you love to do there with each other?"),
+        "travel", "names", "", true);
+      addCard(cards, "regular", "Date Night", "Your Perfect Date Night",
+        bothOrOpen(dateYou, datePartner,
+          (dateYou ? ye + " suggests this: " + quote(dateYou) + ". " : "") + (datePartner ? pe + " may lean toward this: " + quote(datePartner) + ". " : "") + "What would you love to do first, together?",
+          ye + " and " + pe + ", what would a perfect evening together include?"),
+        "date", "names", "", true);
+      addCard(cards, "regular", "Future", "Still Us at 80",
+        bothOrOpen(at80, goal,
+          (at80 ? ye + " pictures this: " + quote(at80) + " " : "") + (goal ? ye + " also dreams of this: " + quote(goal) + " " : "") + "What stories do you want to be telling?",
+          ye + " and " + pe + ", what stories do you want to be telling at 80?"),
+        "future", "names", "", true);
+      addCard(cards, "regular", "Future", "Learning Side by Side",
+        learn ? ye + " would love this: " + quote(learn) + " " + ye + ", " + pe + ", why that, and when could you start?"
+          : ye + " and " + pe + ", what would you love to learn side by side, and when could you start?",
+        "future", "names", "", true);
+      addCard(cards, "regular", "Future", "Before We're 80",
+        before80 ? ye + " dreams of this: " + quote(before80) + " " + ye + ", " + pe + ", why does it matter, and which part would you plan first?"
+          : ye + " and " + pe + ", what would you love to do together before you're 80?",
+        "future", "names", "", true);
+      addCard(cards, "regular", "Growing", "A Little More Of",
+        moreOf ? ye + "'s wish is this: " + quote(moreOf) + " " + pe + ", what's your wish? How could you make one wish come true this month?"
+          : ye + " and " + pe + ", what would you love a little more of together?",
+        "grow", "names", "", true);
+      addCard(cards, "regular", "Travel", "The Wild Adventure",
+        adventure ? ye + " dreams of this: " + quote(adventure) + " " + pe + ", what's the boldest adventure you'd love to do with " + ye + "?"
+          : ye + " and " + pe + ", what's the boldest adventure you'd love to take together?",
+        "travel", "names", "", true);
+    }
+    return cards;
+  }
+
+  function rankTable(groupYou, groupPartner, options) {
+    var rows = options.map(function (label, i) {
+      var a = state.ranks[groupYou][i];
+      var b = state.ranks[groupPartner][i];
+      return '<div class="prr"><span class="prn">' + esc(a || "\u2013") + '</span><span class="pro">' + esc(label) + '</span><span class="prn">' + esc(b || "\u2013") + "</span></div>";
+    }).join("");
+    return '<div class="prank"><div class="prh"><span>' + esc(you()) + "</span><span></span><span>" + esc(partner()) + "</span></div>" + rows + "</div>";
+  }
+
+  function renderCards() {
+    var sheet = document.getElementById("card-sheet");
+    var blurb = document.getElementById("preview-blurb");
+    if (blurb) {
+      blurb.textContent = state.tier === "60"
+        ? "A live preview of cards written from these answers, for the $60 deck. You can double your cards for an extra $20, with 5 extra Role Play cards and a deeper set of conversation cards in this preview."
+        : "A live preview of cards written from these answers, for the $40 deck, including Role Play cards and Spicy Thoughts bonus cards. You can double your cards for an extra $20.";
+    }
+    paintExample();
+    var n = 0;
+    var html = buildCards().map(function (card) {
+      if (card.label) return '<h4 class="sheet-label">' + esc(card.label) + "</h4>";
+      n += 1;
+      var tone = TONE[card.tone] || TONE.past;
+      var who = card.who === "initials" ? spicyWho() : namesWho();
+      var badge = card.deeper ? '<span class="badge">Deeper</span>' : "";
+      var foot = card.foot ? '<p class="pfoot">' + card.foot + "</p>" : "";
+      var body = card.kind === "rank" || (card.body && card.body.indexOf("<div class=\"prank\"") === 0) ? card.body : '<p class="pbody">' + card.body + "</p>";
+      if (card.kind === "regular" && card.body.indexOf("<div class=\"prank\"") === 0) body = card.body;
+      return '<article class="pcard" data-kind="' + card.kind + '" style="--c1:' + tone[0] + ';--c2:' + tone[1] + '">' +
+        '<div class="ptop"><span class="pcat">' + esc(card.cat) + badge + '</span><span class="pnum">' + n + "</span></div>" +
+        '<p class="pwho">' + esc(who) + "</p>" +
+        '<h3 class="pttl">' + esc(card.title) + "</h3>" +
+        body + foot + "</article>";
+    }).join("");
+    sheet.innerHTML = html;
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-action]");
+    if (!el) return;
+    var action = el.getAttribute("data-action");
+    if (action === "example") loadExample();
+    else if (action === "clear") clearOwn();
+    else if (action === "next") { if (state.step < 5) showStep(state.step + 1, true); }
+    else if (action === "back") { if (state.step > 0) showStep(state.step - 1, true); }
+    else if (action === "goto") showStep(Number(el.getAttribute("data-step")), true);
+    else if (action === "tier") {
+      state.tier = el.getAttribute("data-tier-pick");
+      paintTier();
+      if (state.step === 5) renderCards();
+    } else if (action === "rank") setRank(el.getAttribute("data-group"), el.getAttribute("data-opt"), Number(el.getAttribute("data-rank")));
+    else if (action === "like") setLike(el.getAttribute("data-who"), el.getAttribute("data-pair"), el.getAttribute("data-val"));
+    else if (action === "pronoun") {
+      var next = el.getAttribute("data-val");
+      state.pronoun = state.pronoun === next ? "" : next;
+      paintPronoun();
+    } else if (action === "print-mode") setMode(el.getAttribute("data-mode"));
+    else if (action === "print") { renderCards(); window.print(); }
+  });
+  document.getElementById("builder").addEventListener("input", function (e) {
+    if (e.target.matches('[data-field="you"], [data-field="partner"]')) paintNames();
+  });
+  document.querySelectorAll("a[data-tier]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      state.tier = a.getAttribute("data-tier");
+      paintTier();
+      showStep(0, false);
+    });
+  });
+  window.addEventListener("beforeprint", function () { renderCards(); });
+
+  buildFields();
+  paintAll();
+  setMode("bg");
+  showStep(0, false);
+})();
+</script>
 </body>
 </html>
