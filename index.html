@@ -173,9 +173,18 @@
     .panel{padding:22px 16px}
     button.email-restore{width:100%}
   }
+  #checkout{scroll-margin-top:12px}
+  .checkout-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+  button.btn.slim{padding:8px 16px;font-size:.9rem;box-shadow:none}
+  .test-code-row{margin:18px 0 0;text-align:center}
+  .test-code-link{background:none;border:0;padding:0;margin:0;color:#9a7a84;font-family:Georgia,"Times New Roman",serif;font-size:.78rem;line-height:1.4;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+  .test-code-panel{margin:8px auto 0;max-width:440px;text-align:left}
+  .test-code-panel .field label{font-size:.72rem;letter-spacing:.08em;text-transform:lowercase;color:#9a7a84;font-weight:normal}
+  .test-code-error{color:var(--rose);font-size:.82rem;margin:8px 0 0}
+  .test-code-error:empty{display:none}
   @media print{
     @page{size:A4;margin:8mm}
-    header,.hero,#showcase,#pricing,#features,#trust,footer,.cta-intro,.no-print,.qstep{display:none !important}
+    header,.hero,#showcase,#pricing,#features,#trust,#checkout,footer,.cta-intro,.no-print,.qstep{display:none !important}
     #start,#builder{background:#fff !important;padding:0 !important;max-width:none !important;box-shadow:none !important}
     #step-preview{display:block !important;background:#fff !important;box-shadow:none !important;padding:0 !important}
     #step-preview .no-print{display:none !important}
@@ -186,13 +195,13 @@
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="logo">Couples <span>&hearts;</span> Love Cards</div><a class="btn" style="padding:10px 22px;font-size:1rem" href="#start">Create your cards</a></div></header>
+<header><div class="wrap"><div class="logo">Couples <span>&hearts;</span> Love Cards</div><a class="btn" style="padding:10px 22px;font-size:1rem" href="#checkout">Create your cards</a></div></header>
 
 <div class="hero"><div class="wrap">
   <div class="hearts">&hearts; &hearts; &hearts;</div>
   <h1>Over 60 personalised printable cards for $40</h1>
   <p>Fun, romantic, get-to-know-you love connection cards made just for the two of you, from your own answers. Laugh, remember, dream and connect.</p>
-  <a class="btn" href="#start">Create my cards</a>
+  <a class="btn" href="#checkout">Create my cards</a>
 </div></div>
 
 <section id="showcase" aria-labelledby="showcase-title">
@@ -284,7 +293,7 @@
         <li>Including 4 Role Play cards.</li>
         <li>Plus over 14 Spicy Thoughts bonus cards.</li>
       </ul>
-      <a class="btn" href="#start" data-tier="40">Choose $40</a>
+      <a class="btn" href="#checkout" data-tier="40">Choose $40</a>
     </div>
     <div class="price best">
       <span class="tag">Double the love</span>
@@ -295,7 +304,7 @@
         <li>Plus <strong class="extra">an extra 14 Spicy Thoughts bonus cards</strong>.</li>
         <li>Double the love for $60.</li>
       </ul>
-      <a class="btn" href="#start" data-tier="60">Choose $60</a>
+      <a class="btn" href="#checkout" data-tier="60">Choose $60</a>
     </div>
   </div>
 </div></section>
@@ -323,7 +332,65 @@
   </div>
 </div></section>
 
-<section id="start">
+<section id="checkout">
+  <div id="checkout-locked">
+    <div class="cta-intro">
+      <div class="wrap">
+        <h2>Choose &amp; pay</h2>
+        <p class="lead">Pick your deck, then check out. Your questions open once payment is confirmed.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="panel">
+        <h3>Choose your deck</h3>
+        <div class="two-col">
+          <button type="button" class="price tier-pick best" data-action="tier" data-tier-pick="40" aria-pressed="true">
+            <span class="tag">Your deck</span>
+            <span class="amt">$40</span>
+            <span class="tier-lines">Over 60 personalised printable cards.<br>Including 4 Role Play cards.<br>Plus over 14 Spicy Thoughts bonus cards.</span>
+          </button>
+          <button type="button" class="price tier-pick" data-action="tier" data-tier-pick="60" aria-pressed="false">
+            <span class="tag">Double the love</span>
+            <span class="amt">$60</span>
+            <span class="tier-lines">Over 120 personalised printable cards.<br>Including <strong class="extra">4 extra Role Play cards (8 total)</strong>.<br>Plus <strong class="extra">an extra 14 Spicy Thoughts bonus cards</strong>.<br>Double the love for $60.</span>
+          </button>
+        </div>
+        <p id="checkout-tier-selected" class="tier-selected">The $40 deck is selected.</p>
+        <div class="field">
+          <label for="checkout-email">Your email</label>
+          <input id="checkout-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+          <p class="hint">We use this to save your progress so you can come back on another device.</p>
+        </div>
+        <div class="checkout-actions">
+          <button type="button" class="btn" data-action="stripe-checkout">Continue to secure checkout</button>
+        </div>
+        <p id="checkout-note" class="hint" role="status"></p>
+        <div class="checkout-actions">
+          <button type="button" class="btn ghost" data-action="restore-draft">Already paid? Restore my saved progress</button>
+        </div>
+        <p id="restore-note" class="hint" role="status"></p>
+        <p class="test-code-row"><button type="button" class="test-code-link" data-action="show-test-code">Have a test code?</button></p>
+        <div id="test-code-panel" class="test-code-panel" hidden>
+          <div class="field">
+            <label for="test-code-input">test code</label>
+            <input id="test-code-input" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" inputmode="text">
+          </div>
+          <button type="button" class="btn ghost slim" data-action="apply-test-code">Apply test code</button>
+          <p id="test-code-error" class="test-code-error" role="alert"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="checkout-open" class="wrap" hidden>
+    <div class="panel">
+      <p id="checkout-open-tier" class="tier-selected">Your deck is unlocked.</p>
+      <p class="hint">Your questions are open below. Answers stay in this browser, and they save with your email.</p>
+      <a class="btn" href="#start">Continue my cards</a>
+    </div>
+  </div>
+</section>
+
+<section id="start" hidden>
   <div class="cta-intro">
     <div class="wrap">
       <h2>Create your cards</h2>
@@ -464,13 +531,13 @@
         <div class="toggles">
           <button type="button" class="choice" data-action="print-mode" data-mode="bg" aria-pressed="true">Print with background</button>
           <button type="button" class="choice" data-action="print-mode" data-mode="ink" aria-pressed="false">Print without background</button>
-          <button type="button" class="btn" data-action="print">Print sample cards</button>
+          <button type="button" class="btn" data-action="print">Print my cards</button>
         </div>
       </div>
       <div id="card-sheet" class="sheet mode-bg" aria-live="polite"></div>
       <div class="demo-pay no-print">
-        <p class="demo-kicker">Interactive demo preview</p>
-        <p>This walkthrough is here so you can click through your cards. Your full deck is part of checkout, which is not open yet.</p>
+        <p class="demo-kicker">Your cards</p>
+        <p>These personalised cards use the deck you chose at checkout. Print them when you are ready.</p>
       </div>
       <div class="nav no-print">
         <button type="button" class="btn ghost" data-action="back">Back</button>
@@ -479,6 +546,24 @@
     </div>
   </div>
 </section>
+<script>
+(function () {
+  try {
+    var raw = localStorage.getItem("clc_walkthrough_v1");
+    var saved = raw ? JSON.parse(raw) : null;
+    var params = new URLSearchParams(location.search);
+    var paid = params.get("paid") === "1" && (params.get("tier") === "40" || params.get("tier") === "60");
+    var on = paid || !!(saved && saved.unlocked === true);
+    var start = document.getElementById("start");
+    var locked = document.getElementById("checkout-locked");
+    var open = document.getElementById("checkout-open");
+    if (start) start.hidden = !on;
+    if (locked) locked.hidden = on;
+    if (open) open.hidden = !on;
+    if (on) document.documentElement.classList.add("clc-unlocked");
+  } catch (e) {}
+})();
+</script>
 
 <footer><div class="wrap">&copy; 2026 Couples Love Cards &middot; Development and Growth Pty Ltd &middot; ABN 75 134 879 315</div></footer>
 <script>
@@ -663,6 +748,11 @@
     rpDisguises: [],
     unlocked: false
   };
+  // Public Stripe Payment Link URLs only. Leave blank until the live links exist.
+  // Do not put secret keys in this file. Each link's success URL should return here
+  // as /?paid=1&tier=40 or /?paid=1&tier=60.
+  var STRIPE_PAYMENT_LINKS = { "40": "", "60": "" };
+  var PAY_UNLOCK_SHA256 = "8fde7f848f0d3887470830dfcf5485958ab95718172856862f945ad83fafbb90";
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -852,12 +942,13 @@
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       btn.classList.toggle("best", on);
     });
-    var selected = document.getElementById("tier-selected");
-    if (selected) {
-      selected.textContent = state.tier === "60"
-        ? "The $60 deck is selected. You can double your cards for an extra $20."
-        : "The $40 deck is selected.";
-    }
+    var line = state.tier === "60"
+      ? "The $60 deck is selected. You can double your cards for an extra $20."
+      : "The $40 deck is selected.";
+    ["tier-selected", "checkout-tier-selected"].forEach(function (id) {
+      var selected = document.getElementById(id);
+      if (selected) selected.textContent = line;
+    });
   }
   function paintProgress() {
     var status = document.getElementById("step-status");
@@ -870,10 +961,25 @@
     });
   }
   function paintUnlock() {
+    var on = state.unlocked === true;
     var builder = document.getElementById("builder");
-    if (!builder) return;
-    if (state.unlocked) builder.setAttribute("data-unlocked", "true");
-    else builder.removeAttribute("data-unlocked");
+    if (builder) {
+      if (on) builder.setAttribute("data-unlocked", "true");
+      else builder.removeAttribute("data-unlocked");
+    }
+    document.documentElement.classList.toggle("clc-unlocked", on);
+    var start = document.getElementById("start");
+    var locked = document.getElementById("checkout-locked");
+    var open = document.getElementById("checkout-open");
+    if (start) start.hidden = !on;
+    if (locked) locked.hidden = on;
+    if (open) open.hidden = !on;
+    var banner = document.getElementById("checkout-open-tier");
+    if (banner && on) {
+      banner.textContent = state.tier === "60"
+        ? "The $60 Double the love deck is unlocked. Continue with your questions below."
+        : "The $40 Your deck is unlocked. Continue with your questions below.";
+    }
   }
   function paintAll() {
     paintNames();
@@ -1110,11 +1216,31 @@
   }
   function writeStore() {
     if (persistSuspended) return;
+    if (state.unlocked !== true) {
+      var existing = readStore();
+      if (existing && existing.unlocked === true) return;
+    }
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot())); } catch (err) {}
     scheduleCloudSave();
   }
+  function alignEmails() {
+    var checkout = document.getElementById("checkout-email");
+    var field = document.getElementById("f-email");
+    if (!checkout || !field) return "";
+    if (document.activeElement === checkout) field.value = checkout.value;
+    else if (document.activeElement === field) checkout.value = field.value;
+    else if (checkout.value) field.value = checkout.value;
+    else checkout.value = field.value;
+    return String(field.value || "").trim();
+  }
   function scheduleCloudSave() {
-    if (persistSuspended || holdCloud) return;
+    if (persistSuspended || holdCloud || state.unlocked !== true) {
+      if (!persistSuspended && state.unlocked !== true && cloudTimer) {
+        clearTimeout(cloudTimer);
+        cloudTimer = null;
+      }
+      return;
+    }
     var email = normalizeEmail(val("email"));
     if (!isValidEmail(email) || !formHasAnswers()) {
       if (cloudTimer) { clearTimeout(cloudTimer); cloudTimer = null; }
@@ -1128,7 +1254,7 @@
     }, CLOUD_DEBOUNCE_MS);
   }
   function postCloudDraft(gen) {
-    if (gen !== saveGen || persistSuspended || holdCloud) return;
+    if (gen !== saveGen || persistSuspended || holdCloud || state.unlocked !== true) return;
     var email = normalizeEmail(val("email"));
     if (!isValidEmail(email) || !formHasAnswers()) return;
     var draft = snapshot();
@@ -1260,13 +1386,36 @@
   function applyRemoteDraft(email, data, seq, onlyIfBlank) {
     if (seq !== restoreSeq) return;
     if (normalizeEmail(val("email")) !== email) return;
-    if (!data || data.ok === false) return;
-    if (!data.found || !data.draft) {
-      setSaveStatus("No saved progress found for that email yet");
+    var note = document.getElementById("restore-note");
+    function say(msg) { if (note) note.textContent = msg || ""; }
+    var remote = data && data.ok !== false && data.found && data.draft ? data.draft : null;
+    if (!remote || remote.unlocked !== true) {
+      var local = readStore();
+      var localEmail = local ? normalizeEmail((local.fields && local.fields.email) || local.yourEmail || "") : "";
+      if (local && local.unlocked === true && localEmail === email && !(onlyIfBlank && formHasAnswers())) {
+        if (applyDraft(local)) {
+          setSaveStatus("Restored the progress saved in this browser");
+          say("Restored the progress saved in this browser.");
+        }
+        return;
+      }
+      if (!onlyIfBlank) {
+        if (!remote && data && data.ok !== false) {
+          setSaveStatus("No saved progress found for that email yet");
+          say("No saved progress was found for that email.");
+        } else if (remote && remote.unlocked !== true) {
+          say("That save isn't unlocked yet. Finish checkout first.");
+        } else {
+          say("Saved progress couldn't be reached just now. If you already unlocked on this device, reload the page.");
+        }
+      }
       return;
     }
     if (onlyIfBlank && formHasAnswers()) return;
-    if (applyDraft(data.draft)) setSaveStatus("Restored your saved progress");
+    if (applyDraft(remote)) {
+      setSaveStatus("Restored your saved progress");
+      say("Your saved progress is restored.");
+    }
   }
   function fetchDraft(email, seq, onlyIfBlank) {
     fetch("/api/draft?email=" + encodeURIComponent(email), { headers: { Accept: "application/json" } })
@@ -1306,6 +1455,10 @@
   }
 
   function showStep(i, doScroll) {
+    if (state.unlocked !== true) {
+      paintUnlock();
+      return;
+    }
     stopMic();
     state.step = i;
     document.querySelectorAll(".qstep").forEach(function (el, n) { el.hidden = n !== i; });
@@ -1322,14 +1475,17 @@
   }
 
   function clearOwn() {
-    var savedEmail = normalizeEmail(val("email"));
+    var savedEmail = val("email");
+    var wasUnlocked = state.unlocked === true;
+    var keptTier = state.tier === "60" ? "60" : "40";
     stopMic();
     persistSuspended = true;
     holdCloud = false;
     if (cloudTimer) { clearTimeout(cloudTimer); cloudTimer = null; }
     saveGen++;
     restoreSeq++;
-    state.unlocked = false;
+    state.unlocked = wasUnlocked;
+    state.tier = keptTier;
     state.pronoun = "";
     state.pronounYou = "";
     state.pronounPartner = "";
@@ -1337,16 +1493,18 @@
     state.likes = emptyLikes();
     state.rpCharacters = [];
     state.rpDisguises = [];
-    document.querySelectorAll("[data-field]").forEach(function (el) { el.value = ""; });
+    document.querySelectorAll("#builder [data-field]").forEach(function (el) { el.value = ""; });
+    var emailEl = document.getElementById("f-email");
+    if (emailEl) emailEl.value = savedEmail;
+    alignEmails();
     document.querySelectorAll("[data-mic-note-for]").forEach(function (el) { el.textContent = ""; });
     var sheet = document.getElementById("card-sheet");
     if (sheet) sheet.innerHTML = "";
     setSaveStatus("");
     paintAll();
-    showStep(0, true);
     persistSuspended = false;
-    clearStore();
-    deleteCloudDraft(savedEmail);
+    if (wasUnlocked) showStep(0, true);
+    else writeStore();
   }
   function setRank(group, opt, rank) {
     var g = state.ranks[group];
@@ -1756,10 +1914,23 @@
     else if (action === "back") { if (state.step > 0) showStep(state.step - 1, true); }
     else if (action === "goto") showStep(Number(el.getAttribute("data-step")), true);
     else if (action === "tier") {
-      state.tier = el.getAttribute("data-tier-pick");
+      state.tier = el.getAttribute("data-tier-pick") === "60" ? "60" : "40";
       paintTier();
-      if (state.step === 5) renderCards();
+      if (state.unlocked && state.step === 5) renderCards();
       writeStore();
+    } else if (action === "stripe-checkout") {
+      startStripeCheckout();
+    } else if (action === "restore-draft") {
+      requestCheckoutRestore();
+    } else if (action === "show-test-code") {
+      var codePanel = document.getElementById("test-code-panel");
+      if (codePanel) codePanel.hidden = false;
+      var codeInput = document.getElementById("test-code-input");
+      if (codeInput) codeInput.focus();
+    } else if (action === "apply-test-code") {
+      applyTestCode().catch(function () {
+        setTestMessage("That test code could not be checked just now.");
+      });
     } else if (action === "rank") {
       setRank(el.getAttribute("data-group"), el.getAttribute("data-opt"), Number(el.getAttribute("data-rank")));
       writeStore();
@@ -1780,23 +1951,131 @@
       paintPronoun();
       writeStore();
     } else if (action === "print-mode") {
+      if (state.unlocked !== true) return;
       setMode(el.getAttribute("data-mode"));
       writeStore();
-      clearAfterPrint = true;
       renderCards();
       window.print();
     } else if (action === "print") {
-      clearAfterPrint = false;
+      if (state.unlocked !== true) return;
       renderCards();
       window.print();
     } else if (action === "mic") startMic(el.getAttribute("data-mic-for"));
   });
+  function stripeLinkFor(tier) {
+    var raw = STRIPE_PAYMENT_LINKS[tier] || "";
+    if (!raw) return null;
+    try {
+      var url = new URL(raw);
+      var host = url.hostname;
+      if (url.protocol !== "https:") return null;
+      if (host !== "buy.stripe.com" && host !== "checkout.stripe.com" && host !== "pay.stripe.com") return null;
+      return url;
+    } catch (err) {
+      return null;
+    }
+  }
+  function startStripeCheckout() {
+    var tier = state.tier === "60" ? "60" : "40";
+    state.tier = tier;
+    paintTier();
+    var note = document.getElementById("checkout-note");
+    var link = stripeLinkFor(tier);
+    if (!link) {
+      if (note) note.textContent = "Stripe checkout isn't connected yet. When a Payment Link is added for this deck, this button opens secure checkout and brings you back here. A test code can unlock the questionnaire while that's pending.";
+      return;
+    }
+    var email = normalizeEmail(alignEmails());
+    if (email) link.searchParams.set("prefilled_email", email);
+    window.location.assign(link.toString());
+  }
+  function setTestMessage(msg) {
+    var el = document.getElementById("test-code-error");
+    if (el) el.textContent = msg || "";
+  }
+  function sha256Hex(text) {
+    var bytes = new TextEncoder().encode(text);
+    return crypto.subtle.digest("SHA-256", bytes).then(function (buf) {
+      var view = new Uint8Array(buf);
+      var hex = "";
+      for (var i = 0; i < view.length; i++) {
+        var h = view[i].toString(16);
+        hex += h.length === 1 ? "0" + h : h;
+      }
+      return hex;
+    });
+  }
+  function sameHex(a, b) {
+    if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+    var diff = 0;
+    for (var i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    return diff === 0;
+  }
+  function unlockSelectedTier(doScroll) {
+    if (state.tier !== "60") state.tier = "40";
+    alignEmails();
+    state.unlocked = true;
+    paintUnlock();
+    paintAll();
+    setMode(state.mode || "bg");
+    var step = state.step;
+    if (!(step >= 0 && step <= 5) || step !== Math.floor(step)) step = 0;
+    showStep(step, doScroll);
+  }
+  function applyTestCode() {
+    var input = document.getElementById("test-code-input");
+    var entered = input ? String(input.value || "").trim().toLowerCase() : "";
+    if (!entered) {
+      setTestMessage("Enter a test code.");
+      return Promise.resolve();
+    }
+    if (!window.crypto || !crypto.subtle || typeof TextEncoder !== "function") {
+      setTestMessage("This browser can't check a test code. Open the site in a current browser.");
+      return Promise.resolve();
+    }
+    return sha256Hex(entered).then(function (hex) {
+      if (!sameHex(hex, PAY_UNLOCK_SHA256)) {
+        setTestMessage("That test code isn't recognised.");
+        return;
+      }
+      if (input) input.value = "";
+      setTestMessage("");
+      unlockSelectedTier(true);
+    });
+  }
+  function requestCheckoutRestore() {
+    alignEmails();
+    var email = normalizeEmail(val("email"));
+    var note = document.getElementById("restore-note");
+    if (!isValidEmail(email)) {
+      if (note) note.textContent = "Enter the email you used at checkout, then restore.";
+      return;
+    }
+    if (note) note.textContent = "";
+    var seq = beginRemoteRestore();
+    fetchDraft(email, seq, false);
+  }
+  function applyPaidQuery() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("paid") !== "1") return;
+    var tier = params.get("tier");
+    if (tier !== "40" && tier !== "60") return;
+    state.tier = tier;
+    params.delete("paid");
+    params.delete("tier");
+    var qs = params.toString();
+    if (window.history && history.replaceState) {
+      history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + "#start");
+    }
+    unlockSelectedTier(true);
+  }
   function onAnswerEdit(e) {
     var t = e.target;
     if (!t || !t.getAttribute || !t.getAttribute("data-field")) return;
     var type = (t.getAttribute("type") || "").toLowerCase();
     var tag = t.tagName;
     if (!(tag === "TEXTAREA" || type === "text" || type === "date" || type === "email")) return;
+    if (t.getAttribute("data-field") === "email") alignEmails();
     if (t.getAttribute("data-field") === "you" || t.getAttribute("data-field") === "partner") paintNames();
     var emailBlur = t.getAttribute("data-field") === "email" && (e.type === "blur" || e.type === "focusout");
     if (emailBlur && isValidEmail(normalizeEmail(t.value)) && !formHasAnswers()) {
@@ -1810,30 +2089,55 @@
   builderEl.addEventListener("input", onAnswerEdit);
   builderEl.addEventListener("change", onAnswerEdit);
   builderEl.addEventListener("blur", onAnswerEdit, true);
+  var checkoutEmail = document.getElementById("checkout-email");
+  if (checkoutEmail) {
+    checkoutEmail.addEventListener("input", function () {
+      alignEmails();
+      writeStore();
+    });
+  }
+  var testCodeInput = document.getElementById("test-code-input");
+  if (testCodeInput) {
+    testCodeInput.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      applyTestCode().catch(function () {
+        setTestMessage("That test code could not be checked just now.");
+      });
+    });
+  }
   document.querySelectorAll("a[data-tier]").forEach(function (a) {
     a.addEventListener("click", function () {
-      state.tier = a.getAttribute("data-tier");
+      state.tier = a.getAttribute("data-tier") === "60" ? "60" : "40";
       paintTier();
-      showStep(0, false);
+      if (state.unlocked && state.step === 5) renderCards();
+      writeStore();
     });
   });
-  window.addEventListener("beforeprint", function () { renderCards(); });
-  window.addEventListener("afterprint", function () {
-    if (!clearAfterPrint) return;
-    clearAfterPrint = false;
-    var savedEmail = normalizeEmail(val("email"));
-    clearStore();
-    deleteCloudDraft(savedEmail);
+  window.addEventListener("beforeprint", function () {
+    if (state.unlocked === true) renderCards();
+  });
+  window.addEventListener("hashchange", function () {
+    if (state.unlocked) return;
+    if (location.hash === "#start" || location.hash === "#builder") {
+      history.replaceState(null, "", location.pathname + location.search + "#checkout");
+    }
   });
 
   buildFields();
   attachMics();
   if (!restoreStore()) {
+    state.unlocked = false;
+    paintUnlock();
     paintAll();
     setMode("bg");
-    showStep(0, false);
   }
+  applyPaidQuery();
   persistSuspended = false;
+  if (state.unlocked) writeStore();
+  if (!state.unlocked && (location.hash === "#start" || location.hash === "#builder")) {
+    history.replaceState(null, "", location.pathname + location.search + "#checkout");
+  }
 })();
 </script>
 <script>
