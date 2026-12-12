@@ -88,6 +88,7 @@
   button.price{font-family:inherit;text-align:left;width:100%;cursor:pointer;color:inherit;display:block}
   button.price .amt{display:block}
   .tier-lines{display:block;margin-top:12px;line-height:1.7}
+  .extra{font-weight:bold;color:var(--deep);background:#fff4d8;border:2px solid var(--gold);border-radius:999px;padding:1px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
   .tier-selected{color:var(--deep);font-weight:bold}
   .pronouns, .nums, .choice-row{display:flex;flex-wrap:wrap;gap:8px}
   .choice, .num-btn{font-family:inherit;min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--peach);background:#fff;color:var(--rose);cursor:pointer}
@@ -163,12 +164,12 @@
   <p class="lead">Answer a few fun questions, and we turn them into a deck that is all about you.</p>
   <div class="prices">
     <div class="price">
-      <span class="tag">Our deck</span>
+      <span class="tag">Your deck</span>
       <p class="amt">$40</p>
       <ul>
-        <li>Over 60 personalised printable cards</li>
-        <li>Including 2 Role Play cards</li>
-        <li>Plus over 14 Spicy Thoughts bonus cards</li>
+        <li>Over 60 personalised printable cards.</li>
+        <li>Including 2 Role Play cards.</li>
+        <li>Plus over 14 Spicy Thoughts bonus cards.</li>
       </ul>
       <a class="btn" href="#start" data-tier="40">Choose $40</a>
     </div>
@@ -176,9 +177,10 @@
       <span class="tag">Double the love</span>
       <p class="amt">$60</p>
       <ul>
-        <li>You can double your cards for an extra $20</li>
-        <li>Over 120 personalised printable cards</li>
-        <li>Including 2 Role Play cards</li>
+        <li>Over 120 personalised printable cards.</li>
+        <li>Including <strong class="extra">2 extra Role Play cards (4 total)</strong>.</li>
+        <li>Plus <strong class="extra">an extra 14 Spicy Thoughts bonus cards</strong>.</li>
+        <li>Double the love for $60.</li>
       </ul>
       <a class="btn" href="#start" data-tier="60">Choose $60</a>
     </div>
@@ -192,7 +194,7 @@
     <div class="card"><h3>One-sided, full colour</h3><p>Beautiful coloured printable cards, ready to print at home.</p></div>
     <div class="card"><h3>Print with or without background</h3><p>Choose a full-colour background, or a lighter version that saves ink.</p></div>
     <div class="card"><h3>Your names on every card</h3><p>Cards show both your first names, so every card feels like it was written for you.</p></div>
-    <div class="card"><h3>Role Play cards</h3><p>The deck includes 2 Role Play cards. Each one is a short scene for the two of you, using your names and the ideas you share.</p></div>
+    <div class="card"><h3>Role Play cards</h3><p>The $40 deck includes 2 Role Play cards. The $60 Double the love deck includes 2 extra Role Play cards (4 total). Each one is a short scene for the two of you, using your names and the ideas you share.</p></div>
     <div class="card"><h3>Spicy Thoughts bonus cards</h3><p>For privacy, these cards use only the first letter of your names. <span class="quote">"Get as naughty as you like, it's your cards."</span></p></div>
     <div class="card"><h3>A conversation, not a verdict</h3><p>Cards never speak for your partner. Your answers become ideas with an open question for you both.</p></div>
   </div>
@@ -277,14 +279,14 @@
       <h4 class="group-title">Choose your deck</h4>
       <div class="two-col">
         <button type="button" class="price tier-pick best" data-action="tier" data-tier-pick="40" aria-pressed="true">
-          <span class="tag">Our deck</span>
+          <span class="tag">Your deck</span>
           <span class="amt">$40</span>
-          <span class="tier-lines">Over 60 personalised printable cards<br>Including 2 Role Play cards<br>Plus over 14 Spicy Thoughts bonus cards</span>
+          <span class="tier-lines">Over 60 personalised printable cards.<br>Including 2 Role Play cards.<br>Plus over 14 Spicy Thoughts bonus cards.</span>
         </button>
         <button type="button" class="price tier-pick" data-action="tier" data-tier-pick="60" aria-pressed="false">
           <span class="tag">Double the love</span>
           <span class="amt">$60</span>
-          <span class="tier-lines">You can double your cards for an extra $20<br>Over 120 personalised printable cards<br>Including 2 Role Play cards</span>
+          <span class="tier-lines">Over 120 personalised printable cards.<br>Including <strong class="extra">2 extra Role Play cards (4 total)</strong>.<br>Plus <strong class="extra">an extra 14 Spicy Thoughts bonus cards</strong>.<br>Double the love for $60.</span>
         </button>
       </div>
       <p id="tier-selected" class="tier-selected">The $40 deck is selected.</p>
@@ -319,7 +321,7 @@
 
     <div class="qstep panel" data-panel="3" hidden>
       <h3 tabindex="-1">Role Play</h3>
-      <p class="hint">Every scene is optional. Answer the ones that spark an idea. Both decks include 2 Role Play cards.</p>
+      <p class="hint">Every scene is optional. Answer the ones that spark an idea. The $40 deck includes 2 Role Play cards, and the $60 Double the love deck includes 2 extra Role Play cards (4 total).</p>
       <div id="role-fields"></div>
       <div class="nav">
         <button type="button" class="btn ghost" data-action="back">Back</button>
@@ -1164,12 +1166,21 @@
     return line + ".";
   }
   function roleFallback(index, ye, pe, blend) {
-    var scene = index === 0
-      ? "meet across a quiet room and let the night begin"
-      : "slip away for a moment that belongs only to them";
-    var line = index === 0 ? "Come sit with me" : "I like this version of us";
-    var speaker = index === 0 ? ye : pe;
-    return sceneSentence(ye, pe, scene, blend) + " " + spoken(speaker, line) + " " + togetherLine(blend, ye, pe);
+    var scenes = [
+      "meet across a quiet room and let the night begin",
+      "slip away for a moment that belongs only to them",
+      "share one slow dance when the house goes quiet",
+      "pause in the doorway and let the night wait"
+    ];
+    var lines = [
+      "Come sit with me",
+      "I like this version of us",
+      "Stay with me a little longer",
+      "This one is just for us"
+    ];
+    var i = index < scenes.length ? index : scenes.length - 1;
+    var speaker = i % 2 === 0 ? ye : pe;
+    return sceneSentence(ye, pe, scenes[i], blend) + " " + spoken(speaker, lines[i]) + " " + togetherLine(blend, ye, pe);
   }
   function roleCardFromPrompt(item, answer, speaker, ye, pe, blend) {
     return sceneSentence(ye, pe, promptToScene(item.q), blend) + " " + spoken(speaker, answer) + " " + togetherLine(blend, ye, pe);
@@ -1308,10 +1319,11 @@
       if (answer) answered.push({ item: item, answer: answer });
     });
     var blend = roleBlend();
-    for (var ri = 0; ri < 2; ri++) {
+    var roleTotal = state.tier === "60" ? 4 : 2;
+    for (var ri = 0; ri < roleTotal; ri++) {
       var picked = answered[ri];
       var body = picked
-        ? roleCardFromPrompt(picked.item, picked.answer, ri === 0 ? ye : pe, ye, pe, blend)
+        ? roleCardFromPrompt(picked.item, picked.answer, ri % 2 === 0 ? ye : pe, ye, pe, blend)
         : roleFallback(ri, ye, pe, blend);
       addCard(cards, "role", "Role Play", "Role Play " + (ri + 1), body, "role", "names");
     }
@@ -1388,7 +1400,7 @@
     var blurb = document.getElementById("preview-blurb");
     if (blurb) {
       blurb.textContent = state.tier === "60"
-        ? "A live preview of cards written from these answers, for the $60 deck. You can double your cards for an extra $20, with 2 Role Play cards and a deeper set of conversation cards in this preview."
+        ? "A live preview of cards written from these answers, for the $60 deck. You can double your cards for an extra $20, with 2 extra Role Play cards (4 total) and a deeper set of conversation cards in this preview."
         : "A live preview of cards written from these answers, for the $40 deck, including 2 Role Play cards and over 14 Spicy Thoughts bonus cards. You can double your cards for an extra $20.";
     }
     var n = 0;
