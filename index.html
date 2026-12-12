@@ -169,7 +169,7 @@
       <p class="amt">$40</p>
       <ul>
         <li>Over 60 personalised printable cards</li>
-        <li>Including 5 Role Play cards</li>
+        <li>Including 2 Role Play cards</li>
         <li>Plus over 14 Spicy Thoughts bonus cards</li>
       </ul>
       <a class="btn" href="#start" data-tier="40">Choose $40</a>
@@ -180,7 +180,7 @@
       <ul>
         <li>You can double your cards for an extra $20</li>
         <li>Over 120 personalised printable cards</li>
-        <li>Including 5 extra Role Play cards</li>
+        <li>Including 2 Role Play cards</li>
       </ul>
       <a class="btn" href="#start" data-tier="60">Choose $60</a>
     </div>
@@ -194,7 +194,7 @@
     <div class="card"><h3>One-sided, full colour</h3><p>Beautiful coloured printable cards, ready to print at home.</p></div>
     <div class="card"><h3>Print with or without background</h3><p>Choose a full-colour background, or a lighter version that saves ink.</p></div>
     <div class="card"><h3>Your names on every card</h3><p>Cards show both your first names, so every card feels like it was written for you.</p></div>
-    <div class="card"><h3>Role Play cards</h3><p>Each one suggests a playful scenario, then asks you both: <span class="quote">"What's your idea? What would you like to do?"</span></p></div>
+    <div class="card"><h3>Role Play cards</h3><p>The deck includes 2 Role Play cards. Each one suggests a playful scenario, then asks you both: <span class="quote">"What's your idea? What would you like to do?"</span></p></div>
     <div class="card"><h3>Spicy Thoughts bonus cards</h3><p>For privacy, these cards use only the first letter of your names. <span class="quote">"Get as naughty as you like, it's your cards."</span></p></div>
     <div class="card"><h3>A conversation, not a verdict</h3><p>Cards never speak for your partner. Your answers become ideas with an open question for you both.</p></div>
   </div>
@@ -284,12 +284,12 @@
         <button type="button" class="price tier-pick best" data-action="tier" data-tier-pick="40" aria-pressed="true">
           <span class="tag">Our deck</span>
           <span class="amt">$40</span>
-          <span class="tier-lines">Over 60 personalised printable cards<br>Including 5 Role Play cards<br>Plus over 14 Spicy Thoughts bonus cards</span>
+          <span class="tier-lines">Over 60 personalised printable cards<br>Including 2 Role Play cards<br>Plus over 14 Spicy Thoughts bonus cards</span>
         </button>
         <button type="button" class="price tier-pick" data-action="tier" data-tier-pick="60" aria-pressed="false">
           <span class="tag">Double the love</span>
           <span class="amt">$60</span>
-          <span class="tier-lines">You can double your cards for an extra $20<br>Over 120 personalised printable cards<br>Including 5 extra Role Play cards</span>
+          <span class="tier-lines">You can double your cards for an extra $20<br>Over 120 personalised printable cards<br>Including 2 Role Play cards</span>
         </button>
       </div>
       <p id="tier-selected" class="tier-selected">The $40 deck is selected.</p>
@@ -324,7 +324,7 @@
 
     <div class="qstep panel" data-panel="3" hidden>
       <h3 tabindex="-1">Role Play</h3>
-      <p class="hint">Each Role Play card suggests a playful scenario, then asks you both: <span class="quote">"What's your idea? What would you like to do?"</span> The $40 deck includes 5 Role Play cards. You can double your cards for an extra $20 and add 5 extra Role Play cards.</p>
+      <p class="hint">Each Role Play card suggests a playful scenario, then asks you both: <span class="quote">"What's your idea? What would you like to do?"</span> Both decks include 2 Role Play cards.</p>
       <div id="role-fields"></div>
       <div class="nav">
         <button type="button" class="btn ghost" data-action="back">Back</button>
@@ -468,16 +468,8 @@
   var LOVE = ["Words of affirmation", "Quality time", "Physical touch", "Acts of service", "Gifts"];
   var DATES = ["Dinner somewhere new", "A night in with a film", "Dancing or live music", "A picnic outdoors", "Cooking together at home"];
   var ROLE = [
-    { id: "rp1", q: "<span class=\"nm-you\">You</span>, what's a role play you'd love to try with <span class=\"nm-partner\">your partner</span>?" },
-    { id: "rp2", q: "What's another way you'd love to meet <span class=\"nm-partner\">your partner</span> as if you were strangers?" },
-    { id: "rp3", q: "What's a film or story scene you'd love to act out together?" },
-    { id: "rp4", q: "What's a playful spy scene you'd love to try with <span class=\"nm-partner\">your partner</span>?" },
-    { id: "rp5", q: "What's a mix-and-match of scenes you'd love to share?" },
-    { id: "rp6", extra: true, q: "What's a slow dance at home you'd love to act out?" },
-    { id: "rp7", extra: true, q: "What's a beach or sunset scene you'd love to step into together?" },
-    { id: "rp8", extra: true, q: "What's a dinner scene with a secret little game you'd love to play?" },
-    { id: "rp9", extra: true, q: "What's a rainy-night scene you'd love to share under one umbrella?" },
-    { id: "rp10", extra: true, q: "What's a fancy dinner where you'd love to meet all over again?" }
+    { id: "rp1", open: "meet as strangers for one playful evening", q: "<span class=\"nm-you\">You</span>, what's a role play you'd love to try with <span class=\"nm-partner\">your partner</span>?" },
+    { id: "rp2", open: "step into a favourite scene and make it yours", q: "What's another way you'd love to meet <span class=\"nm-partner\">your partner</span> as if you were strangers?" }
   ];
   var SPICY = [
     { id: "q1", title: "Something You Both Love", q: "Describe something you absolutely love that you do with <span class=\"nm-pi\">your partner</span> (get real spicy)", fallback: "What's something you both love doing together?", tmpl: function (a) { return "Scenario idea: " + a + ", something to enjoy together. What would you both love about it?"; } },
@@ -656,12 +648,7 @@
     document.getElementById("rank-root").innerHTML = ranks;
 
     var role = "";
-    var extra = false;
     ROLE.forEach(function (item) {
-      if (item.extra && !extra) {
-        extra = true;
-        role += '<h4 class="group-title">5 extra Role Play cards</h4><p id="role-extra-note" class="hint"></p>';
-      }
       role += fieldHtml(item.id, item.q, "A playful scenario, in a short phrase");
     });
     document.getElementById("role-fields").innerHTML = role;
@@ -739,12 +726,6 @@
       selected.textContent = state.tier === "60"
         ? "The $60 deck is selected. You can double your cards for an extra $20."
         : "The $40 deck is selected.";
-    }
-    var extra = document.getElementById("role-extra-note");
-    if (extra) {
-      extra.textContent = state.tier === "60"
-        ? "Included in the $60 deck you selected."
-        : "Included when you double your cards for an extra $20.";
     }
   }
   function paintExample() {
@@ -1226,16 +1207,15 @@
     addCard(cards, "rank", "Ranking", "Ideal Date Night", rankTable("dateYou", "datePartner", DATES), "rank", "names",
       pe + ", which parts did you hope " + ye + " would get right? " + ye + ", what surprised you about how " + pe + " sees you? Which one of these feels most like you two right now?");
 
-    var roleCount = state.tier === "60" ? ROLE.length : 5;
     addLabel(cards, "Role Play");
-    for (var r = 0; r < roleCount; r++) {
-      var answer = tidy(val(ROLE[r].id));
+    ROLE.forEach(function (item, r) {
+      var answer = tidy(val(item.id));
       var end = "What's your idea? What would you like to do?";
-      var body = answer
-        ? ye + " and " + pe + ", would you both be interested in a role play scenario of " + esc(answer) + "? " + end
-        : ye + " and " + pe + ", what role play scenario would you both be curious to try? " + end;
-      addCard(cards, "role", "Role Play", "Role Play " + (r + 1), body, "role", "names");
-    }
+      var scene = answer
+        ? ye + " and " + pe + ": " + esc(answer) + "."
+        : ye + " and " + pe + ", " + esc(item.open) + ".";
+      addCard(cards, "role", "Role Play", "Role Play " + (r + 1), scene + " " + end, "role", "names");
+    });
 
     addLabel(cards, "Spicy Thoughts");
     SPICY.forEach(function (item) {
@@ -1309,8 +1289,8 @@
     var blurb = document.getElementById("preview-blurb");
     if (blurb) {
       blurb.textContent = state.tier === "60"
-        ? "A live preview of cards written from these answers, for the $60 deck. You can double your cards for an extra $20, with 5 extra Role Play cards and a deeper set of conversation cards in this preview."
-        : "A live preview of cards written from these answers, for the $40 deck, including Role Play cards and Spicy Thoughts bonus cards. You can double your cards for an extra $20.";
+        ? "A live preview of cards written from these answers, for the $60 deck. You can double your cards for an extra $20, with 2 Role Play cards and a deeper set of conversation cards in this preview."
+        : "A live preview of cards written from these answers, for the $40 deck, including 2 Role Play cards and over 14 Spicy Thoughts bonus cards. You can double your cards for an extra $20.";
     }
     paintExample();
     var n = 0;
