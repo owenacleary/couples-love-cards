@@ -70,6 +70,11 @@
   .field{margin:0 0 16px}
   .field .qlabel, .field label, .like-cap{display:block;font-weight:bold;color:var(--deep);margin-bottom:6px}
   .field input[type="text"], .field input[type="email"], .field input[type="date"], .field textarea{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--peach);background:#fff;font:inherit;color:var(--ink)}
+  .email-save{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .email-save input{flex:1 1 220px;min-width:0}
+  button.email-restore{padding:10px 16px;font-size:.95rem;box-shadow:none}
+  .save-status{margin:8px 0 0;color:#7a5a66;font-size:.92rem;min-height:1.2em}
+  .save-status:empty{display:none}
   .field textarea{min-height:72px;resize:vertical}
   .answer-box{border:2px solid var(--peach);border-radius:12px;background:#fff;padding:4px 8px 8px}
   .field .answer-box input[type="text"], .field .answer-box textarea{border:none;background:transparent;padding:8px 6px;border-radius:8px}
@@ -166,6 +171,7 @@
     .nums{grid-column:1 / -1}
     .slot{justify-self:start}
     .panel{padding:22px 16px}
+    button.email-restore{width:100%}
   }
   @media print{
     @page{size:A4;margin:8mm}
@@ -343,7 +349,11 @@
       <p class="hint">First names are enough. Regular cards use both full first names. Spicy Thoughts cards use initials only.</p>
       <div class="field">
         <label for="f-email">Your email (for saving your progress and follow-up)</label>
-        <input id="f-email" type="email" data-field="email" autocomplete="email" inputmode="email">
+        <div class="email-save">
+          <input id="f-email" type="email" data-field="email" autocomplete="email" inputmode="email">
+          <button type="button" class="btn ghost email-restore no-print" data-action="restore">Restore saved progress</button>
+        </div>
+        <p id="save-status" class="save-status no-print" role="status" aria-live="polite"></p>
       </div>
       <div class="two-col">
         <div class="field">
@@ -650,7 +660,8 @@
     ranks: { loveYou: {}, lovePartner: {}, dateYou: {}, datePartner: {} },
     likes: { you: {}, partner: {} },
     rpCharacters: [],
-    rpDisguises: []
+    rpDisguises: [],
+    unlocked: false
   };
 
   function esc(s) {
@@ -858,6 +869,12 @@
       else btn.removeAttribute("aria-current");
     });
   }
+  function paintUnlock() {
+    var builder = document.getElementById("builder");
+    if (!builder) return;
+    if (state.unlocked) builder.setAttribute("data-unlocked", "true");
+    else builder.removeAttribute("data-unlocked");
+  }
   function paintAll() {
     paintNames();
     paintRanks();
@@ -866,6 +883,7 @@
     paintPronoun();
     paintTier();
     paintProgress();
+    paintUnlock();
   }
   function setMode(mode) {
     state.mode = mode === "ink" ? "ink" : "bg";
@@ -1013,9 +1031,72 @@
   }
 
   var STORAGE_KEY = "clc_walkthrough_v1";
+  var CLOUD_DEBOUNCE_MS = 1200;
+  var MAX_DRAFT_BYTES = 64 * 1024;
   var persistSuspended = true;
   var clearAfterPrint = false;
+  var cloudTimer = null;
+  var saveGen = 0;
+  var restoreSeq = 0;
+  var holdCloud = false;
 
+  function normalizeEmail(value) {
+    return String(value || "").trim().toLowerCase();
+  }
+  function isValidEmail(email) {
+    if (!email || email.length > 254) return false;
+    return /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/.test(email);
+  }
+  function setSaveStatus(text) {
+    var el = document.getElementById("save-status");
+    if (el) el.textContent = text || "";
+  }
+  function utf8Bytes(text) {
+    try { return new Blob([text]).size; } catch (err) { return String(text || "").length; }
+  }
+  function formHasAnswers() {
+    var nodes = document.querySelectorAll("#builder [data-field]");
+    var i;
+    for (i = 0; i < nodes.length; i++) {
+      var id = nodes[i].getAttribute("data-field");
+      if (id === "email") continue;
+      if (String(nodes[i].value || "").trim()) return true;
+    }
+    if (state.step !== 0 || state.tier !== "40" || state.unlocked) return true;
+    if (state.pronoun || state.pronounYou || state.pronounPartner) return true;
+    if (state.rpCharacters.length || state.rpDisguises.length) return true;
+    var groups = ["loveYou", "lovePartner", "dateYou", "datePartner"];
+    for (i = 0; i < groups.length; i++) {
+      if (state.ranks[groups[i]] && Object.keys(state.ranks[groups[i]]).length) return true;
+    }
+    if ((state.likes.you && Object.keys(state.likes.you).length) || (state.likes.partner && Object.keys(state.likes.partner).length)) return true;
+    return false;
+  }
+  function snapshot() {
+    var fields = {};
+    document.querySelectorAll("#builder [data-field]").forEach(function (el) {
+      var id = el.getAttribute("data-field");
+      if (id) fields[id] = el.value;
+    });
+    return {
+      yourName: fields.you || "",
+      partnerName: fields.partner || "",
+      yourEmail: normalizeEmail(fields.email || ""),
+      tier: state.tier,
+      unlocked: state.unlocked === true,
+      currentStep: state.step,
+      step: state.step,
+      mode: state.mode,
+      pronoun: state.pronoun,
+      pronounYou: state.pronounYou,
+      pronounPartner: state.pronounPartner,
+      ranks: state.ranks,
+      likes: state.likes,
+      fields: fields,
+      rpCharacters: state.rpCharacters.slice(),
+      rpDisguises: state.rpDisguises.slice()
+    };
+  }
   function readStore() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
@@ -1029,26 +1110,50 @@
   }
   function writeStore() {
     if (persistSuspended) return;
-    try {
-      var fields = {};
-      document.querySelectorAll("#builder [data-field]").forEach(function (el) {
-        var id = el.getAttribute("data-field");
-        if (id) fields[id] = el.value;
-      });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        step: state.step,
-        tier: state.tier,
-        mode: state.mode,
-        pronoun: state.pronoun,
-        pronounYou: state.pronounYou,
-        pronounPartner: state.pronounPartner,
-        ranks: state.ranks,
-        likes: state.likes,
-        fields: fields,
-        rpCharacters: state.rpCharacters,
-        rpDisguises: state.rpDisguises
-      }));
-    } catch (err) {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot())); } catch (err) {}
+    scheduleCloudSave();
+  }
+  function scheduleCloudSave() {
+    if (persistSuspended || holdCloud) return;
+    var email = normalizeEmail(val("email"));
+    if (!isValidEmail(email) || !formHasAnswers()) {
+      if (cloudTimer) { clearTimeout(cloudTimer); cloudTimer = null; }
+      return;
+    }
+    if (cloudTimer) clearTimeout(cloudTimer);
+    var gen = ++saveGen;
+    cloudTimer = setTimeout(function () {
+      cloudTimer = null;
+      postCloudDraft(gen);
+    }, CLOUD_DEBOUNCE_MS);
+  }
+  function postCloudDraft(gen) {
+    if (gen !== saveGen || persistSuspended || holdCloud) return;
+    var email = normalizeEmail(val("email"));
+    if (!isValidEmail(email) || !formHasAnswers()) return;
+    var draft = snapshot();
+    var encoded = JSON.stringify(draft);
+    if (utf8Bytes(encoded) > MAX_DRAFT_BYTES) return;
+    fetch("/api/draft", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ email: email, draft: draft })
+    }).then(function (res) {
+      return res.json().catch(function () { return null; });
+    }).then(function (data) {
+      if (gen !== saveGen) return;
+      if (data && data.ok) setSaveStatus("Saved to your email");
+    }).catch(function () {});
+  }
+  function deleteCloudDraft(email) {
+    email = normalizeEmail(email);
+    if (!isValidEmail(email)) return;
+    if (cloudTimer) { clearTimeout(cloudTimer); cloudTimer = null; }
+    saveGen++;
+    fetch("/api/draft?email=" + encodeURIComponent(email), {
+      method: "DELETE",
+      headers: { Accept: "application/json" }
+    }).then(function () {}).catch(function () {});
   }
   function clearStore() {
     try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
@@ -1064,25 +1169,51 @@
   function allowedPronoun(v) {
     return v === "" || v === "she" || v === "he" || v === "they";
   }
-  function restoreStore() {
-    var data = readStore();
-    if (!data) return false;
+  function coerceDraft(data) {
+    if (!data || typeof data !== "object") return null;
+    var fields = {};
+    var src = data.fields && typeof data.fields === "object" ? data.fields : {};
+    Object.keys(src).forEach(function (id) {
+      if (typeof src[id] === "string") fields[id] = src[id];
+    });
+    if (!String(fields.you || "").trim() && typeof data.yourName === "string") fields.you = data.yourName;
+    if (!String(fields.partner || "").trim() && typeof data.partnerName === "string") fields.partner = data.partnerName;
+    if (!String(fields.email || "").trim() && typeof data.yourEmail === "string") fields.email = data.yourEmail;
+    var copy = {};
+    Object.keys(data).forEach(function (key) { copy[key] = data[key]; });
+    copy.fields = fields;
+    if (copy.step == null && copy.currentStep != null) copy.step = copy.currentStep;
+    return copy;
+  }
+  function applyDraft(data) {
+    var draft = coerceDraft(data);
+    if (!draft) return false;
     try {
-      var fields = data.fields && typeof data.fields === "object" ? data.fields : {};
+      state.pronoun = "";
+      state.pronounYou = "";
+      state.pronounPartner = "";
+      state.unlocked = false;
+      state.ranks = emptyRanks();
+      state.likes = emptyLikes();
+      state.rpCharacters = [];
+      state.rpDisguises = [];
+      document.querySelectorAll("#builder [data-field]").forEach(function (el) { el.value = ""; });
+      var fields = draft.fields;
       Object.keys(fields).forEach(function (id) {
         if (!/^[A-Za-z0-9]+$/.test(id) || typeof fields[id] !== "string") return;
         var el = document.querySelector('#builder [data-field="' + id + '"]');
         if (el) el.value = fields[id];
       });
-      if (data.tier === "40" || data.tier === "60") state.tier = data.tier;
-      if (data.mode === "bg" || data.mode === "ink") state.mode = data.mode;
-      if (allowedPronoun(data.pronounYou)) state.pronounYou = data.pronounYou;
-      if (allowedPronoun(data.pronoun)) state.pronoun = data.pronoun;
-      if (allowedPronoun(data.pronounPartner)) state.pronounPartner = data.pronounPartner;
+      if (draft.tier === "40" || draft.tier === "60") state.tier = draft.tier;
+      if (draft.mode === "bg" || draft.mode === "ink") state.mode = draft.mode;
+      if (allowedPronoun(draft.pronounYou)) state.pronounYou = draft.pronounYou;
+      if (allowedPronoun(draft.pronoun)) state.pronoun = draft.pronoun;
+      if (allowedPronoun(draft.pronounPartner)) state.pronounPartner = draft.pronounPartner;
       state.pronounPartner = state.pronoun;
-      if (data.ranks && typeof data.ranks === "object") {
+      state.unlocked = draft.unlocked === true;
+      if (draft.ranks && typeof draft.ranks === "object") {
         ["loveYou", "lovePartner", "dateYou", "datePartner"].forEach(function (g) {
-          var src = data.ranks[g];
+          var src = draft.ranks[g];
           if (!src || typeof src !== "object") return;
           var next = {};
           Object.keys(src).forEach(function (k) {
@@ -1092,9 +1223,9 @@
           state.ranks[g] = next;
         });
       }
-      if (data.likes && typeof data.likes === "object") {
+      if (draft.likes && typeof draft.likes === "object") {
         ["you", "partner"].forEach(function (who) {
-          var src = data.likes[who];
+          var src = draft.likes[who];
           if (!src || typeof src !== "object") return;
           var next = {};
           Object.keys(src).forEach(function (k) {
@@ -1103,9 +1234,10 @@
           state.likes[who] = next;
         });
       }
-      state.rpCharacters = restoreRoleList(data.rpCharacters, ROLE_CHARACTERS);
-      state.rpDisguises = restoreRoleList(data.rpDisguises, ROLE_DISGUISES);
-      var step = Number(data.step);
+      state.rpCharacters = restoreRoleList(draft.rpCharacters, ROLE_CHARACTERS);
+      state.rpDisguises = restoreRoleList(draft.rpDisguises, ROLE_DISGUISES);
+      var rawStep = draft.currentStep != null ? draft.currentStep : draft.step;
+      var step = Number(rawStep);
       if (!(step >= 0 && step <= 5) || step !== Math.floor(step)) step = 0;
       paintAll();
       setMode(state.mode);
@@ -1115,12 +1247,70 @@
       return false;
     }
   }
+  function restoreStore() {
+    var data = readStore();
+    if (!data) return false;
+    return applyDraft(data);
+  }
+  function beginRemoteRestore() {
+    if (cloudTimer) { clearTimeout(cloudTimer); cloudTimer = null; }
+    saveGen++;
+    return ++restoreSeq;
+  }
+  function applyRemoteDraft(email, data, seq, onlyIfBlank) {
+    if (seq !== restoreSeq) return;
+    if (normalizeEmail(val("email")) !== email) return;
+    if (!data || data.ok === false) return;
+    if (!data.found || !data.draft) {
+      setSaveStatus("No saved progress found for that email yet");
+      return;
+    }
+    if (onlyIfBlank && formHasAnswers()) return;
+    if (applyDraft(data.draft)) setSaveStatus("Restored your saved progress");
+  }
+  function fetchDraft(email, seq, onlyIfBlank) {
+    fetch("/api/draft?email=" + encodeURIComponent(email), { headers: { Accept: "application/json" } })
+      .then(function (res) { return res.json().catch(function () { return null; }); })
+      .then(function (data) { applyRemoteDraft(email, data, seq, onlyIfBlank); })
+      .catch(function () {})
+      .then(function () {
+        if (seq !== restoreSeq) return;
+        if (holdCloud) holdCloud = false;
+        if (formHasAnswers()) scheduleCloudSave();
+      });
+  }
+  function maybeAutoRestore() {
+    var email = normalizeEmail(val("email"));
+    if (!isValidEmail(email) || formHasAnswers()) return;
+    holdCloud = true;
+    var seq = beginRemoteRestore();
+    fetchDraft(email, seq, true);
+  }
+  function requestRestore() {
+    var email = normalizeEmail(val("email"));
+    if (!isValidEmail(email)) {
+      setSaveStatus("Enter a valid email to restore saved progress");
+      return;
+    }
+    if (formHasAnswers()) {
+      var replaceAnswers = false;
+      try {
+        replaceAnswers = window.confirm("Replace the answers in this session with the saved progress for this email?");
+      } catch (err) {
+        replaceAnswers = false;
+      }
+      if (!replaceAnswers) return;
+    }
+    var seq = beginRemoteRestore();
+    fetchDraft(email, seq, false);
+  }
 
   function showStep(i, doScroll) {
     stopMic();
     state.step = i;
     document.querySelectorAll(".qstep").forEach(function (el, n) { el.hidden = n !== i; });
     paintProgress();
+    paintUnlock();
     if (i === 5) renderCards();
     if (doScroll) {
       var builder = document.getElementById("builder");
@@ -1132,8 +1322,14 @@
   }
 
   function clearOwn() {
+    var savedEmail = normalizeEmail(val("email"));
     stopMic();
     persistSuspended = true;
+    holdCloud = false;
+    if (cloudTimer) { clearTimeout(cloudTimer); cloudTimer = null; }
+    saveGen++;
+    restoreSeq++;
+    state.unlocked = false;
     state.pronoun = "";
     state.pronounYou = "";
     state.pronounPartner = "";
@@ -1143,10 +1339,14 @@
     state.rpDisguises = [];
     document.querySelectorAll("[data-field]").forEach(function (el) { el.value = ""; });
     document.querySelectorAll("[data-mic-note-for]").forEach(function (el) { el.textContent = ""; });
+    var sheet = document.getElementById("card-sheet");
+    if (sheet) sheet.innerHTML = "";
+    setSaveStatus("");
     paintAll();
     showStep(0, true);
     persistSuspended = false;
     clearStore();
+    deleteCloudDraft(savedEmail);
   }
   function setRank(group, opt, rank) {
     var g = state.ranks[group];
@@ -1534,7 +1734,16 @@
         '<h3 class="pttl">' + esc(card.title) + "</h3>" +
         body + foot + "</article>";
     }).join("");
-    sheet.innerHTML = html;
+    sheet.innerHTML = hideSavedEmail(html);
+  }
+  function hideSavedEmail(html) {
+    var raw = String(val("email") || "").trim();
+    if (raw.length < 6) return html;
+    try {
+      return String(html).replace(new RegExp(raw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig"), "");
+    } catch (err) {
+      return html;
+    }
   }
 
   document.addEventListener("click", function (e) {
@@ -1542,6 +1751,7 @@
     if (!el) return;
     var action = el.getAttribute("data-action");
     if (action === "clear") clearOwn();
+    else if (action === "restore") requestRestore();
     else if (action === "next") { if (state.step < 5) showStep(state.step + 1, true); }
     else if (action === "back") { if (state.step > 0) showStep(state.step - 1, true); }
     else if (action === "goto") showStep(Number(el.getAttribute("data-step")), true);
@@ -1588,6 +1798,12 @@
     var tag = t.tagName;
     if (!(tag === "TEXTAREA" || type === "text" || type === "date" || type === "email")) return;
     if (t.getAttribute("data-field") === "you" || t.getAttribute("data-field") === "partner") paintNames();
+    var emailBlur = t.getAttribute("data-field") === "email" && (e.type === "blur" || e.type === "focusout");
+    if (emailBlur && isValidEmail(normalizeEmail(t.value)) && !formHasAnswers()) {
+      writeStore();
+      maybeAutoRestore();
+      return;
+    }
     writeStore();
   }
   var builderEl = document.getElementById("builder");
@@ -1605,7 +1821,9 @@
   window.addEventListener("afterprint", function () {
     if (!clearAfterPrint) return;
     clearAfterPrint = false;
+    var savedEmail = normalizeEmail(val("email"));
     clearStore();
+    deleteCloudDraft(savedEmail);
   });
 
   buildFields();
