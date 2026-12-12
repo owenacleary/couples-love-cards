@@ -291,7 +291,7 @@
       <ul>
         <li>Over 60 personalised printable cards.</li>
         <li>Including 4 Role Play cards.</li>
-        <li>Plus over 14 Spicy Thoughts bonus cards.</li>
+        <li>Plus over 24 Spicy Thoughts bonus cards.</li>
       </ul>
       <a class="btn" href="#checkout" data-tier="40">Choose $40</a>
     </div>
@@ -301,7 +301,7 @@
       <ul>
         <li>Over 120 personalised printable cards.</li>
         <li>Including <strong class="extra">4 extra Role Play cards (8 total)</strong>.</li>
-        <li>Plus <strong class="extra">an extra 14 Spicy Thoughts bonus cards</strong>.</li>
+        <li>Plus <strong class="extra">an extra 24 Spicy Thoughts bonus cards</strong>.</li>
         <li>Double the love for $60.</li>
       </ul>
       <a class="btn" href="#checkout" data-tier="60">Choose $60</a>
@@ -465,12 +465,12 @@
         <button type="button" class="price tier-pick best" data-action="tier" data-tier-pick="40" aria-pressed="true">
           <span class="tag">Your deck</span>
           <span class="amt">$40</span>
-          <span class="tier-lines">Over 60 personalised printable cards.<br>Including 4 Role Play cards.<br>Plus over 14 Spicy Thoughts bonus cards.</span>
+          <span class="tier-lines">Over 60 personalised printable cards.<br>Including 4 Role Play cards.<br>Plus over 24 Spicy Thoughts bonus cards.</span>
         </button>
         <button type="button" class="price tier-pick" data-action="tier" data-tier-pick="60" aria-pressed="false">
           <span class="tag">Double the love</span>
           <span class="amt">$60</span>
-          <span class="tier-lines">Over 120 personalised printable cards.<br>Including <strong class="extra">4 extra Role Play cards (8 total)</strong>.<br>Plus <strong class="extra">an extra 14 Spicy Thoughts bonus cards</strong>.<br>Double the love for $60.</span>
+          <span class="tier-lines">Over 120 personalised printable cards.<br>Including <strong class="extra">4 extra Role Play cards (8 total)</strong>.<br>Plus <strong class="extra">an extra 24 Spicy Thoughts bonus cards</strong>.<br>Double the love for $60.</span>
         </button>
       </div>
       <p id="tier-selected" class="tier-selected">The $40 deck is selected.</p>
@@ -516,7 +516,7 @@
     <div class="qstep panel" data-panel="4" hidden>
       <h3 tabindex="-1">Spicy Thoughts</h3>
       <p class="quote">"Get as naughty as you like, it's your cards."</p>
-      <p class="hint">For privacy, we only use the first letter of your name. You can choose to answer these. Every question is optional. Your answers become a suggested scenario and an open question for you both, never a statement about one of you.</p>
+      <p class="hint">For privacy, we only use the first letter of your name. You can choose to answer these. Every question is optional. Leave one blank and a warm, playful card is used instead. Your answers become a suggested scenario and an open question for you both, never a statement about one of you. There are 26 optional prompts. The $40 deck turns them into over 24 Spicy Thoughts bonus cards. The $60 deck adds an extra 24 Spicy Thoughts bonus cards, with no repeats.</p>
       <div id="spicy-fields"></div>
       <div class="nav">
         <button type="button" class="btn ghost" data-action="back">Back</button>
@@ -733,7 +733,46 @@
     { id: "r7", title: "For Shits and Giggles", q: "For shits and giggles, what's something that you'd love to do that's intimate, but is also fun and exciting?", fallback: "What's something fun and intimate you'd both love to plan?", tmpl: function (a) { return "For shits and giggles, here's an idea that's intimate, fun and exciting: " + a + ". How would you both like to enjoy it?"; } },
     { id: "p1", title: "A Beach Moment", q: "<span class=\"nm-yi\">You</span>, describe a romantic moment on the beach you'd love to share with <span class=\"nm-pi\">your partner</span>, just the two of you. (get real spicy)", fallback: "What would a perfect beach evening for the two of you look like?", tmpl: function (a) { return "A romantic moment on the beach, just the two of you: " + a + ". What would make it perfect for you both?"; } },
     { id: "p2", title: "A Dream Getaway Night", q: "<span class=\"nm-yi\">You</span>, what's your dream romantic getaway night with <span class=\"nm-pi\">your partner</span>?", fallback: "What romantic night away would you both love to plan?", tmpl: function (a) { return "A dream romantic getaway night for the two of you: " + a + ". Which part would you both love most?"; } },
-    { id: "p3", title: "A Surprise Idea", q: "What's a surprise you'd love <span class=\"nm-pi\">your partner</span> to plan for you? (get real spicy)", fallback: "What sweet surprise would you both love to share?", tmpl: function (a) { return "A surprise idea for the two of you: " + a + ". How would you both like it to unfold?"; } }
+    { id: "p3", title: "A Surprise Idea", q: "What's a surprise you'd love <span class=\"nm-pi\">your partner</span> to plan for you? (get real spicy)", fallback: "What sweet surprise would you both love to share?", tmpl: function (a) { return "A surprise idea for the two of you: " + a + ". How would you both like it to unfold?"; } },
+    { id: "r14", title: "A Slow Hello", q: "What's a slow, sweet way you'd love the two of you to say hello after a long day apart?", fallback: "What's a slow hello you would both love at the end of a long day?", tmpl: function (a) { return "A slow hello for the two of you: " + a + ". How would you both like that homecoming to feel?"; } },
+    { id: "r15", title: "A Song for Two", q: "Which song would you love to dance to with <span class=\"nm-pi\">your partner</span>, close enough to talk softly?", fallback: "What song would you both love to sway to, just the two of you?", tmpl: function (a) { return "A song for a close dance together: " + a + ". Where would you both press play?"; } },
+    { id: "r16", title: "A Kitchen Moment", q: "What would you love to cook with <span class=\"nm-pi\">your partner</span> that usually turns into flirting before the plates are ready?", fallback: "What cosy kitchen evening would you both love to linger in?", tmpl: function (a) { return "A kitchen moment for the two of you: " + a + ". What would you both taste first, and what would you save for later?"; } },
+    { id: "r17", title: "A Whispered Line", q: "What's a line you'd love whispered when nobody else can hear?", fallback: "What sweet line would you both love to hear when the room goes quiet?", tmpl: function (a) { return "A whispered line for a private moment together: " + a + ". When would you both love to hear it?"; } },
+    { id: "r18", title: "Rain on the Roof", q: "Describe a rainy evening in you'd love to share with <span class=\"nm-pi\">your partner</span>, just the two of you. (get real spicy)", fallback: "What would a rainy night in look like for the two of you?", tmpl: function (a) { return "A rainy evening in, just the two of you: " + a + ". What would you both love about staying in?"; } },
+    { id: "r19", title: "Dressed for Each Other", q: "What's something you'd love to wear for <span class=\"nm-pi\">your partner</span> on a night when you have nowhere else to be?", fallback: "What would you both love to wear for a night that belongs only to the two of you?", tmpl: function (a) { return "An outfit idea for a night that belongs to the two of you: " + a + ". How would you both like the evening to start?"; } },
+    { id: "r20", title: "A Cheeky Dare", q: "What's a cheeky dare you'd love the two of you to try on your next date?", fallback: "What playful dare would you both be up for on a date night?", tmpl: function (a) { return "A cheeky dare for your next date together: " + a + ". Who would you both say goes first?"; } },
+    { id: "r21", title: "Lights Low", q: "How would you love to set the lights, the music and the mood for an evening with <span class=\"nm-pi\">your partner</span>?", fallback: "What kind of low-light evening would you both love to set up?", tmpl: function (a) { return "A mood to set together: " + a + ". What would you both dim, play or pour first?"; } },
+    { id: "r22", title: "A Late Checkout", q: "<span class=\"nm-yi\">You</span>, if you had a late checkout and nowhere to be, how would you love to spend the morning with <span class=\"nm-pi\">your partner</span>?", fallback: "What would a slow hotel morning look like for the two of you?", tmpl: function (a) { return "A late-checkout morning for the two of you: " + a + ". Which hour would you both refuse to rush?"; } },
+    { id: "r23", title: "A Secret Signal", q: "What secret signal would you love the two of you to share when you want to sneak away together?", fallback: "What private signal would you both love when it's time to sneak away?", tmpl: function (a) { return "A secret signal for the two of you: " + a + ". Where would you both love to use it first?"; } },
+    { id: "r24", title: "Curled Up Close", q: "What's your favourite way to curl up with <span class=\"nm-pi\">your partner</span> when the credits roll? (get real spicy)", fallback: "How would you both love to curl up once the film starts?", tmpl: function (a) { return "A close spot for the two of you once the film starts: " + a + ". What would you both watch, and how close would you sit?"; } },
+    { id: "r25", title: "A Little Braver", q: "What's something a little braver than usual that you'd love the two of you to try, while staying playful?", fallback: "What's a slightly braver playful idea you would both be curious about?", tmpl: function (a) { return "A slightly braver idea to try together: " + a + ". What would help you both feel playful and at ease while you try it?"; } },
+    { id: "r26", title: "After Midnight", q: "What's a delicious after-midnight idea for just the two of you, when the rest of the house is asleep? (get real spicy)", fallback: "What after-midnight moment would you both love to steal?", tmpl: function (a) { return "An after-midnight idea for the two of you: " + a + ". How would you both like to begin it?"; } }
+  ];
+  var SPICY_EXTRA = [
+    { title: "A Kitchen Dance", body: "Scenario idea: a slow dance in the kitchen once the dishes are done. Which song would you both want on?" },
+    { title: "The Porch Light", body: "A little idea for the two of you: the porch light on, a warm drink waiting, and no rush to talk about the day. How would you both like that homecoming to go?" },
+    { title: "One Blanket", body: "Here's a cosy idea: one blanket, one film, and phones left in the other room. What would you both watch first?" },
+    { title: "First Light", body: "Something lovely to share: a walk at first light, just the two of you and a quiet street. Where would you both wander?" },
+    { title: "A Hidden Note", body: "A playful idea: a short note tucked where only one of you will find it. What would you both want it to say?" },
+    { title: "Heading Home Early", body: "A cheeky change of plan: heading home a little early, because the best part of the night is the two of you. What would you both do first when the door closes?" },
+    { title: "Rain on the Glass", body: "A rainy-window evening for the two of you: a low playlist, and the morning kept free. What would you both pour?" },
+    { title: "A Market Morning", body: "Something new to try side by side: a slow morning market, then breakfast somewhere you have never been. Which stall would you both stop at first?" },
+    { title: "Dressed to Stay In", body: "A flirty idea for a night in: getting dressed up for each other, even if you never leave the house. What would you both put on?" },
+    { title: "Ten Quiet Minutes", body: "A sweet start: ten quiet minutes of holding each other before the day begins. How would you both like to be held?" },
+    { title: "Across the Table", body: "A spicy little scene: catching one another's eye across a noisy table and both knowing the look. What would that look say for the two of you?" },
+    { title: "A Blanket After Dark", body: "A surprise scene for the two of you: a picnic blanket after dark, somewhere you will not be interrupted. What would you both pack?" },
+    { title: "Your Playlist", body: "Scenario idea: a playlist of songs that feel like the two of you, played with the lights down. Which track would you both put on first?" },
+    { title: "The Doorway", body: "A little scene: a longer kiss in the doorway, before either of you puts a bag down. How unhurried would you both like it to be?" },
+    { title: "Sunday Sheets", body: "A slow morning idea: staying tucked in until hunger wins, talking about nothing urgent. What would you both talk about first?" },
+    { title: "The Lookout", body: "A dream evening out: a lookout over the lights, one jacket shared, and no reason to rush the view. What would you both notice first?" },
+    { title: "A Compliment Dare", body: "A playful spark: a new recipe, and a dare that the cook gets a compliment after every step. What would you both make?" },
+    { title: "Every Candle", body: "A mood for the two of you: every candle you own, and the overhead light stays off. What else would you both add to the room?" },
+    { title: "Shared Earphones", body: "A getaway spark: sitting close on a long trip, sharing one pair of earphones. Where would you both be heading?" },
+    { title: "A Private Toast", body: "A playful toast: a private cheers in the kitchen before anyone else arrives. What would you both be celebrating?" },
+    { title: "Barefoot in the Lounge", body: "A home scene: barefoot in the lounge, a record on, and a dance nobody else sees. How close would you both stand?" },
+    { title: "Under the Table", body: "A flirty little scene: a hand finding a knee under the table, hidden and unmistakable. How would you both answer that invitation?" },
+    { title: "Robe and Coffee", body: "A morning idea: one robe, two coffees, and the news can wait. Who would you both say gets the first sip?" },
+    { title: "The Door Stays Shut", body: "A bolder evening for the two of you: phones off, the door shut, and the night kept just for you both. What would you both want that night to include?" }
   ];
   var state = {
     step: 0,
@@ -1555,6 +1594,34 @@
   function addCard(list, kind, cat, title, body, tone, who, foot, deeper) {
     list.push({ kind: kind, cat: cat, title: title, body: body, tone: tone, who: who, foot: foot || "", deeper: !!deeper });
   }
+  function stripCardEmail(text) {
+    var t = String(text || "");
+    var email = String(val("email") || "").trim();
+    if (email.length >= 6) {
+      try { t = t.replace(new RegExp(email.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig"), ""); } catch (err) {}
+    }
+    return t.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/ig, "").replace(/\s{2,}/g, " ").replace(/\s+([,.;!?])/g, "$1").trim();
+  }
+  function spicyCardText(item) {
+    if (item.tmpl) {
+      var raw = stripCardEmail(tidy(toInitials(val(item.id))));
+      if (raw) return item.tmpl(esc(raw));
+      return esc(item.fallback);
+    }
+    return esc(item.body);
+  }
+  function addSpicyCard(cards, item, seen) {
+    var body = spicyCardText(item);
+    if (seen[body] && item.fallback) body = esc(item.fallback);
+    var n = 2;
+    while (seen[body] && n < 8) {
+      var base = item.fallback ? esc(item.fallback) : body;
+      body = base.replace(/\?$/, "") + " — and what else would you both add (" + n + ")?";
+      n += 1;
+    }
+    seen[body] = true;
+    addCard(cards, "spicy", "Spicy Thoughts", item.title, body, "spicy", "initials", "For privacy, we only use the first letter of your name.");
+  }
   function addLabel(list, text) { list.push({ label: text }); }
 
   function bothOrOpen(answerA, answerB, filled, open) {
@@ -1802,11 +1869,9 @@
     }
 
     addLabel(cards, "Spicy Thoughts");
-    SPICY.forEach(function (item) {
-      var raw = tidy(toInitials(val(item.id)));
-      var body = raw ? item.tmpl(esc(raw)) : esc(item.fallback);
-      addCard(cards, "spicy", "Spicy Thoughts", item.title, body, "spicy", "initials", "For privacy, we only use the first letter of your name.");
-    });
+    var seenSpicy = {};
+    SPICY.forEach(function (item) { addSpicyCard(cards, item, seenSpicy); });
+    if (state.tier === "60") SPICY_EXTRA.forEach(function (item) { addSpicyCard(cards, item, seenSpicy); });
 
     if (state.tier === "60") {
       addLabel(cards, "Deeper cards");
@@ -1873,8 +1938,8 @@
     var blurb = document.getElementById("preview-blurb");
     if (blurb) {
       blurb.textContent = state.tier === "60"
-        ? "A live preview of cards written from these answers, for the $60 deck. You can double your cards for an extra $20, with 4 extra Role Play cards (8 total) and a deeper set of conversation cards in this preview."
-        : "A live preview of cards written from these answers, for the $40 deck, including 4 Role Play cards and over 14 Spicy Thoughts bonus cards. You can double your cards for an extra $20.";
+        ? "A live preview of cards written from these answers, for the $60 deck. You can double your cards for an extra $20, with 4 extra Role Play cards (8 total), an extra 24 Spicy Thoughts bonus cards, and a deeper set of conversation cards in this preview."
+        : "A live preview of cards written from these answers, for the $40 deck, including 4 Role Play cards and over 24 Spicy Thoughts bonus cards. You can double your cards for an extra $20.";
     }
     var n = 0;
     var html = buildCards().map(function (card) {
