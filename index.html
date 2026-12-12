@@ -409,8 +409,8 @@
     { group: "Past", id: "memories", label: "What are your favourite memories of you and <span class=\"nm-partner\">your partner</span> together?", ph: "One or more memories you love to walk through" },
     { group: "Past", id: "joke", label: "What's an inside joke, nickname or saying only you and <span class=\"nm-partner\">your partner</span> get?", ph: "Where it came from, and when you use it" },
     { group: "Past", id: "storyTell", label: "What's a story about you and <span class=\"nm-partner\">your partner</span> that you love telling?", ph: "Tell it from the beginning" },
-    { group: "Present", id: "describeYou", label: "Describe yourself. Three words, and something you do that shows it.", ph: "Three words, and a little example" },
-    { group: "Present", id: "describePartner", label: "Describe <span class=\"nm-partner\">your partner</span>. Three words, and something they do that shows it.", ph: "Your best sense of them" },
+    { group: "Present", id: "describeYou", label: "Describe <span class=\"nm-describe-you\">yourself</span> in three to six words, and something <span class=\"nm-describe-you-verb\">you do</span> that shows it.", ph: "Three to six words, and a little example" },
+    { group: "Present", id: "describePartner", label: "Describe <span class=\"nm-partner\">your partner</span> in three to six words, and something they do that shows it.", ph: "Your best sense of them" },
     { group: "Present", id: "hobbiesYou", label: "What do you like to do for fun?", ph: "Hobbies and little pleasures" },
     { group: "Present", id: "hobbiesPartner", label: "What do you think <span class=\"nm-partner\">your partner</span> loves to do for fun?", ph: "Your best guess" },
     { group: "Present", id: "togetherFun", label: "What do you and <span class=\"nm-partner\">your partner</span> love doing together?", ph: "A favourite day or evening" },
@@ -437,8 +437,8 @@
     memories: "[Which moments with <span class=\"nm-partner\">your partner</span> do you love to replay, and what made them feel so special?]",
     joke: "[Where did it come from, and when do you and <span class=\"nm-partner\">your partner</span> still say it?]",
     storyTell: "[How does the story start, and which part always makes you and <span class=\"nm-partner\">your partner</span> smile?]",
-    describeYou: "[Which three words feel most like you, and what do you do that shows them?]",
-    describePartner: "[Which three words fit <span class=\"nm-partner\">your partner</span>, and what little thing they do proves it?]",
+    describeYou: "[Which three to six words feel most like you, and what do you do that shows them?]",
+    describePartner: "[Which three to six words fit <span class=\"nm-partner\">your partner</span>, and what little thing they do proves it?]",
     hobbiesYou: "[What do you love doing when you have a free hour, and why does it make you happy?]",
     hobbiesPartner: "[What do you picture <span class=\"nm-partner\">your partner</span> lighting up over, even as a best guess?]",
     togetherFun: "[What does a favourite day or evening with <span class=\"nm-partner\">your partner</span> look like from start to finish?]",
@@ -694,6 +694,8 @@
     document.querySelectorAll(".nm-partner-cap").forEach(function (el) { el.textContent = pCap; });
     var yi = val("you");
     var pi = val("partner");
+    document.querySelectorAll(".nm-describe-you").forEach(function (el) { el.textContent = yi || "yourself"; });
+    document.querySelectorAll(".nm-describe-you-verb").forEach(function (el) { el.textContent = yi ? "they do" : "you do"; });
     document.querySelectorAll(".nm-yi").forEach(function (el) { el.textContent = yi ? yi.charAt(0).toUpperCase() : "you"; });
     document.querySelectorAll(".nm-pi").forEach(function (el) { el.textContent = pi ? pi.charAt(0).toUpperCase() : "your partner"; });
     document.querySelectorAll(".nm-verb").forEach(function (el) { el.textContent = yi ? "does" : "do"; });
