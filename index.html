@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>Couples Love Cards | Personalised printable cards for couples</title>
 <meta name="description" content="Over 60 personalised printable love connection cards for couples, made from your own answers. Ready in less than 10 minutes.">
 <style>
@@ -68,18 +69,19 @@
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .field{margin:0 0 16px}
   .field .qlabel, .field label, .like-cap{display:block;font-weight:bold;color:var(--deep);margin-bottom:6px}
-  .field input[type="text"], .field input[type="date"], .field textarea{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--peach);background:#fff;font:inherit;color:var(--ink)}
+  .field input[type="text"], .field input[type="email"], .field input[type="date"], .field textarea{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--peach);background:#fff;font:inherit;color:var(--ink)}
   .field textarea{min-height:72px;resize:vertical}
-  .mic-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
-  .mic-btn{width:52px;height:52px;min-width:52px;min-height:52px;padding:0;border:3px solid var(--gold);border-radius:50%;background:var(--rose);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(176,48,90,.35);flex:0 0 auto}
-  .mic-btn svg{width:26px;height:26px;display:block;fill:currentColor}
+  .answer-box{border:2px solid var(--peach);border-radius:12px;background:#fff;padding:4px 8px 8px}
+  .field .answer-box input[type="text"], .field .answer-box textarea{border:none;background:transparent;padding:8px 6px;border-radius:8px}
+  .mic-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:2px 4px 0;padding-top:8px;border-top:1px solid var(--peach)}
+  .mic-btn{width:64px;height:64px;min-width:64px;min-height:64px;padding:0;border:3px solid var(--gold);border-radius:50%;background:var(--rose);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(176,48,90,.35);flex:0 0 auto}
+  .mic-btn svg{width:34px;height:34px;display:block;fill:currentColor}
   .mic-btn.listening{background:var(--gold);color:var(--deep);border-color:var(--rose);animation:mic-pulse 1.1s ease-in-out infinite}
   @keyframes mic-pulse{0%{box-shadow:0 0 0 0 rgba(217,164,65,.75)}70%{box-shadow:0 0 0 12px rgba(217,164,65,0)}100%{box-shadow:0 0 0 0 rgba(217,164,65,0)}}
-  .mic-label{flex:1 1 0;min-width:0;font-weight:bold;color:var(--rose);font-size:1rem;line-height:1.3;cursor:pointer}
-  .mic-btn.listening + .mic-label{color:var(--deep)}
-  .mic-note{margin:6px 0 0;color:var(--deep);font-size:.92rem}
+  .mic-copy{flex:1 1 auto;min-width:0;font-weight:normal;color:#7a5a66;font-size:.78rem;line-height:1.35;cursor:pointer}
+  .mic-line{display:block}
+  .mic-note{margin:6px 4px 0;color:var(--deep);font-size:.82rem}
   .mic-note:empty{display:none}
-  .mic-privacy{margin:6px 0 0;font-size:.82rem;line-height:1.4;color:#7a5a66;font-weight:normal}
   @media (prefers-reduced-motion: reduce){.mic-btn.listening{animation:none}}
   ::placeholder{color:#b08996}
   :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -235,6 +237,10 @@
     <div class="qstep panel" data-panel="0">
       <h3 tabindex="-1">Names &amp; Tier</h3>
       <p class="hint">First names are enough. Regular cards use both full first names. Spicy Thoughts cards use initials only.</p>
+      <div class="field">
+        <label for="f-email">Your email (for saving your progress and follow-up)</label>
+        <input id="f-email" type="email" data-field="email" autocomplete="email" inputmode="email">
+      </div>
       <div class="two-col">
         <div class="field">
           <label for="f-you">Your first name</label>
@@ -269,7 +275,7 @@
           <input id="f-bdayYou" type="date" data-field="bdayYou">
         </div>
         <div class="field">
-          <label for="f-bdayPartner"><span class="nm-partner">Your partner</span>'s birthday <span class="opt">(optional)</span></label>
+          <label for="f-bdayPartner"><span class="nm-partner-cap">Your partner</span>'s birthday <span class="opt">(optional)</span></label>
           <input id="f-bdayPartner" type="date" data-field="bdayPartner">
         </div>
       </div>
@@ -600,7 +606,7 @@
     PAIRS.forEach(function (pair) {
       likes += '<div class="pair"><h4>' + esc(pair.left) + " or " + esc(pair.right).toLowerCase() + "</h4><div class=\"two-col\">";
       ["you", "partner"].forEach(function (who) {
-        likes += '<div><span class="like-cap">' + (who === "you" ? '<span class="nm-you">You</span>' : '<span class="nm-partner">Your partner</span> <span class="opt">(your best guess)</span>') + '</span><div class="choice-row">';
+        likes += '<div><span class="like-cap">' + (who === "you" ? '<span class="nm-you">You</span>' : '<span class="nm-partner-cap">Your partner</span> <span class="opt">(your best guess)</span>') + '</span><div class="choice-row">';
         [pair.left, pair.right].forEach(function (word) {
           likes += '<button type="button" class="choice" data-action="like" data-who="' + who + '" data-pair="' + pair.id + '" data-val="' + esc(word) + '">' + esc(word) + "</button>";
         });
@@ -650,8 +656,10 @@
   function paintNames() {
     var y = you();
     var p = partner();
+    var pCap = val("partner") || "Your partner";
     document.querySelectorAll(".nm-you").forEach(function (el) { el.textContent = y; });
     document.querySelectorAll(".nm-partner").forEach(function (el) { el.textContent = p; });
+    document.querySelectorAll(".nm-partner-cap").forEach(function (el) { el.textContent = pCap; });
     var yi = val("you");
     var pi = val("partner");
     document.querySelectorAll(".nm-yi").forEach(function (el) { el.textContent = yi ? yi.charAt(0).toUpperCase() : "you"; });
@@ -738,30 +746,40 @@
     });
   }
 
-  var MIC_IDLE = "Click here to record \u2014 we can transcribe your words";
-  var MIC_LIVE = "Listening\u2026 press to stop";
+  var MIC_LINE_TYPE = "You can choose to either type your words or record.";
+  var MIC_LINE_RECORD = "Click here to record. We can transcribe your words.";
+  var MIC_LINE_NOTE = "Please note, your recordings will be deleted as soon as it's transcribed, for all of this account.";
   var MIC_UNSUPPORTED = "Voice recording isn't supported in this browser \u2014 you can type your answer instead";
   var MIC_BLOCKED = "Microphone access was blocked \u2014 allow mic access or type your answer";
-  var MIC_PRIVACY = "(Your voice recordings will be deleted as soon as your transcripts are converted to text. All voice files for your entire account are deleted too.)";
   var MIC_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"></path></svg>';
   var activeRec = null;
   var activeMicId = null;
+  var stoppingRec = null;
 
-  function micMarkup(id, withPrivacy) {
-    return '<div class="mic-row"><button type="button" class="mic-btn" data-action="mic" data-mic-for="' + esc(id) + '" aria-pressed="false" aria-label="' + esc(MIC_IDLE) + '">' + MIC_SVG + '</button><span class="mic-label" data-action="mic" data-mic-for="' + esc(id) + '" data-mic-label-for="' + esc(id) + '" aria-hidden="true">' + esc(MIC_IDLE) + '</span></div><p class="mic-note" data-mic-note-for="' + esc(id) + '" role="status"></p>' + (withPrivacy ? '<p class="mic-privacy">' + esc(MIC_PRIVACY) + '</p>' : '');
+  function micAria(id) {
+    return id === "you"
+      ? MIC_LINE_TYPE + " " + MIC_LINE_RECORD + " " + MIC_LINE_NOTE
+      : MIC_LINE_TYPE + " " + MIC_LINE_RECORD;
+  }
+  function micMarkup(id) {
+    var lines = '<span class="mic-line">' + esc(MIC_LINE_TYPE) + "</span>"
+      + '<span class="mic-line">' + esc(MIC_LINE_RECORD) + "</span>";
+    if (id === "you") lines += '<span class="mic-line">' + esc(MIC_LINE_NOTE) + "</span>";
+    var aria = micAria(id);
+    return '<div class="mic-row"><button type="button" class="mic-btn" data-action="mic" data-mic-for="' + esc(id) + '" data-idle-label="' + esc(aria) + '" aria-pressed="false" aria-label="' + esc(aria) + '">' + MIC_SVG + '</button><span class="mic-copy" data-action="mic" data-mic-for="' + esc(id) + '">' + lines + '</span></div><p class="mic-note" data-mic-note-for="' + esc(id) + '" role="status"></p>';
   }
   function attachMics() {
-    var fields = document.querySelectorAll('#builder input[type="text"], #builder textarea');
-    Array.prototype.forEach.call(fields, function (field, index) {
+    var fields = document.querySelectorAll('#builder input[type="text"][data-field], #builder textarea[data-field]');
+    Array.prototype.forEach.call(fields, function (field) {
       var id = field.getAttribute("data-field");
-      if (!id || field.parentNode.querySelector('[data-mic-for="' + id + '"]')) return;
+      if (!id || (field.closest && field.closest(".answer-box"))) return;
+      var box = document.createElement("div");
+      box.className = "answer-box";
+      field.parentNode.insertBefore(box, field);
+      box.appendChild(field);
       var holder = document.createElement("div");
-      holder.innerHTML = micMarkup(id, index === 0);
-      var parent = field.parentNode;
-      var after = field.nextSibling;
-      var nodes = [];
-      while (holder.firstChild) nodes.push(holder.removeChild(holder.firstChild));
-      nodes.forEach(function (node) { parent.insertBefore(node, after); });
+      holder.innerHTML = micMarkup(id);
+      while (holder.firstChild) box.appendChild(holder.firstChild);
     });
   }
   function micField(id) {
@@ -769,13 +787,10 @@
   }
   function setMicListening(id, on) {
     var btn = document.querySelector('#builder .mic-btn[data-mic-for="' + id + '"]');
-    var label = document.querySelector('#builder [data-mic-label-for="' + id + '"]');
-    if (btn) {
-      btn.classList.toggle("listening", on);
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-      btn.setAttribute("aria-label", on ? MIC_LIVE : MIC_IDLE);
-    }
-    if (label) label.textContent = on ? MIC_LIVE : MIC_IDLE;
+    if (!btn) return;
+    btn.classList.toggle("listening", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", on ? "Listening. Press to stop recording." : (btn.getAttribute("data-idle-label") || micAria(id)));
   }
   function showMicNote(id, message) {
     var note = document.querySelector('#builder [data-mic-note-for="' + id + '"]');
@@ -788,8 +803,7 @@
     activeMicId = null;
     if (id) setMicListening(id, false);
     if (rec) {
-      rec.onresult = null;
-      rec.onerror = null;
+      stoppingRec = rec;
       try { rec.stop(); } catch (err) {}
     }
   }
@@ -829,7 +843,7 @@
     rec.interimResults = true;
     try { rec.continuous = true; } catch (err) {}
     rec.onresult = function (event) {
-      if (activeRec !== rec) return;
+      if (activeRec !== rec && stoppingRec !== rec) return;
       var spoken = "";
       var results = event && event.results;
       if (!results) return;
@@ -837,6 +851,7 @@
         spoken += results[i] && results[i][0] ? results[i][0].transcript : "";
       }
       field.value = joinSpeech(prefix, spoken);
+      try { field.dispatchEvent(new Event("input", { bubbles: true })); } catch (err) { writeStore(); }
     };
     rec.onerror = function (event) {
       var code = event && event.error;
@@ -846,11 +861,13 @@
       stopMic();
     };
     rec.onend = function () {
+      if (stoppingRec === rec) stoppingRec = null;
       if (activeRec === rec) {
         activeRec = null;
         activeMicId = null;
         setMicListening(id, false);
       }
+      writeStore();
     };
     activeRec = rec;
     activeMicId = id;
@@ -861,6 +878,98 @@
     } catch (err) {
       stopMic();
       showMicNote(id, MIC_UNSUPPORTED);
+    }
+  }
+
+  var STORAGE_KEY = "clc_walkthrough_v1";
+  var persistSuspended = true;
+  var clearAfterPrint = false;
+
+  function readStore() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== "object") return null;
+      return data;
+    } catch (err) {
+      return null;
+    }
+  }
+  function writeStore() {
+    if (persistSuspended) return;
+    try {
+      var fields = {};
+      document.querySelectorAll("#builder [data-field]").forEach(function (el) {
+        var id = el.getAttribute("data-field");
+        if (id) fields[id] = el.value;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        step: state.step,
+        tier: state.tier,
+        mode: state.mode,
+        pronoun: state.pronoun,
+        pronounYou: state.pronounYou,
+        pronounPartner: state.pronounPartner,
+        ranks: state.ranks,
+        likes: state.likes,
+        fields: fields
+      }));
+    } catch (err) {}
+  }
+  function clearStore() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+  }
+  function allowedPronoun(v) {
+    return v === "" || v === "she" || v === "he" || v === "they";
+  }
+  function restoreStore() {
+    var data = readStore();
+    if (!data) return false;
+    try {
+      var fields = data.fields && typeof data.fields === "object" ? data.fields : {};
+      Object.keys(fields).forEach(function (id) {
+        if (!/^[A-Za-z0-9]+$/.test(id) || typeof fields[id] !== "string") return;
+        var el = document.querySelector('#builder [data-field="' + id + '"]');
+        if (el) el.value = fields[id];
+      });
+      if (data.tier === "40" || data.tier === "60") state.tier = data.tier;
+      if (data.mode === "bg" || data.mode === "ink") state.mode = data.mode;
+      if (allowedPronoun(data.pronounYou)) state.pronounYou = data.pronounYou;
+      if (allowedPronoun(data.pronoun)) state.pronoun = data.pronoun;
+      if (allowedPronoun(data.pronounPartner)) state.pronounPartner = data.pronounPartner;
+      state.pronounPartner = state.pronoun;
+      if (data.ranks && typeof data.ranks === "object") {
+        ["loveYou", "lovePartner", "dateYou", "datePartner"].forEach(function (g) {
+          var src = data.ranks[g];
+          if (!src || typeof src !== "object") return;
+          var next = {};
+          Object.keys(src).forEach(function (k) {
+            var n = Number(src[k]);
+            if (/^[0-4]$/.test(String(k)) && n >= 1 && n <= 5) next[k] = n;
+          });
+          state.ranks[g] = next;
+        });
+      }
+      if (data.likes && typeof data.likes === "object") {
+        ["you", "partner"].forEach(function (who) {
+          var src = data.likes[who];
+          if (!src || typeof src !== "object") return;
+          var next = {};
+          Object.keys(src).forEach(function (k) {
+            if (typeof src[k] === "string" && src[k].length < 80) next[k] = src[k];
+          });
+          state.likes[who] = next;
+        });
+      }
+      var step = Number(data.step);
+      if (!(step >= 0 && step <= 5) || step !== Math.floor(step)) step = 0;
+      paintAll();
+      setMode(state.mode);
+      showStep(step, false);
+      return true;
+    } catch (err) {
+      return false;
     }
   }
 
@@ -876,6 +985,7 @@
       var heading = document.querySelector(".qstep:not([hidden]) h3");
       if (heading) heading.focus();
     }
+    writeStore();
   }
 
   function loadExample() {
@@ -896,6 +1006,7 @@
   }
   function clearOwn() {
     stopMic();
+    persistSuspended = true;
     state.example = false;
     state.pronoun = "";
     state.pronounYou = "";
@@ -903,8 +1014,11 @@
     state.ranks = emptyRanks();
     state.likes = emptyLikes();
     document.querySelectorAll("[data-field]").forEach(function (el) { el.value = ""; });
+    document.querySelectorAll("[data-mic-note-for]").forEach(function (el) { el.textContent = ""; });
     paintAll();
     showStep(0, true);
+    persistSuspended = false;
+    clearStore();
   }
   function setRank(group, opt, rank) {
     var g = state.ranks[group];
@@ -1197,9 +1311,14 @@
       state.tier = el.getAttribute("data-tier-pick");
       paintTier();
       if (state.step === 5) renderCards();
-    } else if (action === "rank") setRank(el.getAttribute("data-group"), el.getAttribute("data-opt"), Number(el.getAttribute("data-rank")));
-    else if (action === "like") setLike(el.getAttribute("data-who"), el.getAttribute("data-pair"), el.getAttribute("data-val"));
-    else if (action === "pronoun") {
+      writeStore();
+    } else if (action === "rank") {
+      setRank(el.getAttribute("data-group"), el.getAttribute("data-opt"), Number(el.getAttribute("data-rank")));
+      writeStore();
+    } else if (action === "like") {
+      setLike(el.getAttribute("data-who"), el.getAttribute("data-pair"), el.getAttribute("data-val"));
+      writeStore();
+    } else if (action === "pronoun") {
       var next = el.getAttribute("data-val");
       if (el.getAttribute("data-who") === "you") {
         state.pronounYou = state.pronounYou === next ? "" : next;
@@ -1208,13 +1327,32 @@
         state.pronounPartner = state.pronoun;
       }
       paintPronoun();
-    } else if (action === "print-mode") setMode(el.getAttribute("data-mode"));
-    else if (action === "print") { renderCards(); window.print(); }
-    else if (action === "mic") startMic(el.getAttribute("data-mic-for"));
+      writeStore();
+    } else if (action === "print-mode") {
+      setMode(el.getAttribute("data-mode"));
+      writeStore();
+      clearAfterPrint = true;
+      renderCards();
+      window.print();
+    } else if (action === "print") {
+      clearAfterPrint = false;
+      renderCards();
+      window.print();
+    } else if (action === "mic") startMic(el.getAttribute("data-mic-for"));
   });
-  document.getElementById("builder").addEventListener("input", function (e) {
-    if (e.target.matches('[data-field="you"], [data-field="partner"]')) paintNames();
-  });
+  function onAnswerEdit(e) {
+    var t = e.target;
+    if (!t || !t.getAttribute || !t.getAttribute("data-field")) return;
+    var type = (t.getAttribute("type") || "").toLowerCase();
+    var tag = t.tagName;
+    if (!(tag === "TEXTAREA" || type === "text" || type === "date" || type === "email")) return;
+    if (t.getAttribute("data-field") === "you" || t.getAttribute("data-field") === "partner") paintNames();
+    writeStore();
+  }
+  var builderEl = document.getElementById("builder");
+  builderEl.addEventListener("input", onAnswerEdit);
+  builderEl.addEventListener("change", onAnswerEdit);
+  builderEl.addEventListener("blur", onAnswerEdit, true);
   document.querySelectorAll("a[data-tier]").forEach(function (a) {
     a.addEventListener("click", function () {
       state.tier = a.getAttribute("data-tier");
@@ -1223,12 +1361,20 @@
     });
   });
   window.addEventListener("beforeprint", function () { renderCards(); });
+  window.addEventListener("afterprint", function () {
+    if (!clearAfterPrint) return;
+    clearAfterPrint = false;
+    clearStore();
+  });
 
   buildFields();
   attachMics();
-  paintAll();
-  setMode("bg");
-  showStep(0, false);
+  if (!restoreStore()) {
+    paintAll();
+    setMode("bg");
+    showStep(0, false);
+  }
+  persistSuspended = false;
 })();
 </script>
 </body>
