@@ -7,78 +7,85 @@
 <title>Couples Love Cards | Personalised printable card decks</title>
 <meta name="description" content="Couples love cards made from your story, not a generic deck. Personalised printable card decks that you can also review on your phone as a card deck. Made just for the two of you.">
 <style>
-  :root{--rose:#9E3A4F;--rose-mid:#7D273C;--rose-deep:#6E2235;--deep:#4E1625;--blush:#FAF5EE;--cream:#F6EFE6;--peach:#F6EFE6;--line:rgba(158,58,79,.34);--ink:#2E2B2C;--gold:#7D273C;--muted:#5C5654}
+  :root{--pink:#E83E8C;--red:#D61F26;--orange:#EA580C;--green:#16A34A;--blue:#0284C7;--purple:#7C3AED;--rose:#E83E8C;--rose-mid:#D61F26;--rose-deep:#D61F26;--deep:#1F1B1D;--blush:#FFFFFF;--cream:#F8FAFC;--peach:#FAFAFA;--line:rgba(31,27,29,.16);--ink:#1F1B1D;--gold:#EA580C;--muted:#5B5558;--white:#FFFFFF;--surface:#FAFAFA}
   html{scroll-behavior:smooth}
   *{box-sizing:border-box}
-  body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--blush);line-height:1.6}
-  a{color:inherit}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--white);line-height:1.6}
+  a{color:var(--blue)}
   .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-  header{padding:18px 0}
+  header{padding:18px 0;background:var(--white);border-bottom:1px solid var(--line)}
   header .wrap{display:flex;justify-content:space-between;align-items:center}
-  .logo{font-size:1.35rem;font-weight:bold;color:var(--rose);letter-spacing:.5px}
-  .logo span{color:var(--rose-mid)}
-  .hero{background:radial-gradient(circle at 20% 18%,rgba(158,58,79,.14) 0,transparent 52%),radial-gradient(circle at 86% 24%,rgba(125,39,60,.1) 0,transparent 48%),linear-gradient(165deg,#FAF5EE,#F6EFE6);padding:70px 0 80px;text-align:center}
-  .hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15;color:var(--deep);margin:0 0 18px}
+  .logo{font-size:1.35rem;font-weight:bold;color:var(--ink);letter-spacing:.5px}
+  .logo span{color:var(--pink)}
+  .hero{background:var(--white);padding:70px 0 80px;text-align:center}
+  .hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15;color:var(--ink);margin:0 0 18px}
+  .hero h1 .story{color:var(--pink)}
   .hero p{font-size:1.2rem;max-width:640px;margin:0 auto 30px}
-  .btn{display:inline-block;background:var(--rose);color:#FAF5EE;text-decoration:none;font-size:1.15rem;padding:16px 34px;border-radius:40px;box-shadow:0 8px 24px rgba(158,58,79,.28);font-family:inherit;transition:transform .15s}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+  .btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-size:1.15rem;padding:16px 34px;border-radius:40px;box-shadow:0 8px 24px rgba(214,31,38,.24);font-family:inherit;transition:transform .15s}
   .btn:hover{transform:translateY(-2px)}
-  .hearts{font-size:1.6rem;letter-spacing:10px;color:var(--rose);opacity:.6;margin-bottom:12px}
+  a.btn{color:#fff}
+  .hearts{font-size:1.6rem;letter-spacing:10px;color:var(--pink);opacity:.9;margin-bottom:12px}
   section{padding:64px 0}
-  h2{font-size:2rem;color:var(--deep);text-align:center;margin:0 0 10px}
+  h2{font-size:2rem;color:var(--ink);text-align:center;margin:0 0 10px}
   .lead{text-align:center;max-width:620px;margin:0 auto 38px}
   .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:stretch}
-  .price{background:#fff;border-radius:22px;padding:34px 30px;box-shadow:0 10px 30px rgba(46,43,44,.08);border:2px solid transparent;display:flex;flex-direction:column;height:100%}
-  .price.best{border-color:var(--rose-mid)}
-  .price .tag{display:inline-block;align-self:flex-start;background:var(--peach);color:var(--rose);font-size:1.05rem;padding:5px 14px;border-radius:20px;margin:10px 0 0;font-weight:bold}
-  .price .amt{font-size:3rem;color:var(--rose);font-weight:bold;margin:0;line-height:1.05}
-  .pack-count{display:block;margin:8px 0 0;font-size:1.15rem;line-height:1.3;color:var(--deep);font-weight:bold}
-  .price ul{padding-left:20px;margin:14px 0 8px}
-  .double-up{display:block;margin:12px 0 0;color:var(--rose);font-weight:bold;text-decoration:none}
-  .double-up-note{display:block;margin-top:2px;font-weight:normal;font-size:.98rem;color:var(--deep);text-decoration:underline;text-underline-offset:3px}
+  .price{background:#fff;border-radius:22px;padding:34px 30px;box-shadow:0 10px 30px rgba(31,27,29,.08);border:2px solid var(--line);display:flex;flex-direction:column;height:100%}
+  .price.best{border-color:var(--red)}
+  .price .tag{display:inline-block;align-self:flex-start;background:#FFF7ED;color:var(--orange);font-size:1.05rem;padding:5px 14px;border-radius:20px;margin:10px 0 0;font-weight:bold}
+  .price .amt{font-size:3rem;color:var(--red);font-weight:bold;margin:0;line-height:1.05}
+  .pack-count{display:block;margin:8px 0 0;font-size:1.15rem;line-height:1.3;color:var(--ink);font-weight:bold}
+  .price ul{padding-left:0;margin:14px 0 8px;list-style:none}
+  .price ul li{position:relative;padding-left:1.45em;margin:0 0 6px}
+  .price ul li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:bold}
+  .double-up{display:block;margin:12px 0 0;color:var(--blue);font-weight:bold;text-decoration:none}
+  .double-up-note{display:block;margin-top:2px;font-weight:normal;font-size:.98rem;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
   button .double-up-note{text-decoration:none}
   #pack-60{scroll-margin-top:18px}
-  .double-up-line{display:block;margin-top:12px;font-weight:bold;color:var(--rose)}
+  .double-up-line{display:block;margin-top:12px;font-weight:bold;color:var(--blue)}
   .price > .btn{margin-top:18px;align-self:flex-start}
-  .print-home{display:block;margin:16px 0 0;font-weight:bold;color:var(--deep)}
+  .print-home{display:block;margin:16px 0 0;font-weight:bold;color:var(--green)}
+  .print-home::before{content:"✓ ";color:var(--green)}
   .price .print-home{margin-top:auto;padding-top:16px}
   button.price .print-home{margin-top:auto;padding-top:12px}
   .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-  .card{background:#fff;border-radius:18px;padding:26px;box-shadow:0 6px 20px rgba(46,43,44,.06)}
-  .card h3{margin:0 0 8px;color:var(--rose);font-size:1.2rem}
+  .card{background:#fff;border-radius:18px;padding:26px;box-shadow:0 6px 20px rgba(31,27,29,.06);border:1px solid var(--line)}
+  .card h3{margin:0 0 8px;color:var(--pink);font-size:1.2rem}
   .card p{margin:0}
-  .quote{font-style:italic;color:var(--deep)}
+  .quote{font-style:italic;color:var(--purple)}
   .alt{background:var(--cream)}
   .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;text-align:center}
   .trust .card{background:#fff}
-  .big{font-size:1.15rem;color:var(--deep);font-weight:bold}
-  .cta{background:linear-gradient(160deg,var(--rose),var(--deep));color:#fff;text-align:center}
+  .big{font-size:1.15rem;color:var(--ink);font-weight:bold}
+  .cta{background:var(--red);color:#fff;text-align:center}
   .cta h2{color:#fff}
-  .cta .btn{background:#FAF5EE;color:var(--rose)}
-  footer{text-align:center;padding:28px 0;font-size:.9rem;color:var(--muted)}
-  #start{scroll-margin-top:8px;padding:0 0 72px;background:var(--blush)}
-  .cta-intro{background:linear-gradient(160deg,var(--rose),var(--deep));color:#fff;text-align:center;padding:64px 0 48px}
+  .cta .btn{background:#fff;color:var(--red)}
+  footer{text-align:center;padding:28px 0;font-size:.9rem;color:var(--muted);background:var(--white)}
+  #start{scroll-margin-top:8px;padding:0 0 72px;background:var(--white)}
+  .cta-intro{background:var(--red);color:#fff;text-align:center;padding:64px 0 48px}
   .cta-intro h2{color:#fff}
-  .cta-intro .lead{color:#F6EFE6}
+  .cta-intro .lead{color:#fff}
   button.btn{border:none;cursor:pointer}
-  button.btn.ghost{background:#FAF5EE;color:var(--rose);border:2px solid var(--rose);box-shadow:none}
-  .cta-intro button.btn{background:#FAF5EE;color:var(--rose)}
+  button.btn.ghost, a.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue);box-shadow:none}
+  a.btn.ghost{color:var(--blue)}
+  .cta-intro button.btn{background:#fff;color:var(--red)}
   button.example-mini{padding:10px 18px;font-size:1rem}
-  .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;z-index:4;background:var(--blush);padding:14px 0}
-  .panel{background:#fff;border-radius:22px;padding:28px 22px;box-shadow:0 10px 30px rgba(46,43,44,.08);margin-top:8px}
-  .step-status{text-align:center;color:var(--rose);font-weight:bold;margin:8px 0}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;z-index:4;background:var(--white);padding:14px 0}
+  .panel{background:#fff;border-radius:22px;padding:28px 22px;box-shadow:0 10px 30px rgba(31,27,29,.08);margin-top:8px;border:1px solid var(--line)}
+  .step-status{text-align:center;color:var(--pink);font-weight:bold;margin:8px 0}
   .progress{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 14px}
-  .progress button{font-family:inherit;color:var(--deep);background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 12px;min-height:44px;cursor:pointer}
-  .progress button.on{background:var(--rose);color:#FAF5EE;border-color:var(--rose)}
-  .panel h3{color:var(--deep);margin:0 0 8px;text-align:left;scroll-margin-top:180px}
+  .progress button{font-family:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 12px;min-height:44px;cursor:pointer}
+  .progress button.on{background:var(--red);color:#fff;border-color:var(--red)}
+  .panel h3{color:var(--ink);margin:0 0 8px;text-align:left;scroll-margin-top:180px}
   .pcard .pttl,.pcard .pwho,.pcard .pbody,.pcard .pfoot,.pcard .pro,.pcard .prh{color:var(--ink)}
-  .group-title{color:var(--rose);margin:22px 0 8px;font-size:1.25rem}
+  .group-title{color:var(--pink);margin:22px 0 8px;font-size:1.25rem}
   .hint{color:var(--muted);margin-top:0}
-  .encourage{margin:2px 0 14px;padding:10px 14px;background:var(--blush);border-left:3px solid var(--rose-mid);border-radius:10px;color:var(--deep);font-style:italic}
+  .encourage{margin:2px 0 14px;padding:10px 14px;background:var(--surface);border-left:3px solid var(--pink);border-radius:10px;color:var(--ink);font-style:italic}
   .memory-prompt{display:block;margin-top:4px;font-weight:normal;font-style:italic;color:var(--muted);font-size:.92rem;line-height:1.45}
   .opt{color:var(--muted);font-weight:normal;font-size:.9rem}
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
   .field{margin:0 0 16px}
-  .field .qlabel, .field label, .like-cap{display:block;font-weight:bold;color:var(--deep);margin-bottom:6px}
+  .field .qlabel, .field label, .like-cap{display:block;font-weight:bold;color:var(--ink);margin-bottom:6px}
   .field input[type="text"], .field input[type="email"], .field input[type="date"], .field textarea{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;font:inherit;color:var(--ink)}
   .email-save{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
   .email-save input{flex:1 1 220px;min-width:0}
@@ -89,61 +96,63 @@
   .answer-box{border:2px solid var(--line);border-radius:12px;background:#fff;padding:4px 8px 8px}
   .field .answer-box input[type="text"], .field .answer-box textarea{border:none;background:transparent;padding:8px 6px;border-radius:8px}
   .mic-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:2px 4px 0;padding-top:8px;border-top:1px solid var(--line)}
-  .mic-btn{width:64px;height:64px;min-width:64px;min-height:64px;padding:0;border:3px solid var(--rose-mid);border-radius:50%;background:var(--rose);color:#FAF5EE;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(158,58,79,.32);flex:0 0 auto}
+  .mic-btn{width:64px;height:64px;min-width:64px;min-height:64px;padding:0;border:3px solid var(--red);border-radius:50%;background:var(--red);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(214,31,38,.28);flex:0 0 auto}
   .mic-btn svg{width:34px;height:34px;display:block;fill:currentColor}
-  .mic-btn.listening{background:#FAF5EE;color:var(--deep);border-color:var(--rose);animation:mic-pulse 1.1s ease-in-out infinite}
-  @keyframes mic-pulse{0%{box-shadow:0 0 0 0 rgba(158,58,79,.45)}70%{box-shadow:0 0 0 12px rgba(158,58,79,0)}100%{box-shadow:0 0 0 0 rgba(158,58,79,0)}}
+  .mic-btn.listening{background:#fff;color:var(--ink);border-color:var(--red);animation:mic-pulse 1.1s ease-in-out infinite}
+  @keyframes mic-pulse{0%{box-shadow:0 0 0 0 rgba(214,31,38,.45)}70%{box-shadow:0 0 0 12px rgba(214,31,38,0)}100%{box-shadow:0 0 0 0 rgba(214,31,38,0)}}
   .mic-copy{flex:1 1 auto;min-width:0;font-weight:normal;color:var(--muted);font-size:.78rem;line-height:1.35;cursor:pointer}
   .mic-line{display:block}
-  .mic-note{margin:6px 4px 0;color:var(--deep);font-size:.82rem}
+  .mic-note{margin:6px 4px 0;color:var(--ink);font-size:.82rem}
   .mic-note:empty{display:none}
   @media (prefers-reduced-motion: reduce){.mic-btn.listening{animation:none}.met-years{transition:none}}
-  ::placeholder{color:#A39A96}
-  :focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+  ::placeholder{color:#94A3B8}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   button.price{font-family:inherit;text-align:left;width:100%;cursor:pointer;color:inherit;display:flex;flex-direction:column;height:100%}
   button.price .amt{display:block}
   .tier-lines{display:block;margin-top:12px;line-height:1.7}
-  .extra{font-weight:bold;color:var(--deep);background:#FAF5EE;border:2px solid var(--rose);border-radius:999px;padding:1px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-  .tier-selected{color:var(--deep);font-weight:bold}
+  .tier-lines span{display:block;position:relative;padding-left:1.45em;margin:0 0 4px}
+  .tier-lines span::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:bold}
+  .extra{font-weight:bold;color:var(--ink);background:#FFF7ED;border:2px solid var(--orange);border-radius:999px;padding:1px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .tier-selected{color:var(--ink);font-weight:bold}
   .pronouns, .nums, .choice-row{display:flex;flex-wrap:wrap;gap:8px}
-  .choice, .num-btn{font-family:inherit;min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--rose);cursor:pointer}
-  .choice{padding:8px 14px;border-radius:999px;color:var(--deep)}
-  .choice[aria-pressed="true"], .num-btn[aria-pressed="true"]{background:var(--rose);color:#FAF5EE;border-color:var(--rose)}
+  .choice, .num-btn{font-family:inherit;min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--blue);cursor:pointer}
+  .choice{padding:8px 14px;border-radius:999px;color:var(--ink)}
+  .choice[aria-pressed="true"], .num-btn[aria-pressed="true"]{background:var(--red);color:#fff;border-color:var(--red)}
   .pref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:0 0 8px}
-  .pref-tile{font-family:inherit;text-align:left;min-height:64px;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--deep);cursor:pointer;line-height:1.35}
-  .pref-tile[aria-pressed="true"]{background:var(--rose);color:#FAF5EE;border-color:var(--rose)}
-  .write-on{margin-top:12px;min-height:148px;border-radius:12px;background-color:#FAF5EE;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,rgba(158,58,79,.22) 28px);background-position:0 14px;border:2px dashed rgba(158,58,79,.4);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .role-note{margin:0 0 14px;padding:12px 14px;background:#FAF5EE;border:2px solid var(--rose);border-radius:14px;color:var(--deep);font-weight:bold}
-  .role-layer{color:var(--rose);margin:16px 0 8px;font-size:1.05rem}
+  .pref-tile{font-family:inherit;text-align:left;min-height:64px;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;line-height:1.35}
+  .pref-tile[aria-pressed="true"]{background:var(--red);color:#fff;border-color:var(--red)}
+  .write-on{margin-top:12px;min-height:148px;border-radius:12px;background-color:#FFFFFF;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,rgba(214,31,38,.22) 28px);background-position:0 14px;border:2px dashed rgba(214,31,38,.4);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .role-note{margin:0 0 14px;padding:12px 14px;background:#FFF7ED;border:2px solid var(--orange);border-radius:14px;color:var(--ink);font-weight:bold}
+  .role-layer{color:var(--pink);margin:16px 0 8px;font-size:1.05rem}
   .role-tiles .choice{white-space:normal;text-align:center;line-height:1.25;height:auto;max-width:100%}
-  .partner-builder{margin:8px 0 22px;padding:16px 14px 8px;border:2px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#fff,#FAF5EE)}
+  .partner-builder{margin:8px 0 22px;padding:16px 14px 8px;border:2px solid var(--line);border-radius:18px;background:#fff}
   .met-years{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
   .met-years.open{grid-template-rows:1fr;margin-top:8px}
   .met-years-inner{overflow:hidden}
   .seed-list{display:flex;flex-direction:column;gap:10px;margin:0 0 8px}
   .seed{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;min-height:44px}
-  .seed:has(input:checked){border-color:var(--rose);background:var(--blush)}
-  .seed input{width:22px;height:22px;margin-top:2px;accent-color:var(--rose);flex:0 0 auto}
+  .seed:has(input:checked){border-color:var(--pink);background:#FDF2F8}
+  .seed input{width:22px;height:22px;margin-top:2px;accent-color:var(--pink);flex:0 0 auto}
   .seed span{flex:1;line-height:1.4}
-  .role-ask{margin:0 0 4px;font-weight:bold;color:var(--deep)}
+  .role-ask{margin:0 0 4px;font-weight:bold;color:var(--ink)}
   fieldset.rank-set, .pair{border:2px solid var(--line);border-radius:16px;margin:0 0 16px;padding:12px 14px}
-  legend{color:var(--deep);font-weight:bold;padding:0 6px}
+  legend{color:var(--ink);font-weight:bold;padding:0 6px}
   .rank-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
   .rank-row:last-child{border-bottom:none}
-  .slot{width:44px;height:44px;border-radius:12px;background:var(--peach);color:var(--deep);display:flex;align-items:center;justify-content:center;font-weight:bold}
-  .pair h4{margin:0 0 8px;color:var(--rose);font-size:1rem}
+  .slot{width:44px;height:44px;border-radius:12px;background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:bold}
+  .pair h4{margin:0 0 8px;color:var(--pink);font-size:1rem}
   .nav{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
   .toggles{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px}
   .sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-  .sheet-label{grid-column:1 / -1;margin:10px 0 0;color:var(--deep)}
-  .pcard{border-radius:16px;padding:16px 16px 12px;min-height:200px;display:flex;flex-direction:column;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 8px 24px rgba(46,43,44,.12);color:var(--ink);background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 18%,#FAF5EE),#FAF5EE 46%);border:1.5px solid color-mix(in srgb,var(--c1) 42%,#F6EFE6);border-top:10px solid var(--c1);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .pcard::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.22;background-image:linear-gradient(180deg,rgba(250,245,238,.35),transparent 34%),repeating-linear-gradient(0deg,rgba(46,43,44,.03) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(246,239,230,.12) 0 1px,transparent 1px 4px)}
+  .sheet-label{grid-column:1 / -1;margin:10px 0 0;color:var(--ink)}
+  .pcard{border-radius:16px;padding:18px 16px 14px;min-height:200px;display:flex;flex-direction:column;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 8px 24px rgba(31,27,29,.1);color:var(--ink);background:#FFFFFF;border:2.5px solid var(--c1);border-top:10px solid var(--c1);-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .pcard > *{position:relative;z-index:1}
-  .ptop{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .pcat{font-size:1.08rem;font-weight:bold;letter-spacing:.02em;color:var(--c1);line-height:1.2}
-  .pnum{font-size:.92rem;font-weight:bold;border-radius:99px;padding:3px 10px;color:var(--c1);border:1.5px solid var(--c1);background:#FAF5EE;white-space:nowrap}
-  .pwho{margin:8px 0 0;font-weight:bold;color:var(--deep)}
-  .pttl{margin:6px 0 8px;font-size:1.25rem;line-height:1.2;font-weight:bold;letter-spacing:.01em;border-bottom:1px solid color-mix(in srgb,var(--c1) 35%,#F6EFE6);padding-bottom:6px;color:var(--deep)}
+  .ptop{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+  .pmark{font-size:1.05rem;line-height:1;color:var(--c1)}
+  .pcat{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:1.28rem;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;color:var(--c1);line-height:1.15}
+  .pnum{font-size:.92rem;font-weight:bold;border-radius:99px;padding:4px 12px;color:#fff;border:0;background:var(--c1);white-space:nowrap}
+  .pwho{margin:8px 0 0;font-weight:bold;color:var(--ink)}
+  .pttl{margin:12px 0 8px;font-size:1.25rem;line-height:1.2;font-weight:bold;letter-spacing:.01em;border-bottom:1px solid color-mix(in srgb,var(--c1) 28%,#FFFFFF);padding-bottom:6px;color:var(--ink)}
   .pbody{margin:0;flex:1;line-height:1.45;overflow-wrap:anywhere}
   .pfoot{margin:10px 0 0;padding-top:8px;border-top:1px solid currentColor;font-size:.78rem;text-align:center}
   .prank{width:100%}
@@ -153,25 +162,35 @@
   .prn,.pk{display:flex;align-items:center;justify-content:center;min-height:26px;border-radius:6px;font-weight:bold;text-align:center}
   .pk{font-size:.78rem;border-radius:99px;padding:3px 4px}
   .pro{text-align:center;font-size:.92rem;line-height:1.25;overflow-wrap:anywhere}
-  .prn,.pk{border:1.5px solid var(--c1);color:var(--c1);background:#FAF5EE}
-  .badge{display:inline-block;margin-left:6px;background:#FAF5EE;color:var(--deep);border-radius:99px;padding:1px 8px;letter-spacing:0;text-transform:none;font-size:.72rem}
-  .demo-pay{margin-top:26px;background:var(--blush);border:2px dashed var(--rose);border-radius:22px;padding:26px 18px;text-align:center}
-  .demo-pay h3{color:var(--deep);margin:6px 0 8px}
-  .demo-kicker{letter-spacing:.08em;text-transform:uppercase;color:var(--rose);font-size:.85rem;margin:0}
+  .prn,.pk{border:1.5px solid var(--c1);color:var(--c1);background:#FFFFFF}
+  .badge{display:inline-block;margin-left:0;background:#F5F3FF;color:var(--purple);border-radius:99px;padding:1px 8px;letter-spacing:0;text-transform:none;font-size:.72rem}
+  .demo-pay{margin-top:26px;background:var(--surface);border:2px dashed var(--blue);border-radius:22px;padding:26px 18px;text-align:center}
+  .demo-pay h3{color:var(--ink);margin:6px 0 8px}
+  .demo-kicker{letter-spacing:.08em;text-transform:uppercase;color:var(--pink);font-size:.85rem;margin:0}
   .print-only{display:none}
-  #showcase{background:radial-gradient(circle at 12% 0%,rgba(158,58,79,.1) 0,transparent 46%),radial-gradient(circle at 92% 100%,rgba(246,239,230,.95) 0,transparent 42%),linear-gradient(180deg,#FAF5EE,#F6EFE6)}
+  #showcase{background:var(--surface)}
   .showcase-pills{display:flex;gap:8px;justify-content:flex-start;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .showcase-pills::-webkit-scrollbar{display:none}
-  .showcase-pills button{font-family:inherit;color:var(--deep);background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
-  .showcase-pills button[aria-selected="true"]{background:var(--rose);color:#FAF5EE;border-color:var(--rose)}
+  .showcase-pills button{font-family:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+  .showcase-pills button[aria-selected="true"]{background:var(--pill,var(--pink));color:#fff;border-color:var(--pill,var(--pink))}
+  .showcase-pills button[data-pill="past"]{--pill:#E83E8C}
+  .showcase-pills button[data-pill="present"]{--pill:#16A34A}
+  .showcase-pills button[data-pill="future"]{--pill:#0284C7}
+  .showcase-pills button[data-pill="date"]{--pill:#EA580C}
+  .showcase-pills button[data-pill="travel"]{--pill:#0D9488}
+  .showcase-pills button[data-pill="grow"]{--pill:#D97706}
+  .showcase-pills button[data-pill="rank"]{--pill:#3730A3}
+  .showcase-pills button[data-pill="role"]{--pill:#DB2777}
+  .showcase-pills button[data-pill="spicy"]{--pill:#D61F26}
   .showcase-frame{display:flex;align-items:center;justify-content:center;gap:16px}
-  .showcase-nav{width:48px;height:48px;min-width:48px;border-radius:50%;border:2px solid var(--rose);background:#FAF5EE;color:var(--rose);font:inherit;font-size:1.8rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(158,58,79,.16);padding:0 0 3px;flex:0 0 auto}
-  .showcase-nav:hover{background:var(--rose);color:#FAF5EE}
-  .showcase-view{width:min(440px,calc(100% - 128px));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:28px;background:linear-gradient(180deg,rgba(250,245,238,.92),rgba(246,239,230,.78));box-shadow:inset 0 0 0 1px rgba(158,58,79,.24)}
+  .showcase-nav{width:48px;height:48px;min-width:48px;border-radius:50%;border:2px solid var(--blue);background:#fff;color:var(--blue);font:inherit;font-size:1.8rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(2,132,199,.16);padding:0 0 3px;flex:0 0 auto}
+  .showcase-nav:hover{background:var(--blue);color:#fff}
+  .showcase-view{width:min(440px,calc(100% - 128px));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:28px;background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(31,27,29,.12)}
   .showcase-view::-webkit-scrollbar{display:none}
   .showcase-track{display:flex;align-items:stretch}
   .showcase-slide{flex:0 0 100%;scroll-snap-align:center;display:flex;justify-content:center;padding:22px 16px 26px}
   #showcase .pcard{width:min(400px,100%);min-height:340px;padding:24px 22px 16px}
+  #showcase .pcat{font-size:1.45rem}
   #showcase .pttl{font-size:1.45rem}
   #showcase .pbody{font-size:1.05rem}
   .showcase-status{text-align:center;color:var(--muted);margin:12px 0 0;min-height:1.4em}
@@ -193,6 +212,14 @@
     .slot{justify-self:start}
     .panel{padding:22px 16px}
     button.email-restore{width:100%}
+    header .wrap{gap:10px}
+    .logo{font-size:1.05rem;white-space:nowrap}
+    header .btn{padding:8px 14px;font-size:.88rem;white-space:nowrap;flex:0 0 auto}
+  }
+  @media (max-width:360px){
+    header .wrap{flex-wrap:wrap;justify-content:center}
+    .logo{font-size:1rem}
+    header .btn{padding:8px 12px;font-size:.82rem}
   }
   #checkout{scroll-margin-top:12px}
   .checkout-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
@@ -201,7 +228,7 @@
   .test-code-link{background:none;border:0;padding:0;margin:0;color:var(--muted);font-family:Georgia,"Times New Roman",serif;font-size:.78rem;line-height:1.4;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
   .test-code-panel{margin:8px auto 0;max-width:440px;text-align:left}
   .test-code-panel .field label{font-size:.72rem;letter-spacing:.08em;text-transform:lowercase;color:var(--muted);font-weight:normal}
-  .test-code-error{color:var(--rose);font-size:.82rem;margin:8px 0 0}
+  .test-code-error{color:var(--red);font-size:.82rem;margin:8px 0 0}
   .test-code-error:empty{display:none}
   body.secure-open{overflow:hidden}
   .secure-root{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px;overflow:auto}
@@ -213,16 +240,16 @@
   .secure-head{display:flex;align-items:center;gap:12px;padding:22px 56px 8px 24px}
   .secure-lock{width:42px;height:42px;border-radius:12px;background:#f6f9fc;color:#0a2540;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
   .secure-kicker{margin:0;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#697386;font-weight:600}
-  .secure-badge{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;background:#FAF5EE;color:#4E1625;letter-spacing:.04em}
+  .secure-badge{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;background:#FFF1F2;color:#D61F26;letter-spacing:.04em}
   .secure-head h2{margin:2px 0 0;font-size:1.45rem;line-height:1.2;color:#0a2540;font-weight:600;letter-spacing:-.02em}
   .secure-cols{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:stretch}
   .secure-summary{background:#f6f9fc;padding:8px 24px 26px;border-right:1px solid #e6ebf1}
   .secure-pay{padding:8px 24px 26px}
   .secure-summary h3,.secure-pay h3{margin:8px 0 12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#697386;font-weight:700}
   .secure-product{margin:0;padding:14px 14px;background:#fff;border:1px solid #e6ebf1;border-radius:12px;color:#0a2540;font-weight:600;font-size:1.02rem}
-  .secure-upgrade-note{margin:12px 0 0;color:#4E1625;font-weight:600;font-size:.95rem}
-  .secure-upgrade{width:100%;margin-top:8px;padding:12px 14px;border-radius:12px;border:1.5px dashed #9E3A4F;background:#fff;color:#4E1625;font:inherit;font-weight:600;text-align:left;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center}
-  .secure-upgrade[aria-pressed="true"]{background:#FAF5EE;border-style:solid;border-color:#7D273C}
+  .secure-upgrade-note{margin:12px 0 0;color:#D61F26;font-weight:600;font-size:.95rem}
+  .secure-upgrade{width:100%;margin-top:8px;padding:12px 14px;border-radius:12px;border:1.5px dashed #D61F26;background:#fff;color:#1F1B1D;font:inherit;font-weight:600;text-align:left;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center}
+  .secure-upgrade[aria-pressed="true"]{background:#FFF1F2;border-style:solid;border-color:#D61F26}
   .secure-upgrade-state:empty{display:none}
   .secure-upgrade[hidden],.secure-upgrade-note[hidden],.secure-upgrade-hint[hidden]{display:none}
   .secure-upgrade-hint{margin:8px 0 0;color:#697386;font-size:.85rem}
@@ -234,7 +261,7 @@
   .secure-apply:hover{background:#13355a}
   .secure-msg{margin:8px 0 0;font-size:.88rem}
   .secure-msg:empty{display:none}
-  .secure-msg.bad{color:#9E3A4F}
+  .secure-msg.bad{color:#D61F26}
   .secure-msg.ok{color:#0e6245}
   .secure-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:18px 0 0;padding-top:14px;border-top:1px solid #e0e6eb;color:#0a2540;font-weight:600}
   .secure-total strong{font-size:1.08rem;text-align:right}
@@ -261,8 +288,8 @@
     #step-preview{display:block !important;background:#fff !important;box-shadow:none !important;padding:0 !important}
     #step-preview .no-print{display:none !important}
     #card-sheet{display:grid !important;grid-template-columns:1fr 1fr !important;gap:5mm !important}
-    .pcard{break-inside:avoid;page-break-inside:avoid;box-shadow:none !important;min-height:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .pcard::before,.pcard *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .pcard{break-inside:avoid;page-break-inside:avoid;box-shadow:none !important;min-height:0;background:#FFFFFF !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .pcard *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .write-on{min-height:46mm !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
   .print-tip{margin:4px 0 14px;font-size:.95rem}
@@ -273,9 +300,12 @@
 
 <div class="hero"><div class="wrap">
   <div class="hearts">&hearts; &hearts; &hearts;</div>
-  <h1>Couples love cards made from your story, not a generic deck.</h1>
+  <h1>Couples love cards made from <span class="story">your story</span>, not a generic deck.</h1>
   <p>Personalised printable card decks that you can also review on your phone as a card deck. Made just for the two of you, from your own answers. Laugh, remember, dream and connect.</p>
-  <a class="btn" href="#checkout">Create my cards</a>
+  <div class="hero-actions">
+    <a class="btn" href="#checkout">Create my cards</a>
+    <a class="btn ghost" href="#showcase">See sample cards</a>
+  </div>
 </div></div>
 
 <section id="showcase" aria-labelledby="showcase-title">
@@ -283,55 +313,79 @@
     <h2 id="showcase-title">How your cards will print</h2>
     <p class="lead">Made from your own stories. Print them at home or at a print shop, and choose Fit to page. Spicy Thoughts stay private, with initials only.</p>
     <div class="showcase-pills" role="tablist" aria-label="Card examples">
-      <button type="button" role="tab" id="showcase-tab-0" aria-selected="true" aria-controls="showcase-slide-0">Memory</button>
-      <button type="button" role="tab" id="showcase-tab-1" aria-selected="false" aria-controls="showcase-slide-1">Appreciation</button>
-      <button type="button" role="tab" id="showcase-tab-2" aria-selected="false" aria-controls="showcase-slide-2">Dream</button>
-      <button type="button" role="tab" id="showcase-tab-3" aria-selected="false" aria-controls="showcase-slide-3">Date night</button>
-      <button type="button" role="tab" id="showcase-tab-4" aria-selected="false" aria-controls="showcase-slide-4">Role Play</button>
-      <button type="button" role="tab" id="showcase-tab-5" aria-selected="false" aria-controls="showcase-slide-5">Spicy Thoughts</button>
+      <button type="button" role="tab" id="showcase-tab-0" data-pill="past" aria-selected="true" aria-controls="showcase-slide-0">Past</button>
+      <button type="button" role="tab" id="showcase-tab-1" data-pill="present" aria-selected="false" aria-controls="showcase-slide-1">Present</button>
+      <button type="button" role="tab" id="showcase-tab-2" data-pill="future" aria-selected="false" aria-controls="showcase-slide-2">Future</button>
+      <button type="button" role="tab" id="showcase-tab-3" data-pill="date" aria-selected="false" aria-controls="showcase-slide-3">Date Night</button>
+      <button type="button" role="tab" id="showcase-tab-4" data-pill="travel" aria-selected="false" aria-controls="showcase-slide-4">Travel</button>
+      <button type="button" role="tab" id="showcase-tab-5" data-pill="grow" aria-selected="false" aria-controls="showcase-slide-5">Growing</button>
+      <button type="button" role="tab" id="showcase-tab-6" data-pill="rank" aria-selected="false" aria-controls="showcase-slide-6">Love Languages</button>
+      <button type="button" role="tab" id="showcase-tab-7" data-pill="role" aria-selected="false" aria-controls="showcase-slide-7">Role Play</button>
+      <button type="button" role="tab" id="showcase-tab-8" data-pill="spicy" aria-selected="false" aria-controls="showcase-slide-8">Spicy Thoughts</button>
     </div>
     <div class="showcase-frame">
       <button type="button" class="showcase-nav showcase-nav-prev" id="showcase-prev" aria-label="Previous card">&#8249;</button>
       <div class="showcase-view" id="showcase-view" tabindex="0" aria-roledescription="carousel" aria-label="Example printable cards">
         <div class="showcase-track" id="showcase-track">
           <div class="showcase-slide is-on" id="showcase-slide-0" role="tabpanel" aria-labelledby="showcase-tab-0">
-            <article class="pcard" data-kind="regular" data-showcase="past" style="--c1:#9E3A4F;--c2:#9E3A4F">
-              <div class="ptop"><span class="pcat">Past</span><span class="pnum">Past 1</span></div>
+            <article class="pcard" data-kind="regular" data-showcase="past" style="--c1:#E83E8C;--c2:#E83E8C">
+              <div class="ptop"><span class="pmark" aria-hidden="true">&hearts;</span><span class="pcat">Past</span><span class="pnum">#1</span></div>
               <h3 class="pttl">How You Met</h3>
               <p class="pbody">Ada remembers it like this: &ldquo;We ducked into a caf&eacute; out of the rain, and he kept the last window table for me.&rdquo; Craig, what do you remember most about that day?</p>
             </article>
           </div>
           <div class="showcase-slide" id="showcase-slide-1" role="tabpanel" aria-labelledby="showcase-tab-1">
-            <article class="pcard" data-kind="regular" data-showcase="present" style="--c1:#A34E3C;--c2:#A34E3C">
-              <div class="ptop"><span class="pcat">Present</span><span class="pnum">Present 1</span></div>
+            <article class="pcard" data-kind="regular" data-showcase="present" style="--c1:#16A34A;--c2:#16A34A">
+              <div class="ptop"><span class="pmark" aria-hidden="true">&#10022;</span><span class="pcat">Present</span><span class="pnum">#1</span></div>
               <h3 class="pttl">Special and Loved</h3>
               <p class="pbody">Ada shares this: &ldquo;When the day has been long, he makes tea the way I like it and just sits with me.&rdquo; Craig, what do you love most about that? Tell each other one small thing that made you smile today.</p>
             </article>
           </div>
           <div class="showcase-slide" id="showcase-slide-2" role="tabpanel" aria-labelledby="showcase-tab-2">
-            <article class="pcard" data-kind="regular" data-showcase="future" style="--c1:#4E1625;--c2:#4E1625">
-              <div class="ptop"><span class="pcat">Future</span><span class="pnum">Future 1</span></div>
+            <article class="pcard" data-kind="regular" data-showcase="future" style="--c1:#0284C7;--c2:#0284C7">
+              <div class="ptop"><span class="pmark" aria-hidden="true">&#10022;</span><span class="pcat">Future</span><span class="pnum">#1</span></div>
               <h3 class="pttl">Still Us at 80</h3>
               <p class="pbody">Ada pictures this: &ldquo;We&rsquo;re on the verandah at 80, still laughing about that rainy caf&eacute;.&rdquo; Where are you, and what are you laughing about?</p>
             </article>
           </div>
           <div class="showcase-slide" id="showcase-slide-3" role="tabpanel" aria-labelledby="showcase-tab-3">
-            <article class="pcard" data-kind="regular" data-showcase="date" style="--c1:#8A3E62;--c2:#8A3E62">
-              <div class="ptop"><span class="pcat">Date Night</span><span class="pnum">Date Night 1</span></div>
+            <article class="pcard" data-kind="regular" data-showcase="date" style="--c1:#EA580C;--c2:#EA580C">
+              <div class="ptop"><span class="pmark" aria-hidden="true">&#10022;</span><span class="pcat">Date Night</span><span class="pnum">#1</span></div>
               <h3 class="pttl">Your Perfect Date Night</h3>
               <p class="pbody">Ada suggests this: &ldquo;A late-afternoon picnic, with the little treat we always share.&rdquo; Ada, Craig, which would you love to do first, and what would you add?</p>
             </article>
           </div>
           <div class="showcase-slide" id="showcase-slide-4" role="tabpanel" aria-labelledby="showcase-tab-4">
-            <article class="pcard" data-kind="role" data-showcase="role" style="--c1:#9E3A4F;--c2:#9E3A4F">
-              <div class="ptop"><span class="pcat">Role Play</span><span class="pnum">Role Play 1</span></div>
-              <h3 class="pttl">Role Play 1</h3>
-              <p class="pbody">Ada and Craig spot each other across a quiet bar and introduce themselves with names they have never shared. Ada says, &ldquo;Come sit with me.&rdquo; They take the next step together.</p>
+            <article class="pcard" data-kind="regular" data-showcase="travel" style="--c1:#0D9488;--c2:#0D9488">
+              <div class="ptop"><span class="pmark" aria-hidden="true">&#10022;</span><span class="pcat">Travel</span><span class="pnum">#1</span></div>
+              <h3 class="pttl">Around the World</h3>
+              <p class="pbody">Ada wants to go to the coast, where the two of you can walk until the light goes gold. Craig, where would you love to take Ada, and what would you show each other?</p>
             </article>
           </div>
           <div class="showcase-slide" id="showcase-slide-5" role="tabpanel" aria-labelledby="showcase-tab-5">
-            <article class="pcard" data-kind="spicy" data-showcase="spicy" style="--c1:#6E2235;--c2:#6E2235">
-              <div class="ptop"><span class="pcat">Spicy Thoughts</span><span class="pnum">Spicy Thoughts 1</span></div>
+            <article class="pcard" data-kind="regular" data-showcase="grow" style="--c1:#D97706;--c2:#D97706">
+              <div class="ptop"><span class="pmark" aria-hidden="true">&#10047;</span><span class="pcat">Growing</span><span class="pnum">#1</span></div>
+              <h3 class="pttl">A Little More Of</h3>
+              <p class="pbody">Ada wishes for a little more unhurried time together, just the two of you. How could you make one wish come true this month?</p>
+            </article>
+          </div>
+          <div class="showcase-slide" id="showcase-slide-6" role="tabpanel" aria-labelledby="showcase-tab-6">
+            <article class="pcard" data-kind="rank" data-showcase="rank" style="--c1:#3730A3;--c2:#3730A3">
+              <div class="ptop"><span class="pmark" aria-hidden="true">&#10022;</span><span class="pcat">Love Languages</span><span class="pnum">#1</span></div>
+              <h3 class="pttl">Love Language Ranking</h3>
+              <p class="pbody">How do you like love to be shown, and how do you think your partner likes to be shown love?</p>
+            </article>
+          </div>
+          <div class="showcase-slide" id="showcase-slide-7" role="tabpanel" aria-labelledby="showcase-tab-7">
+            <article class="pcard" data-kind="role" data-showcase="role" style="--c1:#DB2777;--c2:#DB2777">
+              <div class="ptop"><span class="pmark" aria-hidden="true">&hearts;</span><span class="pcat">Role Play</span><span class="pnum">#1</span></div>
+              <h3 class="pttl">A Quiet Bar</h3>
+              <p class="pbody">Ada and Craig spot each other across a quiet bar and introduce themselves with names they have never shared. Ada says, &ldquo;Come sit with me.&rdquo; They take the next step together.</p>
+            </article>
+          </div>
+          <div class="showcase-slide" id="showcase-slide-8" role="tabpanel" aria-labelledby="showcase-tab-8">
+            <article class="pcard" data-kind="spicy" data-showcase="spicy" style="--c1:#D61F26;--c2:#D61F26">
+              <div class="ptop"><span class="pmark" aria-hidden="true">&hearts;</span><span class="pcat">Spicy Thoughts</span><span class="pnum">#1</span></div>
               <h3 class="pttl">A Setting for Two</h3>
               <p class="pbody">A setting for a spicy moment together for A &amp; C: a quiet evening in, lights low and phones away. What would you both add to make it special?</p>
               <p class="pfoot">For privacy, we only use the first letter of your names.</p>
@@ -341,7 +395,7 @@
       </div>
       <button type="button" class="showcase-nav showcase-nav-next" id="showcase-next" aria-label="Next card">&#8250;</button>
     </div>
-    <p id="showcase-status" class="showcase-status" aria-live="polite">Memory &middot; 1 of 6</p>
+    <p id="showcase-status" class="showcase-status" aria-live="polite">Past &middot; 1 of 9</p>
   </div>
 </section>
 
@@ -415,7 +469,7 @@
             <span class="amt">$40</span>
             <span class="tag">Your deck</span>
             <span class="pack-count">Over 60 personalised cards</span>
-            <span class="tier-lines">Including 15 Role Play cards.<br>Plus over 24 Spicy Thoughts bonus cards.</span>
+            <span class="tier-lines"><span>Including 15 Role Play cards.</span><span>Plus over 24 Spicy Thoughts bonus cards.</span></span>
             <span class="double-up-line">Double up for only an extra $20</span>
             <span class="double-up-note">Double the love, Over 120 personalised cards</span>
             <span class="print-home">Print at home</span>
@@ -424,7 +478,7 @@
             <span class="amt">$60</span>
             <span class="tag">Double the love</span>
             <span class="pack-count">Over 120 personalised cards</span>
-            <span class="tier-lines">Including <strong class="extra">15 extra Role Play cards (30 total)</strong>.<br>Plus <strong class="extra">an extra 24 Spicy Thoughts bonus cards</strong>.</span>
+            <span class="tier-lines"><span>Including <strong class="extra">15 extra Role Play cards (30 total)</strong>.</span><span>Plus <strong class="extra">an extra 24 Spicy Thoughts bonus cards</strong>.</span></span>
             <span class="double-up-line">Double up for only an extra $20</span>
             <span class="print-home">Print at home</span>
           </button>
@@ -591,7 +645,7 @@
           <span class="amt">$40</span>
           <span class="tag">Your deck</span>
           <span class="pack-count">Over 60 personalised cards</span>
-          <span class="tier-lines">Including 15 Role Play cards.<br>Plus over 24 Spicy Thoughts bonus cards.</span>
+          <span class="tier-lines"><span>Including 15 Role Play cards.</span><span>Plus over 24 Spicy Thoughts bonus cards.</span></span>
           <span class="double-up-line">Double up for only an extra $20</span>
           <span class="double-up-note">Double the love, Over 120 personalised cards</span>
           <span class="print-home">Print at home</span>
@@ -600,7 +654,7 @@
           <span class="amt">$60</span>
           <span class="tag">Double the love</span>
           <span class="pack-count">Over 120 personalised cards</span>
-          <span class="tier-lines">Including <strong class="extra">15 extra Role Play cards (30 total)</strong>.<br>Plus <strong class="extra">an extra 24 Spicy Thoughts bonus cards</strong>.</span>
+          <span class="tier-lines"><span>Including <strong class="extra">15 extra Role Play cards (30 total)</strong>.</span><span>Plus <strong class="extra">an extra 24 Spicy Thoughts bonus cards</strong>.</span></span>
           <span class="double-up-line">Double up for only an extra $20</span>
           <span class="print-home">Print at home</span>
         </button>
@@ -702,33 +756,53 @@
 (function () {
   var LABELS = ["Names & Tier", "Your Story", "Love Languages", "Role Play", "Spicy Thoughts", "Preview & Print"];
   var TONE = {
-    past: ["#9E3A4F", "#9E3A4F"],
-    present: ["#A34E3C", "#A34E3C"],
-    future: ["#4E1625", "#4E1625"],
-    date: ["#8A3E62", "#8A3E62"],
-    rank: ["#7D273C", "#7D273C"],
-    role: ["#9E3A4F", "#9E3A4F"],
-    spicy: ["#6E2235", "#6E2235"],
-    travel: ["#3E5C6E", "#3E5C6E"],
-    deep: ["#6E2235", "#6E2235"],
-    grow: ["#5A6B45", "#5A6B45"]
+    past: ["#E83E8C", "#E83E8C"],
+    present: ["#16A34A", "#16A34A"],
+    future: ["#0284C7", "#0284C7"],
+    date: ["#EA580C", "#EA580C"],
+    rank: ["#3730A3", "#3730A3"],
+    role: ["#DB2777", "#DB2777"],
+    spicy: ["#D61F26", "#D61F26"],
+    travel: ["#0D9488", "#0D9488"],
+    deep: ["#7C3AED", "#7C3AED"],
+    grow: ["#D97706", "#D97706"]
   };
   var SECTION_COLOUR = {
-    "Past": "#9E3A4F",
-    "Present": "#A34E3C",
-    "Future": "#4E1625",
-    "Date Night": "#8A3E62",
-    "Travel": "#3E5C6E",
-    "Love Languages": "#7D273C",
-    "Role Play": "#9E3A4F",
-    "Spicy Thoughts": "#6E2235",
-    "Growing": "#5A6B45"
+    "Past": "#E83E8C",
+    "Present": "#16A34A",
+    "Future": "#0284C7",
+    "Date Night": "#EA580C",
+    "Travel": "#0D9488",
+    "Love Languages": "#3730A3",
+    "Role Play": "#DB2777",
+    "Spicy Thoughts": "#D61F26",
+    "Growing": "#D97706",
+    "Dig Deeper": "#7C3AED",
+    "Wild Cards": "#C026D3",
+    "Ranking": "#3730A3"
+  };
+  var SECTION_MARK = {
+    "Past": "\u2665",
+    "Present": "\u2726",
+    "Future": "\u2726",
+    "Date Night": "\u2726",
+    "Travel": "\u2726",
+    "Love Languages": "\u2726",
+    "Role Play": "\u2665",
+    "Spicy Thoughts": "\u2665",
+    "Growing": "\u2740",
+    "Dig Deeper": "\u2726",
+    "Wild Cards": "\u2726",
+    "Ranking": "\u2726"
   };
   function sectionColour(card) {
     return SECTION_COLOUR[card && card.cat] || ((TONE[card && card.tone] || TONE.past)[0]);
   }
+  function sectionMark(card) {
+    return SECTION_MARK[card && card.cat] || "\u2665";
+  }
   function sectionNumberLabel(card, count) {
-    return String((card && card.cat) || "Card") + " " + count;
+    return "#" + count;
   }
   var SIGN_RANGES = [
     [101, 119, "Capricorn"], [120, 218, "Aquarius"], [219, 320, "Pisces"], [321, 419, "Aries"],
@@ -2669,7 +2743,7 @@
       var body = card.table ? tableHtml(card.table) : '<p class="pbody">' + card.body + "</p>";
       if (card.writeOn) body += '<div class="write-on" aria-label="Space to write your own idea"></div>';
       return '<article class="pcard" data-kind="' + card.kind + '" data-deeper="' + (card.deeper ? "1" : "0") + '" style="--c1:' + colour + ';--c2:' + colour + '">' +
-        '<div class="ptop"><span class="pcat">' + esc(cat) + badge + '</span><span class="pnum">' + esc(sectionNumberLabel(card, sectionCounts[cat])) + "</span></div>" +
+        '<div class="ptop"><span class="pmark" aria-hidden="true">' + sectionMark(card) + '</span><span class="pcat">' + esc(cat) + badge + '</span><span class="pnum">' + esc(sectionNumberLabel(card, sectionCounts[cat])) + "</span></div>" +
         '<h3 class="pttl">' + esc(card.title) + "</h3>" +
         body + foot + "</article>";
     }).join("");
@@ -2801,28 +2875,37 @@
   function measureCard(card, innerW) {
     var titleLines = wrapLines(card.title || "", 12, innerW);
     var bodyLines = wrapLines(cardPlainText(card), 9, innerW);
-    return 14 + 16 + titleLines.length * 15 + 4 + bodyLines.length * 12 + 10;
+    return 18 + 16 + 14 + titleLines.length * 15 + 4 + bodyLines.length * 12 + 12;
   }
   function drawCard(stream, card, x, top, w, h, numberLabel) {
     var colour = sectionColour(card);
     var bottom = top - h;
-    var fill = hexRgb("#FAF5EE");
+    var fill = hexRgb("#FFFFFF");
     var stroke = hexRgb(colour);
-    var titleColor = hexRgb("#4E1625");
-    var bodyColor = hexRgb("#2E2B2C");
+    var titleColor = hexRgb("#1F1B1D");
+    var bodyColor = hexRgb("#1F1B1D");
     var catColor = hexRgb(colour);
+    var white = hexRgb("#FFFFFF");
     stream.push(rgbOp(fill, "rg"));
     stream.push(pdfNum(x) + " " + pdfNum(bottom) + " " + pdfNum(w) + " " + pdfNum(h) + " re f\n");
     stream.push(rgbOp(stroke, "RG"));
-    stream.push("1.2 w\n");
+    stream.push("1.8 w\n");
     stream.push(pdfNum(x) + " " + pdfNum(bottom) + " " + pdfNum(w) + " " + pdfNum(h) + " re S\n");
     stream.push(rgbOp(hexRgb(colour), "rg"));
     stream.push(pdfNum(x) + " " + pdfNum(top - 8) + " " + pdfNum(w) + " 8 re f\n");
     var inner = w - 16;
-    var cursor = top - 22;
-    var cat = String(numberLabel || card.cat || "Card") + (card.deeper ? "  Deeper" : "");
-    stream.push(pdfText(cat, x + 8, cursor, 11, catColor, true));
+    var cursor = top - 24;
+    var cat = String(card.cat || "Card").toUpperCase() + (card.deeper ? "  DEEPER" : "");
+    var catW = textWidth(cat, 11);
+    stream.push(pdfText(cat, x + Math.max(8, (w - catW) / 2), cursor, 11, catColor, true));
     cursor -= 16;
+    var pill = String(numberLabel || "#1");
+    var pillW = Math.max(28, textWidth(pill, 9) + 14);
+    var pillX = x + (w - pillW) / 2;
+    stream.push(rgbOp(hexRgb(colour), "rg"));
+    stream.push(pdfNum(pillX) + " " + pdfNum(cursor - 3) + " " + pdfNum(pillW) + " 13 re f\n");
+    stream.push(pdfText(pill, pillX + 7, cursor, 9, white, true));
+    cursor -= 18;
     wrapLines(card.title || "", 12, inner).forEach(function (line) {
       stream.push(pdfText(line, x + 8, cursor, 12, titleColor, true));
       cursor -= 15;
@@ -2857,7 +2940,7 @@
       var item = cards[i];
       if (item.label) {
         ensure(16);
-        stream.push(pdfText(item.label, margin, y - 12, 11, hexRgb("#4E1625"), true));
+        stream.push(pdfText(item.label, margin, y - 12, 11, hexRgb("#1F1B1D"), true));
         y -= 18;
         i += 1;
         continue;
@@ -3444,7 +3527,7 @@
   if (!track || !view) return;
   var slides = track.querySelectorAll(".showcase-slide");
   var pills = document.querySelectorAll("#showcase .showcase-pills button");
-  var labels = ["Memory", "Appreciation", "Dream", "Date night", "Role Play", "Spicy Thoughts"];
+  var labels = ["Past", "Present", "Future", "Date Night", "Travel", "Growing", "Love Languages", "Role Play", "Spicy Thoughts"];
   var index = 0;
   var holdUntil = 0;
 
