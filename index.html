@@ -7,7 +7,7 @@
 <title>Couples Love Cards | Personalised printable card decks</title>
 <meta name="description" content="Couples love cards made from your story, not a generic deck. Personalised printable card decks that you can also review on your phone as a card deck. Made just for the two of you.">
 <style>
-  :root{--pink:#E83E8C;--red:#D61F26;--orange:#EA580C;--green:#16A34A;--blue:#0284C7;--purple:#7C3AED;--rose:#E83E8C;--rose-mid:#D61F26;--rose-deep:#D61F26;--deep:#1F1B1D;--blush:#FFFFFF;--cream:#F8FAFC;--peach:#FAFAFA;--line:rgba(31,27,29,.16);--ink:#1F1B1D;--gold:#EA580C;--muted:#5B5558;--white:#FFFFFF;--surface:#FAFAFA}
+  :root{--pink:#E83E8C;--red:#D61F26;--orange:#EA580C;--green:#16A34A;--blue:#0284C7;--purple:#7C3AED;--plum:#9D174D;--rose:#E83E8C;--rose-mid:#D61F26;--rose-deep:#9D174D;--deep:#1F1B1D;--blush:#FFFFFF;--cream:#F8FAFC;--peach:#FAFAFA;--line:rgba(31,27,29,.16);--ink:#1F1B1D;--gold:#EA580C;--muted:#5B5558;--white:#FFFFFF;--surface:#FAFAFA}
   html{scroll-behavior:smooth}
   *{box-sizing:border-box}
   body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--white);line-height:1.6}
@@ -48,6 +48,34 @@
   .print-home::before{content:"✓ ";color:var(--green)}
   .price .print-home{margin-top:auto;padding-top:16px}
   button.price .print-home{margin-top:auto;padding-top:12px}
+  .addon-callout{margin:22px 0 0;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px rgba(31,27,29,.05)}
+  .addon-callout-title{margin:0 0 10px;font-weight:bold;color:var(--ink);text-align:center}
+  .addon-callout-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:stretch}
+  .addon-callout-item{flex:1 1 280px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none}
+  .addon-callout-item:hover{border-color:var(--addon,var(--plum))}
+  .addon-callout-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .addon-callout-item strong{font-size:1rem}
+  .addon-callout-item span.copy{font-size:.92rem;color:var(--muted);line-height:1.35}
+  .addon-badge{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:2px 10px;border-radius:999px;color:#fff;font-weight:bold;font-size:.92rem;letter-spacing:.01em;white-space:nowrap}
+  .addon-badge.soulmate{background:var(--plum)}
+  .addon-badge.dig{background:var(--purple)}
+  .addon-packs{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0 8px}
+  .addon-card{display:flex;align-items:flex-start;gap:12px;width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+  .addon-card[aria-pressed="true"]{border-color:var(--addon,var(--plum));box-shadow:0 8px 22px rgba(31,27,29,.08)}
+  .addon-card.soulmate{--addon:var(--plum)}
+  .addon-card.dig{--addon:var(--purple)}
+  .addon-check{flex:0 0 auto;width:22px;height:22px;margin-top:3px;border:2px solid var(--line);border-radius:6px;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:.85rem;font-weight:bold}
+  .addon-card[aria-pressed="true"] .addon-check{background:var(--addon,var(--plum));border-color:var(--addon,var(--plum))}
+  .addon-card[aria-pressed="true"] .addon-check::before{content:"✓"}
+  .addon-copy{flex:1;min-width:0}
+  .addon-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 4px}
+  .addon-head strong{font-size:1.08rem}
+  .addon-copy p{margin:0;color:var(--muted);line-height:1.4}
+  .checkout-summary{margin:14px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff}
+  .checkout-summary h4{margin:0 0 8px;color:var(--ink);font-size:1.05rem}
+  .checkout-summary-row{display:flex;justify-content:space-between;gap:12px;margin:0 0 6px}
+  .checkout-summary-row.total{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-weight:bold}
+  .secure-addon{margin:10px 0 0;padding:12px 14px;background:#fff;border:1px solid #e6ebf1;border-radius:12px;color:#0a2540;font-weight:600;font-size:.95rem}
   .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
   .card{background:#fff;border-radius:18px;padding:26px;box-shadow:0 6px 20px rgba(31,27,29,.06);border:1px solid var(--line)}
   .card h3{margin:0 0 8px;color:var(--pink);font-size:1.2rem}
@@ -208,6 +236,8 @@
   }
   @media (max-width:700px){
     .two-col,.rank-row{grid-template-columns:1fr}
+    .addon-callout-item{flex-basis:100%}
+    #checkout-pay-btn{width:100%;text-align:center}
     .nums{grid-column:1 / -1}
     .slot{justify-self:start}
     .panel{padding:22px 16px}
@@ -428,6 +458,19 @@
       <p class="print-home">Print at home</p>
     </div>
   </div>
+  <div class="addon-callout">
+    <p class="addon-callout-title">Optional Add-On Packs — $15 each</p>
+    <div class="addon-callout-row">
+      <a class="addon-callout-item" href="#checkout" data-addon-jump="soulmate" style="--addon:#9D174D">
+        <span class="addon-callout-head"><strong>Soulmate Pack (+$15)</strong><span class="addon-badge soulmate">+$15</span></span>
+        <span class="copy">Add 24 personalised soulmate cards (3 printable A4 sheets + Soulmate section) at checkout</span>
+      </a>
+      <a class="addon-callout-item" href="#checkout" data-addon-jump="dig" style="--addon:#7C3AED">
+        <span class="addon-callout-head"><strong>Let's Dig Deeper Pack (+$15)</strong><span class="addon-badge dig">+$15</span></span>
+        <span class="copy">Add 32 deep conversation cards (4 printable A4 sheets + Let's Dig Deeper section) at checkout</span>
+      </a>
+    </div>
+  </div>
 </div></section>
 
 <section class="alt" id="features"><div class="wrap">
@@ -484,13 +527,36 @@
           </button>
         </div>
         <p id="checkout-tier-selected" class="tier-selected">Your deck ($40) is selected. Over 60 personalised cards.</p>
+        <div class="addon-packs" aria-label="Optional add-on packs">
+          <button type="button" class="addon-card soulmate" data-action="addon" data-addon="soulmate" aria-pressed="false">
+            <span class="addon-check" aria-hidden="true"></span>
+            <span class="addon-copy">
+              <span class="addon-head"><strong>Add the Soulmate Pack</strong><span class="addon-badge soulmate">+$15</span></span>
+              <p>24 extra personalised soulmate cards — 3 printable A4 sheets plus a Soulmate section in your mobile card deck, built from your story (zero extra forms needed).</p>
+            </span>
+          </button>
+          <button type="button" class="addon-card dig" data-action="addon" data-addon="dig" aria-pressed="false">
+            <span class="addon-check" aria-hidden="true"></span>
+            <span class="addon-copy">
+              <span class="addon-head"><strong>Add the Let's Dig Deeper Pack</strong><span class="addon-badge dig">+$15</span></span>
+              <p>32 short, punchy one-question deep conversation cards across Past, About You, Emotion, Life, Love, Us &amp; Future — 4 printable A4 sheets plus a Let's Dig Deeper section in your mobile card deck.</p>
+            </span>
+          </button>
+        </div>
+        <div class="checkout-summary" aria-live="polite">
+          <h4>Order summary</h4>
+          <p class="checkout-summary-row"><span id="checkout-summary-deck">Your deck</span> <strong id="checkout-summary-deck-amt">$40</strong></p>
+          <p class="checkout-summary-row" id="checkout-summary-soulmate" hidden><span>Soulmate Pack</span> <strong>+$15</strong></p>
+          <p class="checkout-summary-row" id="checkout-summary-dig" hidden><span>Let's Dig Deeper Pack</span> <strong>+$15</strong></p>
+          <p class="checkout-summary-row total"><span>Total</span> <strong id="checkout-summary-total">$40</strong></p>
+        </div>
         <div class="field">
           <label for="checkout-email">Your email</label>
           <input id="checkout-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
           <p class="hint">We use this to save your progress so you can come back on another device.</p>
         </div>
         <div class="checkout-actions">
-          <button type="button" class="btn" data-action="stripe-checkout">Continue to secure checkout</button>
+          <button type="button" class="btn" id="checkout-pay-btn" data-action="stripe-checkout">Continue to secure checkout · $40</button>
         </div>
         <p id="checkout-note" class="hint" role="status"></p>
         <div class="checkout-actions">
@@ -535,6 +601,8 @@
       <section class="secure-summary" aria-labelledby="secure-summary-title">
         <h3 id="secure-summary-title">Order summary</h3>
         <p id="secure-product" class="secure-product">Couples Love Cards — Your deck ($40 AUD) · Over 60 personalised cards</p>
+        <p id="secure-soulmate" class="secure-addon" hidden>Soulmate Pack — 24 Personalised Cards · +$15.00 AUD</p>
+        <p id="secure-dig" class="secure-addon" hidden>Let's Dig Deeper Pack — 32 Conversation Cards · +$15.00 AUD</p>
         <p id="secure-upgrade-note" class="secure-upgrade-note" hidden>Double up for only an extra $20.</p>
         <button type="button" id="secure-upgrade" class="secure-upgrade" data-action="secure-upgrade" aria-pressed="false" hidden>
           <span>Upgrade to Double the love (+$20 AUD)</span>
@@ -756,6 +824,7 @@
 (function () {
   var LABELS = ["Names & Tier", "Your Story", "Love Languages", "Role Play", "Spicy Thoughts", "Preview & Print"];
   var TONE = {
+    soulmate: ["#9D174D", "#9D174D"],
     past: ["#E83E8C", "#E83E8C"],
     present: ["#16A34A", "#16A34A"],
     future: ["#0284C7", "#0284C7"],
@@ -779,7 +848,9 @@
     "Growing": "#D97706",
     "Dig Deeper": "#7C3AED",
     "Wild Cards": "#C026D3",
-    "Ranking": "#3730A3"
+    "Ranking": "#3730A3",
+    "Soulmate": "#9D174D",
+    "Let's Dig Deeper": "#7C3AED"
   };
   var SECTION_MARK = {
     "Past": "\u2665",
@@ -793,7 +864,9 @@
     "Growing": "\u2740",
     "Dig Deeper": "\u2726",
     "Wild Cards": "\u2726",
-    "Ranking": "\u2726"
+    "Ranking": "\u2726",
+    "Soulmate": "\u2665",
+    "Let's Dig Deeper": "\u2726"
   };
   function sectionColour(card) {
     return SECTION_COLOUR[card && card.cat] || ((TONE[card && card.tone] || TONE.past)[0]);
@@ -1031,11 +1104,13 @@
     rpSelectedScenarios: [],
     rpSceneNotes: {},
     spicyPrefs: [],
+    includeSoulmatePack: false,
+    includeDigDeeperPack: false,
     unlocked: false
   };
   // Public Stripe Payment Link URLs only. Leave blank until the live links exist.
   // Do not put secret keys in this file. Each link's success URL should return here
-  // as /?paid=1&tier=40 or /?paid=1&tier=60.
+  // as /?paid=1&tier=40 or /?paid=1&tier=60, plus soulmate=1 and/or dig=1 when those packs are included.
   var STRIPE_PAYMENT_LINKS = { "40": "", "60": "" };
   var PAY_UNLOCK_SHA256 = "8fde7f848f0d3887470830dfcf5485958ab95718172856862f945ad83fafbb90";
   var PAY_UNLOCK_SHA256_LIST = [
@@ -1334,6 +1409,44 @@
       var selected = document.getElementById(id);
       if (selected) selected.textContent = line;
     });
+    paintAddons();
+  }
+  function orderTotal() {
+    var total = state.tier === "60" ? 60 : 40;
+    if (state.includeSoulmatePack) total += 15;
+    if (state.includeDigDeeperPack) total += 15;
+    return total;
+  }
+  function paintAddons() {
+    document.querySelectorAll("[data-addon]").forEach(function (btn) {
+      if (!btn.getAttribute("data-action") || btn.getAttribute("data-action") !== "addon") return;
+      var key = btn.getAttribute("data-addon");
+      var on = key === "dig" ? state.includeDigDeeperPack === true : state.includeSoulmatePack === true;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var deckName = state.tier === "60" ? "Double the love" : "Your deck";
+    var deckAmt = state.tier === "60" ? "$60" : "$40";
+    var total = "$" + orderTotal();
+    var deckEl = document.getElementById("checkout-summary-deck");
+    var deckAmtEl = document.getElementById("checkout-summary-deck-amt");
+    var soulmateRow = document.getElementById("checkout-summary-soulmate");
+    var digRow = document.getElementById("checkout-summary-dig");
+    var totalEl = document.getElementById("checkout-summary-total");
+    var payBtn = document.getElementById("checkout-pay-btn");
+    if (deckEl) deckEl.textContent = deckName;
+    if (deckAmtEl) deckAmtEl.textContent = deckAmt;
+    if (soulmateRow) soulmateRow.hidden = state.includeSoulmatePack !== true;
+    if (digRow) digRow.hidden = state.includeDigDeeperPack !== true;
+    if (totalEl) totalEl.textContent = total;
+    if (payBtn) payBtn.textContent = "Continue to secure checkout · " + total;
+  }
+  function setAddon(kind, on) {
+    if (kind === "dig") state.includeDigDeeperPack = on === true;
+    else state.includeSoulmatePack = on === true;
+    paintAddons();
+    if (secureState.open) paintSecureCheckout();
+    if (state.unlocked && state.step === 5) renderCards();
+    writeStore();
   }
   function paintProgress() {
     var status = document.getElementById("step-status");
@@ -1364,6 +1477,12 @@
       banner.textContent = state.tier === "60"
         ? "Double the love ($60) is unlocked. Over 120 personalised cards. Continue with your questions below."
         : "Your deck ($40) is unlocked. Over 60 personalised cards. Continue with your questions below.";
+      if (state.includeSoulmatePack || state.includeDigDeeperPack) {
+        var extras = [];
+        if (state.includeSoulmatePack) extras.push("Soulmate Pack");
+        if (state.includeDigDeeperPack) extras.push("Let's Dig Deeper Pack");
+        banner.textContent += " " + extras.join(" and ") + " included.";
+      }
     }
   }
   function paintAll() {
@@ -1376,6 +1495,7 @@
     paintScenarios();
     paintPronoun();
     paintTier();
+    paintAddons();
     paintProgress();
     paintUnlock();
   }
@@ -1571,6 +1691,8 @@
       partnerName: fields.partner || "",
       yourEmail: normalizeEmail(fields.email || ""),
       tier: state.tier,
+      includeSoulmatePack: state.includeSoulmatePack === true,
+      includeDigDeeperPack: state.includeDigDeeperPack === true,
       unlocked: state.unlocked === true,
       currentStep: state.step,
       step: state.step,
@@ -1824,6 +1946,8 @@
         if (el) el.value = fields[id];
       });
       if (draft.tier === "40" || draft.tier === "60") state.tier = draft.tier;
+      state.includeSoulmatePack = draft.includeSoulmatePack === true;
+      state.includeDigDeeperPack = draft.includeDigDeeperPack === true;
       state.mode = "bg";
       if (allowedPronoun(draft.pronounYou)) state.pronounYou = draft.pronounYou;
       if (allowedPronoun(draft.pronoun)) state.pronoun = draft.pronoun;
@@ -1973,6 +2097,8 @@
     var savedEmail = val("email");
     var wasUnlocked = state.unlocked === true;
     var keptTier = state.tier === "60" ? "60" : "40";
+    var keptSoulmate = state.includeSoulmatePack === true;
+    var keptDig = state.includeDigDeeperPack === true;
     stopMic();
     persistSuspended = true;
     holdCloud = false;
@@ -1981,6 +2107,8 @@
     restoreSeq++;
     state.unlocked = wasUnlocked;
     state.tier = keptTier;
+    state.includeSoulmatePack = keptSoulmate;
+    state.includeDigDeeperPack = keptDig;
     state.pronoun = "";
     state.pronounYou = "";
     state.pronounPartner = "";
@@ -2712,7 +2840,93 @@
       pushText(cards, { cat: "Growing", title: "A Little More Of", tone: "grow", deeper: true, text: withFollow(moreOf, "How could you make one wish come true this month?", "What would you love a little more of together?") });
       pushText(cards, { cat: "Travel", title: "The Wild Adventure", tone: "travel", deeper: true, text: wildText(adventure, yName, pName) });
     }
+    if (state.includeSoulmatePack) addSoulmateCards(cards, yName, pName);
+    if (state.includeDigDeeperPack) addDigDeeperCards(cards, yName, pName);
     return cards;
+  }
+
+  function storyBit(value, fallback) {
+    var text = tidyAnswer(value);
+    return text || fallback;
+  }
+  function addSoulmateCards(cards, yName, pName) {
+    var meet = storyBit(val("meet"), "the day you first met");
+    var noticed = storyBit(val("noticed"), "the first thing that drew you in");
+    var loved = storyBit(val("feelLoved"), "the small ways you look after each other");
+    var joke = storyBit(val("joke"), "an inside joke only the two of you share");
+    var goal = storyBit(val("goal"), "a future you both want");
+    var at80 = storyBit(val("at80"), "growing older side by side");
+    var tradition = storyBit(val("tradition"), "a little ritual that belongs to you two");
+    var items = [
+      { title: "Why You Feel Like Home", text: yName + " and " + pName + ", what makes being together feel like home? Think of " + loved + "." },
+      { title: "The Moment It Felt Real", text: "When did this start to feel like more than a maybe? Start from " + meet + "." },
+      { title: "What You First Noticed", text: noticed + " What do you still notice about each other now?" },
+      { title: "How You Choose Each Other", text: "If you had to name one reason you keep choosing each other, what would " + yName + " say, and what would " + pName + " say?" },
+      { title: "A Promise You Keep", text: "What is a quiet promise you already keep for each other, even on ordinary days?" },
+      { title: "Safe Enough to Be Soft", text: "When do you feel safest with each other, and what helps that feeling stay?" },
+      { title: "The Laugh You Share", text: joke + " Why does that still make you both smile?" },
+      { title: "How You Repair", text: "After a hard moment, what helps you find your way back to each other?" },
+      { title: "What Love Looks Like Here", text: loved + " How else do you like love to be shown?" },
+      { title: "A Future You Can See", text: goal + " What would the first small step toward that look like?" },
+      { title: "Still Us, Later On", text: at80 + " What do you hope has not changed by then?" },
+      { title: "A Ritual That Is Yours", text: tradition + " How could you protect that time for just the two of you?" },
+      { title: "What You Admire", text: yName + ", what do you admire in " + pName + "? " + pName + ", what do you admire in " + yName + "?" },
+      { title: "The Way You Listen", text: "When one of you is talking, what helps the other feel truly heard?" },
+      { title: "Courage You Borrow", text: "When have you borrowed courage from each other, and what did that make possible?" },
+      { title: "A Kindness You Remember", text: "What is a kindness one of you did that the other still carries?" },
+      { title: "How You Cheer Each Other", text: "What does a good pep talk between you sound like?" },
+      { title: "The Life You Are Building", text: "What part of the life you are building together feels most like you?" },
+      { title: "Room to Be Yourselves", text: "Where do you each get to be fully yourselves, and how do you make room for that?" },
+      { title: "A Thank You Worth Saying", text: "What would you thank each other for today, even if it seems small?" },
+      { title: "What You Want More Of", text: "What would you love a little more of in this relationship this month?" },
+      { title: "How You Want to Be Known", text: "If a close friend described the two of you, what would you hope they noticed?" },
+      { title: "A Hope You Share", text: "What hope do you both carry for the next chapter?" },
+      { title: "Why This Love", text: "In one sentence each, why is this the love you want to keep?" }
+    ];
+    addLabel(cards, "Soulmate");
+    items.forEach(function (item) {
+      pushText(cards, { cat: "Soulmate", title: item.title, tone: "soulmate", text: item.text });
+    });
+  }
+  function addDigDeeperCards(cards, yName, pName) {
+    var items = [
+      { title: "Past · First Spark", text: "What was the first spark between " + yName + " and " + pName + "?" },
+      { title: "Past · Almost Missed", text: "Was there a moment you almost missed each other?" },
+      { title: "Past · A Turning Point", text: "Which early moment changed how you saw this relationship?" },
+      { title: "Past · What You Carried In", text: "What did each of you bring into this love from before?" },
+      { title: "Past · A Story You Retell", text: "Which story about how you began do you never get tired of?" },
+      { title: "About You · What Lights You Up", text: yName + ", what lights you up lately? " + pName + ", what lights you up?" },
+      { title: "About You · A Hidden Soft Spot", text: "What is a soft spot the other person understands better than most?" },
+      { title: "About You · How You Recharge", text: "How does each of you recharge after a long week?" },
+      { title: "About You · A Brave Choice", text: "What brave choice has each of you made that the other respects?" },
+      { title: "About You · Still Becoming", text: "Who are you each still becoming?" },
+      { title: "Emotion · What You Need to Hear", text: "What do you most need to hear when the day has been hard?" },
+      { title: "Emotion · How You Show Hurt", text: "How does each of you show hurt, and how can the other notice sooner?" },
+      { title: "Emotion · Joy You Want More Of", text: "What kind of joy do you want more of together?" },
+      { title: "Emotion · Feeling Chosen", text: "When do you feel most chosen by each other?" },
+      { title: "Emotion · A Fear You Can Name", text: "What fear feels easier to name when you are together?" },
+      { title: "Emotion · After the Storm", text: "What helps you feel close again after tension?" },
+      { title: "Life · A Season You Are In", text: "What season of life are you in right now, and what does it ask of you?" },
+      { title: "Life · Work and Rest", text: "How do you want work, rest, and time together to fit?" },
+      { title: "Life · Home as You Mean It", text: "What makes a place feel like home for the two of you?" },
+      { title: "Life · A Habit Worth Keeping", text: "Which daily habit is worth protecting?" },
+      { title: "Life · Support That Lands", text: "What kind of support actually lands for each of you?" },
+      { title: "Love · How You Say It", text: "How do you each say I love you without using those words?" },
+      { title: "Love · A Small Daily Yes", text: "What small daily yes keeps this love warm?" },
+      { title: "Love · Desire and Tenderness", text: "How do you want desire and tenderness to sit side by side?" },
+      { title: "Love · What You Protect", text: "What about this relationship do you most want to protect?" },
+      { title: "Love · A Compliment That Stays", text: "Which compliment from each other still stays with you?" },
+      { title: "Love · Being on the Same Side", text: "When do you feel most like you are on the same side?" },
+      { title: "Us & Future · Next Year", text: "What would make next year feel like a good year for you two?" },
+      { title: "Us & Future · A Shared Dream", text: "What shared dream deserves more of your attention?" },
+      { title: "Us & Future · How You Want to Age", text: "How do you want to grow older together?" },
+      { title: "Us & Future · A Promise for Later", text: "What promise would you like to make for a later chapter?" },
+      { title: "Us & Future · Still Choosing", text: "What will help you keep choosing each other on ordinary days?" }
+    ];
+    addLabel(cards, "Let's Dig Deeper");
+    items.forEach(function (item) {
+      pushText(cards, { cat: "Let's Dig Deeper", title: item.title, tone: "deep", text: item.text });
+    });
   }
 
   function tableHtml(table) {
@@ -2731,6 +2945,8 @@
       blurb.textContent = state.tier === "60"
         ? "A live preview of cards written from these answers, for Double the love ($60), Over 120 personalised cards. Double up for only an extra $20, with 15 extra Role Play cards (30 total), an extra 24 Spicy Thoughts bonus cards, and a deeper set of conversation cards in this preview."
         : "A live preview of cards written from these answers, for Your deck ($40), Over 60 personalised cards, including 15 Role Play cards and over 24 Spicy Thoughts bonus cards. Double up for only an extra $20.";
+      if (state.includeSoulmatePack) blurb.textContent += " Soulmate Pack included: 24 extra personalised soulmate cards.";
+      if (state.includeDigDeeperPack) blurb.textContent += " Let's Dig Deeper Pack included: 32 deep conversation cards.";
     }
     var sectionCounts = {};
     var html = buildCards().map(function (card) {
@@ -3047,6 +3263,10 @@
       paintTier();
       if (state.unlocked && state.step === 5) renderCards();
       writeStore();
+    } else if (action === "addon") {
+      var addon = el.getAttribute("data-addon");
+      if (addon === "dig") setAddon("dig", state.includeDigDeeperPack !== true);
+      else setAddon("soulmate", state.includeSoulmatePack !== true);
     } else if (action === "stripe-checkout") {
       startStripeCheckout();
     } else if (action === "secure-upgrade") {
@@ -3122,12 +3342,37 @@
     if (note) note.textContent = "";
     var email = normalizeEmail(alignEmails());
     subscribeContact("checkout", email);
-    if (!link) {
-      openSecureCheckout();
-      return;
-    }
-    if (email) link.searchParams.set("prefilled_email", email);
-    window.location.assign(link.toString());
+    var payload = {
+      tier: tier,
+      includeSoulmatePack: state.includeSoulmatePack === true,
+      includeDigDeeperPack: state.includeDigDeeperPack === true,
+      email: email
+    };
+    fetch("/api/checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().catch(function () { return null; });
+    }).then(function (data) {
+      if (data && data.ok && data.url) {
+        window.location.assign(data.url);
+        return;
+      }
+      if (!link || payload.includeSoulmatePack || payload.includeDigDeeperPack) {
+        openSecureCheckout();
+        return;
+      }
+      if (email) link.searchParams.set("prefilled_email", email);
+      window.location.assign(link.toString());
+    }).catch(function () {
+      if (!link || payload.includeSoulmatePack || payload.includeDigDeeperPack) {
+        openSecureCheckout();
+        return;
+      }
+      if (email) link.searchParams.set("prefilled_email", email);
+      window.location.assign(link.toString());
+    });
   }
   function setTestMessage(msg) {
     var el = document.getElementById("test-code-error");
@@ -3162,11 +3407,15 @@
       hint.hidden = !secureState.offerUpgrade || !tier60;
       hint.textContent = tier60 ? "Tap again to keep Your deck ($40 AUD)." : "";
     }
+    var soulmateLine = document.getElementById("secure-soulmate");
+    var digLine = document.getElementById("secure-dig");
+    if (soulmateLine) soulmateLine.hidden = state.includeSoulmatePack !== true;
+    if (digLine) digLine.hidden = state.includeDigDeeperPack !== true;
     var total = document.getElementById("secure-total");
     if (total) {
       total.textContent = secureState.bypass
         ? "$0.00 AUD (Test bypass applied)"
-        : (tier60 ? "$60.00 AUD" : "$40.00 AUD");
+        : ("$" + orderTotal() + ".00 AUD");
     }
     var complete = document.getElementById("secure-complete");
     if (complete && !secureState.confirming) complete.disabled = !secureState.bypass;
@@ -3381,8 +3630,15 @@
     var tier = params.get("tier");
     if (tier !== "40" && tier !== "60") return;
     state.tier = tier;
+    state.includeSoulmatePack = params.get("soulmate") === "1" || params.get("soulmatePack") === "true";
+    state.includeDigDeeperPack = params.get("dig") === "1" || params.get("digDeeperPack") === "true";
     params.delete("paid");
     params.delete("tier");
+    params.delete("soulmate");
+    params.delete("soulmatePack");
+    params.delete("dig");
+    params.delete("digDeeperPack");
+    params.delete("session_id");
     var qs = params.toString();
     if (window.history && history.replaceState) {
       history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + "#start");
@@ -3487,6 +3743,12 @@
       paintTier();
       if (state.unlocked && state.step === 5) renderCards();
       writeStore();
+    });
+  });
+  document.querySelectorAll("[data-addon-jump]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var kind = a.getAttribute("data-addon-jump") === "dig" ? "dig" : "soulmate";
+      setAddon(kind, true);
     });
   });
   window.addEventListener("beforeprint", function () {
