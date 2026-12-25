@@ -264,14 +264,16 @@
     button.email-restore{width:100%}
     header .wrap{gap:10px;flex-wrap:wrap}
     .logo{font-size:1.05rem;white-space:nowrap}
-    .site-nav{width:100%;justify-content:space-between}
-    .site-nav-tab{font-size:.82rem;padding:8px 10px;white-space:normal;text-align:center}
+    .site-nav{width:100%;justify-content:space-between;flex-wrap:nowrap;gap:8px}
+    .site-nav-tab{font-size:.78rem;padding:8px 10px;white-space:nowrap;text-align:center;flex:1 1 auto}
     header .btn{padding:8px 14px;font-size:.88rem;white-space:nowrap;flex:0 0 auto}
+    #friends-dinner .showcase-pills{justify-content:center;flex-wrap:wrap;overflow:visible}
   }
   @media (max-width:360px){
     header .wrap{flex-wrap:wrap;justify-content:center}
     .logo{font-size:1rem}
-    .site-nav{justify-content:center}
+    .site-nav{justify-content:center;flex-wrap:wrap}
+    .site-nav-tab{white-space:normal}
     header .btn{padding:8px 12px;font-size:.82rem}
   }
   #checkout{scroll-margin-top:12px}
