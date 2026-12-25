@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Couples Love Cards">
+  <rect width="64" height="64" rx="14" fill="#FFFFFF"/>
+  <rect x="3" y="3" width="58" height="58" rx="12" fill="none" stroke="#E83E8C" stroke-width="3"/>
+  <path fill="#E83E8C" d="M32 50.2C18.4 41.2 12 34.4 12 26.6 12 20.8 16.4 16.6 22 16.6c3.4 0 6.5 1.7 8 4.4 1.5-2.7 4.6-4.4 8-4.4 5.6 0 10 4.2 10 10 0 7.8-6.4 14.6-20 23.6z"/>
+</svg>
