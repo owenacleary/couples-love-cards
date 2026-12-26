@@ -17,6 +17,16 @@ var DIG_DEEPER_PACK = {
   amount: 1500
 };
 
+var SEXY_PACK = {
+  name: "Sexy Card Deck (18+) \u2014 Adult Card Pack",
+  amount: 1500
+};
+
+var KNOW_YOURSELF_PACK = {
+  name: "Know Yourself \u2014 60 Self-Reflection Cards",
+  amount: 1500
+};
+
 function send(res, status, body) {
   res.setHeader("Cache-Control", "no-store");
   res.status(status).json(body);
@@ -49,6 +59,13 @@ function readBody(req) {
 
 function asBool(value) {
   return value === true || value === "true" || value === 1 || value === "1";
+}
+
+function normalizeTier(value) {
+  var tier = String(value == null ? "" : value).trim();
+  if (tier === "60") return "60";
+  if (tier === "40") return "40";
+  return "";
 }
 
 function normalizeEmail(value) {
@@ -88,28 +105,48 @@ function lineItem(index, item) {
   ];
 }
 
+function hasOrder(opts) {
+  return !!(opts.tier === "40" || opts.tier === "60" || opts.includeSoulmatePack || opts.includeDigDeeperPack || opts.includeSexyPack || opts.includeKnowYourselfPack);
+}
+
+function successQuery(opts) {
+  var parts = ["paid=1", "tier=" + (opts.tier === "40" || opts.tier === "60" ? opts.tier : "none")];
+  if (opts.includeSoulmatePack) parts.push("soulmate=1");
+  if (opts.includeDigDeeperPack) parts.push("dig=1");
+  if (opts.includeSexyPack) parts.push("sexy=1");
+  if (opts.includeKnowYourselfPack) parts.push("know=1");
+  parts.push("session_id={CHECKOUT_SESSION_ID}");
+  return parts.join("&");
+}
+
 function buildSessionFields(opts) {
-  var deck = DECKS[opts.tier];
   var fields = [
     ["mode", "payment"],
-    ["success_url", opts.origin + "/?paid=1&tier=" + opts.tier +
-      (opts.includeSoulmatePack ? "&soulmate=1" : "") +
-      (opts.includeDigDeeperPack ? "&dig=1" : "") +
-      "&session_id={CHECKOUT_SESSION_ID}"],
+    ["success_url", opts.origin + "/?" + successQuery(opts)],
     ["cancel_url", opts.origin + "/#checkout"],
-    ["metadata[tier]", opts.tier],
+    ["metadata[tier]", opts.tier || "none"],
     ["metadata[soulmatePack]", opts.includeSoulmatePack ? "true" : "false"],
     ["metadata[digDeeperPack]", opts.includeDigDeeperPack ? "true" : "false"],
-    ["payment_intent_data[metadata][tier]", opts.tier],
+    ["metadata[sexyPack]", opts.includeSexyPack ? "true" : "false"],
+    ["metadata[knowYourselfPack]", opts.includeKnowYourselfPack ? "true" : "false"],
+    ["payment_intent_data[metadata][tier]", opts.tier || "none"],
     ["payment_intent_data[metadata][soulmatePack]", opts.includeSoulmatePack ? "true" : "false"],
-    ["payment_intent_data[metadata][digDeeperPack]", opts.includeDigDeeperPack ? "true" : "false"]
+    ["payment_intent_data[metadata][digDeeperPack]", opts.includeDigDeeperPack ? "true" : "false"],
+    ["payment_intent_data[metadata][sexyPack]", opts.includeSexyPack ? "true" : "false"],
+    ["payment_intent_data[metadata][knowYourselfPack]", opts.includeKnowYourselfPack ? "true" : "false"]
   ];
-  var items = [{
-    name: "Couples Love Cards \u2014 " + deck.name + " (" + deck.cards + ")",
-    amount: deck.amount
-  }];
+  var items = [];
+  var deck = DECKS[opts.tier];
+  if (deck) {
+    items.push({
+      name: "Couples Love Cards \u2014 " + deck.name + " (" + deck.cards + ")",
+      amount: deck.amount
+    });
+  }
   if (opts.includeSoulmatePack) items.push(SOULMATE_PACK);
   if (opts.includeDigDeeperPack) items.push(DIG_DEEPER_PACK);
+  if (opts.includeSexyPack) items.push(SEXY_PACK);
+  if (opts.includeKnowYourselfPack) items.push(KNOW_YOURSELF_PACK);
   items.forEach(function (item, index) {
     fields = fields.concat(lineItem(index, item));
   });
@@ -131,6 +168,21 @@ async function createStripeSession(secret, fields) {
   return { ok: response.ok, status: response.status, data: data };
 }
 
+function orderPayload(body) {
+  var tier = normalizeTier(body && body.tier);
+  var includeSoulmatePack = asBool(body && body.includeSoulmatePack);
+  var includeDigDeeperPack = asBool(body && body.includeDigDeeperPack);
+  var includeSexyPack = asBool(body && body.includeSexyPack);
+  var includeKnowYourselfPack = asBool(body && body.includeKnowYourselfPack);
+  return {
+    tier: tier,
+    includeSoulmatePack: includeSoulmatePack,
+    includeDigDeeperPack: includeDigDeeperPack,
+    includeSexyPack: includeSexyPack,
+    includeKnowYourselfPack: includeKnowYourselfPack
+  };
+}
+
 async function handler(req, res) {
   var method = String(req.method || "GET").toUpperCase();
   if (method === "OPTIONS") {
@@ -145,22 +197,29 @@ async function handler(req, res) {
   }
 
   var body = await readBody(req);
-  var tier = body && String(body.tier) === "60" ? "60" : "40";
-  var includeSoulmatePack = asBool(body && body.includeSoulmatePack);
-  var includeDigDeeperPack = asBool(body && body.includeDigDeeperPack);
+  var order = orderPayload(body);
   var email = normalizeEmail(body && body.email);
   if (email && !isValidEmail(email)) email = "";
+
+  if (!hasOrder(order)) {
+    send(res, 400, { ok: false, error: "Choose at least one deck" });
+    return;
+  }
 
   var secret = String(process.env.STRIPE_SECRET_KEY || "").trim();
   if (!secret) {
     send(res, 200, {
       ok: false,
       simulated: true,
-      tier: tier,
-      includeSoulmatePack: includeSoulmatePack,
-      includeDigDeeperPack: includeDigDeeperPack,
-      soulmatePack: includeSoulmatePack ? "true" : "false",
-      digDeeperPack: includeDigDeeperPack ? "true" : "false"
+      tier: order.tier || "none",
+      includeSoulmatePack: order.includeSoulmatePack,
+      includeDigDeeperPack: order.includeDigDeeperPack,
+      includeSexyPack: order.includeSexyPack,
+      includeKnowYourselfPack: order.includeKnowYourselfPack,
+      soulmatePack: order.includeSoulmatePack ? "true" : "false",
+      digDeeperPack: order.includeDigDeeperPack ? "true" : "false",
+      sexyPack: order.includeSexyPack ? "true" : "false",
+      knowYourselfPack: order.includeKnowYourselfPack ? "true" : "false"
     });
     return;
   }
@@ -174,9 +233,11 @@ async function handler(req, res) {
   try {
     var result = await createStripeSession(secret, buildSessionFields({
       origin: origin,
-      tier: tier,
-      includeSoulmatePack: includeSoulmatePack,
-      includeDigDeeperPack: includeDigDeeperPack,
+      tier: order.tier,
+      includeSoulmatePack: order.includeSoulmatePack,
+      includeDigDeeperPack: order.includeDigDeeperPack,
+      includeSexyPack: order.includeSexyPack,
+      includeKnowYourselfPack: order.includeKnowYourselfPack,
       email: email
     }));
     var url = result.data && typeof result.data.url === "string" ? result.data.url : "";
@@ -187,8 +248,10 @@ async function handler(req, res) {
     send(res, 200, {
       ok: true,
       url: url,
-      soulmatePack: includeSoulmatePack ? "true" : "false",
-      digDeeperPack: includeDigDeeperPack ? "true" : "false"
+      soulmatePack: order.includeSoulmatePack ? "true" : "false",
+      digDeeperPack: order.includeDigDeeperPack ? "true" : "false",
+      sexyPack: order.includeSexyPack ? "true" : "false",
+      knowYourselfPack: order.includeKnowYourselfPack ? "true" : "false"
     });
   } catch (err) {
     if (res.headersSent) return;
@@ -199,6 +262,10 @@ async function handler(req, res) {
 module.exports = handler;
 module.exports.buildSessionFields = buildSessionFields;
 module.exports.asBool = asBool;
+module.exports.normalizeTier = normalizeTier;
+module.exports.hasOrder = hasOrder;
 module.exports.DECKS = DECKS;
 module.exports.SOULMATE_PACK = SOULMATE_PACK;
 module.exports.DIG_DEEPER_PACK = DIG_DEEPER_PACK;
+module.exports.SEXY_PACK = SEXY_PACK;
+module.exports.KNOW_YOURSELF_PACK = KNOW_YOURSELF_PACK;
