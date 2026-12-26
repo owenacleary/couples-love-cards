@@ -72,7 +72,7 @@
           "name": "How much do Couples Love Cards cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "All prices are in Australian dollars, with no bundle discounts. Your deck is $40 AUD and includes over 60 personalised cards, including 15 Role Play cards and over 24 Spicy Thoughts bonus cards. Double the love is $60 AUD and includes over 120 personalised cards, including 30 Role Play cards and an extra 24 Spicy Thoughts bonus cards. Double up for only an extra $20. Soulmate Pack (24 cards) and Let's Dig Deeper Pack (32 cards) are $15 AUD each — buy on its own or add to any order. Sexy Card Deck (18+) is $15 AUD a pack — buy on its own or add to any order. Friends Conversation Cards is a standalone sister deck you can buy on its own."
+            "text": "All prices are in Australian dollars, with no bundle discounts. Your deck is $40 AUD and includes over 60 personalised cards, including 15 Role Play cards and over 24 Spicy Thoughts bonus cards. Double the love is $60 AUD and includes over 120 personalised cards, including 30 Role Play cards and an extra 24 Spicy Thoughts bonus cards. Double up for only an extra $20. Soulmate Pack (24 cards) and Let's Dig Deeper Pack (32 cards) are $15 AUD each — buy on its own or add to any order. Sexy Card Deck (18+) is $15 AUD a pack — buy on its own or add to any order. Know Yourself is $15 AUD — buy on its own or add to any order. Friends Conversation Cards is a standalone sister deck you can buy on its own."
           }
         },
         {
@@ -175,6 +175,8 @@
   .addon-badge.dig{background:var(--purple)}
   .addon-badge.sexy{background:var(--rose-deep)}
   .addon-card.sexy{--addon:var(--rose-deep)}
+  .addon-badge.know{background:var(--orange)}
+  .addon-card.know{--addon:var(--orange)}
   .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
   .checkout-empty{margin:8px 0 0;color:var(--muted)}
   .addon-packs{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0 8px}
@@ -390,7 +392,7 @@
     button.email-restore{width:100%}
     header .wrap{gap:10px;flex-wrap:wrap}
     .logo{font-size:1.05rem;white-space:nowrap}
-    .site-nav{width:100%;justify-content:space-between;flex-wrap:nowrap;gap:8px}
+    .site-nav{width:100%;justify-content:flex-start;flex-wrap:wrap;gap:8px}
     .site-nav-tab{font-size:.78rem;padding:8px 10px;white-space:nowrap;text-align:center;flex:1 1 auto}
     header .btn{padding:8px 14px;font-size:.88rem;white-space:nowrap;flex:0 0 auto}
     #friends-conversation .showcase-pills{justify-content:center;flex-wrap:wrap;overflow:visible}
@@ -475,6 +477,7 @@
   }
   .print-tip{margin:4px 0 14px;font-size:.95rem}
 </style>
+<link rel="stylesheet" href="/know-yourself.css">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7RVX31Z0E1"></script>
@@ -486,7 +489,7 @@
 </script>
 </head>
 <body>
-<header><div class="wrap"><div class="logo">Couples <span>&hearts;</span> Love Cards</div><nav class="site-nav" aria-label="Site"><a class="site-nav-tab" href="#friends-conversation">Friends Conversation Cards</a><a class="btn" style="padding:10px 22px;font-size:1rem" href="#checkout">Create your cards</a></nav></div></header>
+<header><div class="wrap"><div class="logo">Couples <span>&hearts;</span> Love Cards</div><nav class="site-nav" aria-label="Site"><a class="site-nav-tab" href="/know-yourself">Know Yourself</a><a class="site-nav-tab" href="#friends-conversation">Friends Conversation Cards</a><a class="btn" style="padding:10px 22px;font-size:1rem" href="#checkout">Create your cards</a></nav></div></header>
 
 <div class="hero"><div class="wrap">
   <div class="hearts">&hearts; &hearts; &hearts;</div>
@@ -634,6 +637,10 @@
         <span class="addon-callout-head"><strong>Sexy Card Deck (18+)</strong><span class="addon-badge sexy">$15</span></span>
         <span class="copy">Adult card pack. $15 AUD a pack — buy on its own or add to any order.</span>
       </a>
+      <a class="addon-callout-item" href="#checkout" data-standalone-pack="know" style="--addon:#EA580C">
+        <span class="addon-callout-head"><strong>Know Yourself</strong><span class="addon-badge know">$15</span></span>
+        <span class="copy">60 self-reflection cards. $15 AUD — buy on its own or add to any order. Printables &amp; swipeable mobile card deck app.</span>
+      </a>
     </div>
   </div>
 </div></section>
@@ -672,7 +679,7 @@
       </article>
       <article class="card faq-item">
         <h3>How much do Couples Love Cards cost?</h3>
-        <p>All prices are in Australian dollars, with no bundle discounts. Your deck is $40 AUD and includes over 60 personalised cards, including 15 Role Play cards and over 24 Spicy Thoughts bonus cards. Double the love is $60 AUD and includes over 120 personalised cards, including 30 Role Play cards and an extra 24 Spicy Thoughts bonus cards. Double up for only an extra $20. Soulmate Pack (24 cards) and Let's Dig Deeper Pack (32 cards) are $15 AUD each — buy on its own or add to any order. Sexy Card Deck (18+) is $15 AUD a pack — buy on its own or add to any order. Friends Conversation Cards is a standalone sister deck you can buy on its own.</p>
+        <p>All prices are in Australian dollars, with no bundle discounts. Your deck is $40 AUD and includes over 60 personalised cards, including 15 Role Play cards and over 24 Spicy Thoughts bonus cards. Double the love is $60 AUD and includes over 120 personalised cards, including 30 Role Play cards and an extra 24 Spicy Thoughts bonus cards. Double up for only an extra $20. Soulmate Pack (24 cards) and Let's Dig Deeper Pack (32 cards) are $15 AUD each — buy on its own or add to any order. Sexy Card Deck (18+) is $15 AUD a pack — buy on its own or add to any order. Know Yourself is $15 AUD — buy on its own or add to any order. Friends Conversation Cards is a standalone sister deck you can buy on its own.</p>
       </article>
       <article class="card faq-item">
         <h3>How do I print the cards, and can I review them on my phone?</h3>
@@ -752,6 +759,13 @@
               <p>Adult card pack for ages 18+. $15 AUD a pack — buy on its own or add to any order. Public wording stays milder until you opt in on the Sexy Card Deck page.</p>
             </span>
           </button>
+          <button type="button" class="addon-card know" data-action="addon" data-addon="know" aria-pressed="false">
+            <span class="addon-check" aria-hidden="true"></span>
+            <span class="addon-copy">
+              <span class="addon-head"><strong>Know Yourself</strong><span class="addon-badge know">$15</span></span>
+              <p>60 self-reflection and inner-clarity conversation cards for solo use, as a couple, or with friends. $15 AUD — buy on its own or add to any order. Printables &amp; swipeable mobile card deck app. Personalised printable card decks that you can also review on your phone as a card deck.</p>
+            </span>
+          </button>
         </div>
         <div class="checkout-summary" aria-live="polite">
           <h4>Order summary</h4>
@@ -759,6 +773,7 @@
           <p class="checkout-summary-row" id="checkout-summary-soulmate" hidden><span>Soulmate Pack</span> <strong>$15</strong></p>
           <p class="checkout-summary-row" id="checkout-summary-dig" hidden><span>Let's Dig Deeper Pack</span> <strong>$15</strong></p>
           <p class="checkout-summary-row" id="checkout-summary-sexy" hidden><span>Sexy Card Deck (18+)</span> <strong>$15</strong></p>
+          <p class="checkout-summary-row" id="checkout-summary-know" hidden><span>Know Yourself</span> <strong>$15</strong></p>
           <p class="checkout-empty" id="checkout-summary-empty" hidden>Choose at least one deck to continue.</p>
           <p class="checkout-summary-row total"><span>Total</span> <strong id="checkout-summary-total">$40</strong></p>
         </div>
@@ -816,6 +831,7 @@
         <p id="secure-soulmate" class="secure-addon" hidden>Soulmate Pack — 24 Personalised Cards · $15.00 AUD</p>
         <p id="secure-dig" class="secure-addon" hidden>Let's Dig Deeper Pack — 32 Conversation Cards · $15.00 AUD</p>
         <p id="secure-sexy" class="secure-addon" hidden>Sexy Card Deck (18+) — Adult Card Pack · $15.00 AUD</p>
+        <p id="secure-know" class="secure-addon" hidden>Know Yourself — 60 Self-Reflection Cards · $15.00 AUD</p>
         <p id="secure-upgrade-note" class="secure-upgrade-note" hidden>Double up for only an extra $20.</p>
         <button type="button" id="secure-upgrade" class="secure-upgrade" data-action="secure-upgrade" aria-pressed="false" hidden>
           <span>Upgrade to Double the love (+$20 AUD)</span>
@@ -1019,7 +1035,7 @@
     var raw = localStorage.getItem("clc_walkthrough_v1");
     var saved = raw ? JSON.parse(raw) : null;
     var params = new URLSearchParams(location.search);
-    var paid = params.get("paid") === "1" && (params.get("tier") === "40" || params.get("tier") === "60" || params.get("tier") === "none" || params.get("soulmate") === "1" || params.get("dig") === "1" || params.get("sexy") === "1");
+    var paid = params.get("paid") === "1" && (params.get("tier") === "40" || params.get("tier") === "60" || params.get("tier") === "none" || params.get("soulmate") === "1" || params.get("dig") === "1" || params.get("sexy") === "1" || params.get("know") === "1");
     var on = paid || !!(saved && saved.unlocked === true);
     var start = document.getElementById("start");
     var locked = document.getElementById("checkout-locked");
@@ -1108,10 +1124,19 @@
   </div>
 </section>
 
+<section id="know-yourself-unlocked" hidden>
+  <div class="wrap">
+    <h2>Know Yourself</h2>
+    <p class="lead">Your full 60-card Know Yourself deck is unlocked. Printables &amp; swipeable mobile card deck app. Personalised printable card decks that you can also review on your phone as a card deck.</p>
+    <div id="know-yourself-deck-root"></div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     &copy; 2026 Couples Love Cards &middot; Development and Growth Pty Ltd &middot; ABN 75 134 879 315
     <nav aria-label="Legal">
+      <a href="/know-yourself">Know Yourself</a>
       <a href="/friends">Friends</a>
       <a href="/sexy-card-deck">Sexy Card Deck (18+)</a>
       <a href="/privacy">Privacy</a>
@@ -1121,6 +1146,8 @@
     </nav>
   </div>
 </footer>
+<script src="/know-yourself-cards.js"></script>
+<script src="/know-yourself-deck.js"></script>
 <script>
 (function () {
   var LABELS = ["Names & Tier", "Your Story", "Love Languages", "Role Play", "Spicy Thoughts", "Preview & Print"];
@@ -1408,6 +1435,7 @@
     includeSoulmatePack: false,
     includeDigDeeperPack: false,
     includeSexyPack: false,
+    includeKnowYourselfPack: false,
     unlocked: false
   };
   // Public Stripe Payment Link URLs only. Leave blank until the live links exist.
@@ -1702,7 +1730,7 @@
     return state.tier === "40" || state.tier === "60";
   }
   function hasAnyPack() {
-    return state.includeSoulmatePack === true || state.includeDigDeeperPack === true || state.includeSexyPack === true;
+    return state.includeSoulmatePack === true || state.includeDigDeeperPack === true || state.includeSexyPack === true || state.includeKnowYourselfPack === true;
   }
   function hasOrder() {
     return hasCouplesDeck() || hasAnyPack();
@@ -1712,6 +1740,7 @@
     if (state.includeSoulmatePack) extras.push("Soulmate Pack");
     if (state.includeDigDeeperPack) extras.push("Let's Dig Deeper Pack");
     if (state.includeSexyPack) extras.push("Sexy Card Deck (18+)");
+    if (state.includeKnowYourselfPack) extras.push("Know Yourself");
     return extras;
   }
   function paintTier() {
@@ -1747,13 +1776,14 @@
     if (state.includeSoulmatePack) total += 15;
     if (state.includeDigDeeperPack) total += 15;
     if (state.includeSexyPack) total += 15;
+    if (state.includeKnowYourselfPack) total += 15;
     return total;
   }
   function paintAddons() {
     document.querySelectorAll("[data-addon]").forEach(function (btn) {
       if (!btn.getAttribute("data-action") || btn.getAttribute("data-action") !== "addon") return;
       var key = btn.getAttribute("data-addon");
-      var on = key === "dig" ? state.includeDigDeeperPack === true : key === "sexy" ? state.includeSexyPack === true : state.includeSoulmatePack === true;
+      var on = key === "dig" ? state.includeDigDeeperPack === true : key === "sexy" ? state.includeSexyPack === true : key === "know" ? state.includeKnowYourselfPack === true : state.includeSoulmatePack === true;
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
     var totalNum = orderTotal();
@@ -1764,6 +1794,7 @@
     var soulmateRow = document.getElementById("checkout-summary-soulmate");
     var digRow = document.getElementById("checkout-summary-dig");
     var sexyRow = document.getElementById("checkout-summary-sexy");
+    var knowRow = document.getElementById("checkout-summary-know");
     var emptyEl = document.getElementById("checkout-summary-empty");
     var totalEl = document.getElementById("checkout-summary-total");
     var payBtn = document.getElementById("checkout-pay-btn");
@@ -1773,6 +1804,7 @@
     if (soulmateRow) soulmateRow.hidden = state.includeSoulmatePack !== true;
     if (digRow) digRow.hidden = state.includeDigDeeperPack !== true;
     if (sexyRow) sexyRow.hidden = state.includeSexyPack !== true;
+    if (knowRow) knowRow.hidden = state.includeKnowYourselfPack !== true;
     if (emptyEl) emptyEl.hidden = hasOrder();
     if (totalEl) totalEl.textContent = total;
     if (payBtn) {
@@ -1783,6 +1815,7 @@
   function setAddon(kind, on) {
     if (kind === "dig") state.includeDigDeeperPack = on === true;
     else if (kind === "sexy") state.includeSexyPack = on === true;
+    else if (kind === "know") state.includeKnowYourselfPack = on === true;
     else state.includeSoulmatePack = on === true;
     paintAddons();
     if (secureState.open) paintSecureCheckout();
@@ -1794,6 +1827,7 @@
     state.includeSoulmatePack = kind === "soulmate";
     state.includeDigDeeperPack = kind === "dig";
     state.includeSexyPack = kind === "sexy";
+    state.includeKnowYourselfPack = kind === "know";
     paintTier();
     writeStore();
   }
@@ -1840,6 +1874,16 @@
         : "First names are enough. Cards use both first names.";
     }
   }
+  function paintKnowYourselfDeck(unlocked) {
+    var section = document.getElementById("know-yourself-unlocked");
+    var rootEl = document.getElementById("know-yourself-deck-root");
+    var show = unlocked === true && state.includeKnowYourselfPack === true;
+    if (section) section.hidden = !show;
+    if (show && rootEl && window.KnowYourselfDeck && !rootEl.getAttribute("data-mounted")) {
+      window.KnowYourselfDeck.mount(rootEl);
+      rootEl.setAttribute("data-mounted", "true");
+    }
+  }
   function paintUnlock() {
     var on = state.unlocked === true;
     var builder = document.getElementById("builder");
@@ -1851,9 +1895,11 @@
     var start = document.getElementById("start");
     var locked = document.getElementById("checkout-locked");
     var open = document.getElementById("checkout-open");
-    if (start) start.hidden = !on;
+    var knowOnly = on && state.includeKnowYourselfPack === true && !hasCouplesDeck() && state.includeSoulmatePack !== true && state.includeDigDeeperPack !== true && state.includeSexyPack !== true;
+    if (start) start.hidden = !on || knowOnly;
     if (locked) locked.hidden = on;
     if (open) open.hidden = !on;
+    paintKnowYourselfDeck(on);
     var banner = document.getElementById("checkout-open-tier");
     if (banner && on) {
       if (state.tier === "60") banner.textContent = "Double the love ($60) is unlocked. Over 120 personalised cards. Continue with your questions below.";
@@ -2072,6 +2118,7 @@
       includeSoulmatePack: state.includeSoulmatePack === true,
       includeDigDeeperPack: state.includeDigDeeperPack === true,
       includeSexyPack: state.includeSexyPack === true,
+      includeKnowYourselfPack: state.includeKnowYourselfPack === true,
       unlocked: state.unlocked === true,
       currentStep: state.step,
       step: state.step,
@@ -2329,6 +2376,7 @@
       state.includeSoulmatePack = draft.includeSoulmatePack === true;
       state.includeDigDeeperPack = draft.includeDigDeeperPack === true;
       state.includeSexyPack = draft.includeSexyPack === true;
+      state.includeKnowYourselfPack = draft.includeKnowYourselfPack === true;
       state.mode = "bg";
       if (allowedPronoun(draft.pronounYou)) state.pronounYou = draft.pronounYou;
       if (allowedPronoun(draft.pronoun)) state.pronoun = draft.pronoun;
@@ -2483,6 +2531,7 @@
     var keptSoulmate = state.includeSoulmatePack === true;
     var keptDig = state.includeDigDeeperPack === true;
     var keptSexy = state.includeSexyPack === true;
+    var keptKnow = state.includeKnowYourselfPack === true;
     stopMic();
     persistSuspended = true;
     holdCloud = false;
@@ -2494,6 +2543,7 @@
     state.includeSoulmatePack = keptSoulmate;
     state.includeDigDeeperPack = keptDig;
     state.includeSexyPack = keptSexy;
+    state.includeKnowYourselfPack = keptKnow;
     state.pronoun = "";
     state.pronounYou = "";
     state.pronounPartner = "";
@@ -3353,6 +3403,7 @@
       if (state.includeSoulmatePack) blurb.textContent += " Soulmate Pack included: 24 personalised soulmate cards.";
       if (state.includeDigDeeperPack) blurb.textContent += " Let's Dig Deeper Pack included: 32 deep conversation cards.";
       if (state.includeSexyPack) blurb.textContent += " Sexy Card Deck (18+) included.";
+      if (state.includeKnowYourselfPack) blurb.textContent += " Know Yourself included: 60 self-reflection cards, with printables and a swipeable mobile card deck app.";
     }
     var sectionCounts = {};
     var html = buildCards().map(function (card) {
@@ -3676,6 +3727,7 @@
       var addon = el.getAttribute("data-addon");
       if (addon === "dig") setAddon("dig", state.includeDigDeeperPack !== true);
       else if (addon === "sexy") setAddon("sexy", state.includeSexyPack !== true);
+      else if (addon === "know") setAddon("know", state.includeKnowYourselfPack !== true);
       else setAddon("soulmate", state.includeSoulmatePack !== true);
     } else if (action === "stripe-checkout") {
       startStripeCheckout();
@@ -3761,6 +3813,7 @@
       includeSoulmatePack: state.includeSoulmatePack === true,
       includeDigDeeperPack: state.includeDigDeeperPack === true,
       includeSexyPack: state.includeSexyPack === true,
+      includeKnowYourselfPack: state.includeKnowYourselfPack === true,
       email: email
     };
     fetch("/api/checkout", {
@@ -3774,14 +3827,14 @@
         window.location.assign(data.url);
         return;
       }
-      if (!link || payload.includeSoulmatePack || payload.includeDigDeeperPack || payload.includeSexyPack || !hasCouplesDeck()) {
+      if (!link || payload.includeSoulmatePack || payload.includeDigDeeperPack || payload.includeSexyPack || payload.includeKnowYourselfPack || !hasCouplesDeck()) {
         openSecureCheckout();
         return;
       }
       if (email) link.searchParams.set("prefilled_email", email);
       window.location.assign(link.toString());
     }).catch(function () {
-      if (!link || payload.includeSoulmatePack || payload.includeDigDeeperPack || payload.includeSexyPack || !hasCouplesDeck()) {
+      if (!link || payload.includeSoulmatePack || payload.includeDigDeeperPack || payload.includeSexyPack || payload.includeKnowYourselfPack || !hasCouplesDeck()) {
         openSecureCheckout();
         return;
       }
@@ -3826,9 +3879,11 @@
     var soulmateLine = document.getElementById("secure-soulmate");
     var digLine = document.getElementById("secure-dig");
     var sexyLine = document.getElementById("secure-sexy");
+    var knowLine = document.getElementById("secure-know");
     if (soulmateLine) soulmateLine.hidden = state.includeSoulmatePack !== true;
     if (digLine) digLine.hidden = state.includeDigDeeperPack !== true;
     if (sexyLine) sexyLine.hidden = state.includeSexyPack !== true;
+    if (knowLine) knowLine.hidden = state.includeKnowYourselfPack !== true;
     var total = document.getElementById("secure-total");
     if (total) {
       total.textContent = secureState.bypass
@@ -4050,11 +4105,13 @@
     var soulmate = params.get("soulmate") === "1" || params.get("soulmatePack") === "true";
     var dig = params.get("dig") === "1" || params.get("digDeeperPack") === "true";
     var sexy = params.get("sexy") === "1" || params.get("sexyPack") === "true";
-    if (tier !== "40" && tier !== "60" && tier !== "none" && !soulmate && !dig && !sexy) return;
+    var know = params.get("know") === "1" || params.get("knowYourselfPack") === "true";
+    if (tier !== "40" && tier !== "60" && tier !== "none" && !soulmate && !dig && !sexy && !know) return;
     state.tier = tier === "60" ? "60" : tier === "40" ? "40" : "";
     state.includeSoulmatePack = soulmate;
     state.includeDigDeeperPack = dig;
     state.includeSexyPack = sexy;
+    state.includeKnowYourselfPack = know;
     params.delete("paid");
     params.delete("tier");
     params.delete("soulmate");
@@ -4063,6 +4120,8 @@
     params.delete("digDeeperPack");
     params.delete("sexy");
     params.delete("sexyPack");
+    params.delete("know");
+    params.delete("knowYourselfPack");
     params.delete("session_id");
     var qs = params.toString();
     if (window.history && history.replaceState) {
@@ -4179,7 +4238,7 @@
     if (state.unlocked) return;
     var params = new URLSearchParams(window.location.search);
     var select = String(params.get("select") || "").toLowerCase();
-    if (select === "soulmate" || select === "dig" || select === "sexy") {
+    if (select === "soulmate" || select === "dig" || select === "sexy" || select === "know") {
       selectStandalonePack(select);
     } else if (select === "40" || select === "60") {
       state.tier = select;
