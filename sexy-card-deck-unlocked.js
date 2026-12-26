@@ -129,5 +129,24 @@
     paintPreview(root);
   }
 
-  window.CLCSexyDeck = { mount: mount };
+  function cards() {
+    var list = [];
+    for (var i = 0; i < CATS.length; i++) {
+      var cat = CATS[i];
+      list.push({ cat: cat.name, title: cat.name, text: cat.cards[0], colour: cat.colour });
+      list.push({ cat: cat.name, title: cat.name, text: cat.cards[1], colour: cat.colour });
+    }
+    for (var b = 1; b <= 5; b++) {
+      list.push({
+        cat: "Write-in",
+        title: "Blank " + b + " of 5",
+        text: "Write your own wording here. Nothing is pre-filled.",
+        colour: "#9D174D",
+        writeOn: true
+      });
+    }
+    return list;
+  }
+
+  window.CLCSexyDeck = { mount: mount, cards: cards };
 })();
