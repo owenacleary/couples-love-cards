@@ -355,6 +355,26 @@
   @media (prefers-reduced-motion:reduce){
     #showcase .pcard{transition:none}
   }
+  .site-nav{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+  .site-nav-tab{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:2px solid var(--blue);border-radius:999px;background:#fff;color:var(--blue);text-decoration:none;font-weight:bold;font-size:.95rem;line-height:1.2;white-space:nowrap}
+  .site-nav-tab:hover{background:var(--blue);color:#fff}
+  #friends-dinner{scroll-margin-top:18px;background:var(--white)}
+  .friends-kicker{margin:0 0 8px;text-align:center;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-size:.85rem;font-weight:bold}
+  #friends-dinner .lead{margin-bottom:22px}
+  .friends-occasions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 28px}
+  .friends-occasions span{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:999px;background:#fff;border:1.5px solid var(--line);color:var(--ink);font-size:.92rem}
+  #friends-dinner .showcase-pills button[data-pill="dinner"]{--pill:#EA580C}
+  #friends-dinner .showcase-pills button[data-pill="drinks"]{--pill:#0284C7}
+  #friends-dinner .showcase-pills button[data-pill="catch"]{--pill:#16A34A}
+  #friends-dinner .showcase-pills button[data-pill="deeper"]{--pill:#7C3AED}
+  #friends-dinner .pcard{width:min(400px,100%);min-height:340px;padding:24px 22px 16px;background:#FFFFFF}
+  #friends-dinner .pcat{font-size:1.45rem}
+  #friends-dinner .pttl{font-size:1.45rem}
+  #friends-dinner .pbody{font-size:1.05rem}
+  .friends-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin:28px 0 0}
+  .friends-cta .btn{background:var(--blue);box-shadow:0 8px 24px rgba(2,132,199,.24)}
+  .friends-note{margin:12px 0 0;text-align:center;color:var(--muted);font-size:.95rem}
+  footer .sister-link{font-weight:bold}
   @media (max-width:700px){
     .two-col,.rank-row{grid-template-columns:1fr}
     .addon-callout-item{flex-basis:100%}
@@ -363,13 +383,18 @@
     .slot{justify-self:start}
     .panel{padding:22px 16px}
     button.email-restore{width:100%}
-    header .wrap{gap:10px}
+    header .wrap{gap:10px;flex-wrap:wrap}
     .logo{font-size:1.05rem;white-space:nowrap}
+    .site-nav{width:100%;justify-content:space-between;flex-wrap:nowrap;gap:8px}
+    .site-nav-tab{font-size:.78rem;padding:8px 10px;white-space:nowrap;text-align:center;flex:1 1 auto}
     header .btn{padding:8px 14px;font-size:.88rem;white-space:nowrap;flex:0 0 auto}
+    #friends-dinner .showcase-pills{justify-content:center;flex-wrap:wrap;overflow:visible}
   }
   @media (max-width:360px){
     header .wrap{flex-wrap:wrap;justify-content:center}
     .logo{font-size:1rem}
+    .site-nav{justify-content:center;flex-wrap:wrap}
+    .site-nav-tab{white-space:normal}
     header .btn{padding:8px 12px;font-size:.82rem}
   }
   #checkout{scroll-margin-top:12px}
@@ -434,7 +459,7 @@
   }
   @media print{
     @page{size:A4;margin:8mm}
-    header,.hero,#showcase,#pricing,#features,#trust,#faq,#checkout,#secure-checkout,footer,.cta-intro,.no-print,.qstep{display:none !important}
+    header,.hero,#showcase,#friends-dinner,#pricing,#features,#trust,#faq,#checkout,#secure-checkout,footer,.cta-intro,.no-print,.qstep{display:none !important}
     #start,#builder{background:#fff !important;padding:0 !important;max-width:none !important;box-shadow:none !important}
     #step-preview{display:block !important;background:#fff !important;box-shadow:none !important;padding:0 !important}
     #step-preview .no-print{display:none !important}
@@ -456,7 +481,7 @@
 </script>
 </head>
 <body>
-<header><div class="wrap"><div class="logo">Couples <span>&hearts;</span> Love Cards</div><a class="btn" style="padding:10px 22px;font-size:1rem" href="#checkout">Create your cards</a></div></header>
+<header><div class="wrap"><div class="logo">Couples <span>&hearts;</span> Love Cards</div><nav class="site-nav" aria-label="Site"><a class="site-nav-tab" href="#friends-dinner">Friends Conversation Cards</a><a class="btn" style="padding:10px 22px;font-size:1rem" href="#checkout">Create your cards</a></nav></div></header>
 
 <div class="hero"><div class="wrap">
   <div class="hearts">&hearts; &hearts; &hearts;</div>
@@ -987,6 +1012,81 @@
 })();
 </script>
 
+<section id="friends-dinner" aria-labelledby="friends-dinner-title">
+  <div class="wrap">
+    <p class="friends-kicker">Sister deck</p>
+    <h2 id="friends-dinner-title">Friends Dinner Cards</h2>
+    <p class="lead">Friends Conversation Cards is the sister deck for dinner parties, drinks nights, catching up, and going deeper with friends. Pull a card, pass it around the table, and let the conversation do the rest.</p>
+    <div class="friends-occasions" aria-label="When to use Friends Dinner Cards">
+      <span>Dinner parties</span>
+      <span>Drinks nights</span>
+      <span>Catching up</span>
+      <span>Going deeper</span>
+    </div>
+    <div class="showcase-pills" role="tablist" aria-label="Friends Dinner Card examples">
+      <button type="button" role="tab" id="friends-tab-dinner" data-pill="dinner" data-friends-jump="0" aria-selected="true" aria-controls="friends-slide-0">Dinner</button>
+      <button type="button" role="tab" id="friends-tab-drinks" data-pill="drinks" data-friends-jump="2" aria-selected="false" aria-controls="friends-slide-2">Drinks</button>
+      <button type="button" role="tab" id="friends-tab-catch" data-pill="catch" data-friends-jump="3" aria-selected="false" aria-controls="friends-slide-3">Catching up</button>
+      <button type="button" role="tab" id="friends-tab-deeper" data-pill="deeper" data-friends-jump="4" aria-selected="false" aria-controls="friends-slide-4">Going deeper</button>
+    </div>
+    <div class="showcase-frame">
+      <button type="button" class="showcase-nav showcase-nav-prev" id="friends-prev" aria-label="Previous Friends Dinner Card">&#8249;</button>
+      <div class="showcase-view" id="friends-view" tabindex="0" aria-roledescription="carousel" aria-label="Sample Friends Dinner Cards">
+        <div class="showcase-track" id="friends-track">
+          <div class="showcase-slide is-on" id="friends-slide-0" role="tabpanel" aria-labelledby="friends-tab-dinner">
+            <article class="pcard" data-kind="regular" data-friends="dinner" style="--c1:#EA580C;--c2:#EA580C;background:#FFFFFF">
+              <div class="ptop"><span class="pmark" aria-hidden="true">&#10022;</span><span class="pcat">Dinner</span><span class="pnum">#1</span></div>
+              <h3 class="pttl">Pass the Plate</h3>
+              <p class="pbody">What is one dish that always brings this group back together, and who makes it best?</p>
+            </article>
+          </div>
+          <div class="showcase-slide" id="friends-slide-1" role="tabpanel" aria-labelledby="friends-tab-dinner">
+            <article class="pcard" data-kind="regular" data-friends="dinner" style="--c1:#E83E8C;--c2:#E83E8C;background:#FFFFFF">
+              <div class="ptop"><span class="pmark" aria-hidden="true">&#10022;</span><span class="pcat">Dinner</span><span class="pnum">#2</span></div>
+              <h3 class="pttl">The Empty Chair</h3>
+              <p class="pbody">If you could invite anyone to sit at this table tonight, who would it be, and what would you ask them?</p>
+            </article>
+          </div>
+          <div class="showcase-slide" id="friends-slide-2" role="tabpanel" aria-labelledby="friends-tab-drinks">
+            <article class="pcard" data-kind="regular" data-friends="drinks" style="--c1:#0284C7;--c2:#0284C7;background:#FFFFFF">
+              <div class="ptop"><span class="pmark" aria-hidden="true">&#10022;</span><span class="pcat">Drinks</span><span class="pnum">#3</span></div>
+              <h3 class="pttl">First Round</h3>
+              <p class="pbody">What drink tastes like a good night with friends, and where were you the last time you had it?</p>
+            </article>
+          </div>
+          <div class="showcase-slide" id="friends-slide-3" role="tabpanel" aria-labelledby="friends-tab-catch">
+            <article class="pcard" data-kind="regular" data-friends="catch" style="--c1:#16A34A;--c2:#16A34A;background:#FFFFFF">
+              <div class="ptop"><span class="pmark" aria-hidden="true">&#10022;</span><span class="pcat">Catching up</span><span class="pnum">#4</span></div>
+              <h3 class="pttl">Since Last Time</h3>
+              <p class="pbody">What is something that happened since we last sat down that you have not told this table yet?</p>
+            </article>
+          </div>
+          <div class="showcase-slide" id="friends-slide-4" role="tabpanel" aria-labelledby="friends-tab-deeper">
+            <article class="pcard" data-kind="regular" data-friends="deeper" style="--c1:#7C3AED;--c2:#7C3AED;background:#FFFFFF">
+              <div class="ptop"><span class="pmark" aria-hidden="true">&#10022;</span><span class="pcat">Going deeper</span><span class="pnum">#5</span></div>
+              <h3 class="pttl">The Unasked Question</h3>
+              <p class="pbody">What is a question you wish a friend would ask you, and how would you start to answer it?</p>
+            </article>
+          </div>
+          <div class="showcase-slide" id="friends-slide-5" role="tabpanel" aria-labelledby="friends-tab-deeper">
+            <article class="pcard" data-kind="regular" data-friends="deeper" style="--c1:#D61F26;--c2:#D61F26;background:#FFFFFF">
+              <div class="ptop"><span class="pmark" aria-hidden="true">&#10022;</span><span class="pcat">Going deeper</span><span class="pnum">#6</span></div>
+              <h3 class="pttl">Said Out Loud</h3>
+              <p class="pbody">What is something you are proud of lately that you rarely say out loud?</p>
+            </article>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="showcase-nav showcase-nav-next" id="friends-next" aria-label="Next Friends Dinner Card">&#8250;</button>
+    </div>
+    <p id="friends-status" class="showcase-status" aria-live="polite">Dinner &middot; 1 of 6</p>
+    <div class="friends-cta">
+      <a class="btn" href="https://friendsconversationcards.com" target="_blank" rel="noopener noreferrer">Visit Friends Conversation Cards</a>
+    </div>
+    <p class="friends-note">Visit <a href="https://friendsconversationcards.com" target="_blank" rel="noopener noreferrer">friendsconversationcards.com</a> to open the sister site in a new tab.</p>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     &copy; 2026 Couples Love Cards &middot; Development and Growth Pty Ltd &middot; ABN 75 134 879 315
@@ -994,6 +1094,7 @@
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
       <a href="/contact">Contact</a>
+      <a class="sister-link" href="https://friendsconversationcards.com" target="_blank" rel="noopener noreferrer">Friends Conversation Cards</a>
     </nav>
   </div>
 </footer>
@@ -4010,6 +4111,72 @@
   document.getElementById("showcase-next").addEventListener("click", function () { go(index + 1, true); });
   Array.prototype.forEach.call(pills, function (btn, i) {
     btn.addEventListener("click", function () { go(i, true); });
+  });
+  view.addEventListener("scroll", syncFromScroll, { passive: true });
+  view.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(index + 1, true); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); go(index - 1, true); }
+  });
+  window.addEventListener("resize", function () { go(index, false); });
+  paint();
+  go(0, false);
+})();
+</script>
+<script>
+(function () {
+  var track = document.getElementById("friends-track");
+  var view = document.getElementById("friends-view");
+  if (!track || !view) return;
+  var slides = track.querySelectorAll(".showcase-slide");
+  var pills = document.querySelectorAll("#friends-dinner .showcase-pills button");
+  var labels = ["Dinner", "Dinner", "Drinks", "Catching up", "Going deeper", "Going deeper"];
+  var pillFor = ["dinner", "dinner", "drinks", "catch", "deeper", "deeper"];
+  var index = 0;
+  var holdUntil = 0;
+
+  function paint() {
+    var currentPill = pillFor[index];
+    Array.prototype.forEach.call(pills, function (btn) {
+      var on = btn.getAttribute("data-pill") === currentPill;
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
+    });
+    Array.prototype.forEach.call(slides, function (slide, i) {
+      slide.classList.toggle("is-on", i === index);
+    });
+    var status = document.getElementById("friends-status");
+    if (status) status.textContent = labels[index] + " \u00b7 " + (index + 1) + " of " + slides.length;
+  }
+  function go(i, smooth) {
+    var n = slides.length;
+    if (!n) return;
+    index = ((i % n) + n) % n;
+    paint();
+    var slide = slides[index];
+    var left = slide.getBoundingClientRect().left - view.getBoundingClientRect().left + view.scrollLeft;
+    left = left - (view.clientWidth - slide.clientWidth) / 2;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    holdUntil = Date.now() + (smooth && !reduce ? 700 : 80);
+    view.scrollTo({ left: Math.max(0, left), behavior: smooth && !reduce ? "smooth" : "auto" });
+  }
+  function syncFromScroll() {
+    if (Date.now() < holdUntil) return;
+    var mid = view.getBoundingClientRect().left + view.clientWidth / 2;
+    var best = 0;
+    var bestDist = Infinity;
+    for (var i = 0; i < slides.length; i++) {
+      var rect = slides[i].getBoundingClientRect();
+      var dist = Math.abs(rect.left + rect.width / 2 - mid);
+      if (dist < bestDist) { bestDist = dist; best = i; }
+    }
+    if (best !== index) { index = best; paint(); }
+  }
+  document.getElementById("friends-prev").addEventListener("click", function () { go(index - 1, true); });
+  document.getElementById("friends-next").addEventListener("click", function () { go(index + 1, true); });
+  Array.prototype.forEach.call(pills, function (btn) {
+    btn.addEventListener("click", function () {
+      go(parseInt(btn.getAttribute("data-friends-jump"), 10) || 0, true);
+    });
   });
   view.addEventListener("scroll", syncFromScroll, { passive: true });
   view.addEventListener("keydown", function (e) {
