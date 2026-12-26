@@ -6,7 +6,7 @@
 .ky-follow,.ky-swipe-follow{margin-top:12px;font-weight:bold;line-height:1.35}
 .ky-sample-card .ky-follow{color:var(--ky,#EA580C);padding-top:8px}
 .ky-cat{font-size:.82rem;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;color:var(--ky,#EA580C)}
-.ky-num{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:99px;background:var(--ky,#EA580C);color:#fff;font-weight:bold;font-size:.85rem}
+.ky-num{display:inline-block;align-self:flex-start;width:fit-content;margin-top:6px;padding:3px 10px;border-radius:99px;background:var(--ky,#EA580C);color:#fff;font-weight:bold;font-size:.85rem}
 .ky-deck{margin:28px 0}
 .ky-deck-kicker{margin:0 0 8px;text-align:center;letter-spacing:.06em;text-transform:uppercase;font-weight:bold;color:#9D174D}
 .ky-deck-lead,.ky-deck-status,.ky-later-note{text-align:center;color:#5B5558}

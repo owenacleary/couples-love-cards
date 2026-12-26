@@ -185,16 +185,18 @@
     return next;
   }
 
+  function sampleCardForCategory(catId) {
+    for (var i = 0; i < CARDS.length; i++) {
+      if (CARDS[i].cat === catId && CARDS[i].n === 1) return CARDS[i];
+    }
+    return null;
+  }
+
   function sampleCards() {
     var samples = [];
     CATEGORIES.forEach(function (cat) {
-      var count = 0;
-      CARDS.forEach(function (card) {
-        if (card.cat === cat.id && count < 3) {
-          samples.push(card);
-          count++;
-        }
-      });
+      var card = sampleCardForCategory(cat.id);
+      if (card) samples.push(card);
     });
     return samples;
   }
@@ -219,6 +221,7 @@
     defaultOrder: defaultOrder,
     shuffle: shuffle,
     sampleCards: sampleCards,
+    sampleCardForCategory: sampleCardForCategory,
     findCollisions: findCollisions
   };
 })(typeof window !== "undefined" ? window : global);

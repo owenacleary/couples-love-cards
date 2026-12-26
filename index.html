@@ -22,6 +22,8 @@
 <meta name="twitter:title" content="Couples Love Cards | Personalised printable card decks">
 <meta name="twitter:description" content="Couples love cards made from your story, not a generic deck. Personalised printable card decks that you can also review on your phone as a card deck. Made just for the two of you.">
 <meta name="twitter:image" content="https://www.coupleslovecards.com.au/og-image.png">
+<link rel="stylesheet" href="/category-preview.css">
+<link rel="stylesheet" href="/deck-card.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -72,7 +74,7 @@
           "name": "How much do Couples Love Cards cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "All prices are in Australian dollars, with no bundle discounts. Your deck is $40 AUD and includes over 60 personalised cards, including 15 Role Play cards and over 24 Spicy Thoughts bonus cards. Double the love is $60 AUD and includes over 120 personalised cards, including 30 Role Play cards and an extra 24 Spicy Thoughts bonus cards. Double up for only an extra $20. Soulmate Pack (24 cards) and Let's Dig Deeper Pack (32 cards) are $15 AUD each — buy on its own or add to any order. Sexy Card Deck (18+) is $15 AUD a pack — buy on its own or add to any order. Know Yourself is $15 AUD — buy on its own or add to any order. Friends Conversation Cards is a standalone sister deck you can buy on its own."
+            "text": "All prices are in Australian dollars, with no bundle discounts. Your deck is $40 AUD and includes over 60 personalised cards, including 15 Role Play cards and over 24 Spicy Thoughts bonus cards. Double the love is $60 AUD and includes over 120 personalised cards, including 30 Role Play cards and an extra 24 Spicy Thoughts bonus cards. Double up for only an extra $20. Soulmate Pack (24 cards) and Let's Dig Deeper Pack (32 cards) are $15 AUD each — buy on its own or add to any order. Sexy Card Deck (18+) is $15 AUD a pack — buy on its own or add to any order. Know Yourself is $15 AUD — buy on its own or add to any order. Friends Conversation Cards is a $15 AUD standalone sister deck you can buy on its own."
           }
         },
         {
@@ -179,9 +181,10 @@
   .addon-card.know{--addon:var(--orange)}
   .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
   .checkout-empty{margin:8px 0 0;color:var(--muted)}
-  .addon-packs{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0 8px}
-  .addon-card{display:flex;align-items:flex-start;gap:12px;width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-  .addon-card[aria-pressed="true"]{border-color:var(--addon,var(--plum));box-shadow:0 8px 22px rgba(31,27,29,.08)}
+  .addon-packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:16px 0 8px;align-items:stretch}
+  .addon-card{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:0;width:100%;padding:26px 22px;border:2px solid var(--line);border-radius:22px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer;height:100%}
+  .addon-card[aria-pressed="true"]{border-color:var(--deck,var(--addon,var(--plum)));box-shadow:0 8px 22px rgba(31,27,29,.08)}
+  .deck-card .btn,.deck-card .deck-cta{font-size:1rem;padding:12px 18px;box-shadow:none}
   .addon-card.soulmate{--addon:var(--plum)}
   .addon-card.dig{--addon:var(--purple)}
   .addon-check{flex:0 0 auto;width:22px;height:22px;margin-top:3px;border:2px solid var(--line);border-radius:6px;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:.85rem;font-weight:bold}
@@ -624,23 +627,62 @@
   </div>
   <div class="addon-callout">
     <p class="addon-callout-title">$15 packs — buy on their own or add to any order</p>
-    <div class="addon-callout-row">
-      <a class="addon-callout-item" href="#checkout" data-standalone-pack="soulmate" style="--addon:#9D174D">
-        <span class="addon-callout-head"><strong>Soulmate Pack</strong><span class="addon-badge soulmate">$15</span></span>
-        <span class="copy">24 personalised soulmate cards. $15 each — buy on its own or add to any order.</span>
-      </a>
-      <a class="addon-callout-item" href="#checkout" data-standalone-pack="dig" style="--addon:#7C3AED">
-        <span class="addon-callout-head"><strong>Let's Dig Deeper Pack</strong><span class="addon-badge dig">$15</span></span>
-        <span class="copy">32 deep conversation cards. $15 each — buy on its own or add to any order.</span>
-      </a>
-      <a class="addon-callout-item" href="#checkout" data-standalone-pack="sexy" style="--addon:#9D174D">
-        <span class="addon-callout-head"><strong>Sexy Card Deck (18+)</strong><span class="addon-badge sexy">$15</span></span>
-        <span class="copy">Adult card pack. $15 AUD a pack — buy on its own or add to any order.</span>
-      </a>
-      <a class="addon-callout-item" href="#checkout" data-standalone-pack="know" style="--addon:#EA580C">
-        <span class="addon-callout-head"><strong>Know Yourself</strong><span class="addon-badge know">$15</span></span>
-        <span class="copy">60 self-reflection cards. $15 AUD — buy on its own or add to any order. Printables &amp; swipeable mobile card deck app.</span>
-      </a>
+    <div class="deck-grid">
+      <article class="deck-card" style="--deck:#9D174D">
+        <div class="deck-card-body">
+          <p class="deck-kicker">Standalone pack</p>
+          <h3>Soulmate Pack</h3>
+          <p class="deck-summary">24 personalised soulmate cards. Buy on its own or add to any order.</p>
+        </div>
+        <div class="deck-card-foot">
+          <p class="deck-price">$15 AUD</p>
+          <a class="btn" href="#checkout" data-standalone-pack="soulmate">Buy on its own</a>
+        </div>
+      </article>
+      <article class="deck-card" style="--deck:#7C3AED">
+        <div class="deck-card-body">
+          <p class="deck-kicker">Standalone pack</p>
+          <h3>Let's Dig Deeper Pack</h3>
+          <p class="deck-summary">32 deep conversation cards. Buy on its own or add to any order.</p>
+        </div>
+        <div class="deck-card-foot">
+          <p class="deck-price">$15 AUD</p>
+          <a class="btn" href="#checkout" data-standalone-pack="dig">Buy on its own</a>
+        </div>
+      </article>
+      <article class="deck-card" style="--deck:#9D174D">
+        <div class="deck-card-body">
+          <p class="deck-kicker">Standalone pack</p>
+          <h3>Sexy Card Deck (18+)</h3>
+          <p class="deck-summary">Adult card pack. Buy on its own or add to any order.</p>
+        </div>
+        <div class="deck-card-foot">
+          <p class="deck-price">$15 AUD</p>
+          <a class="btn" href="#checkout" data-standalone-pack="sexy">Buy on its own</a>
+        </div>
+      </article>
+      <article class="deck-card" style="--deck:#EA580C">
+        <div class="deck-card-body">
+          <p class="deck-kicker">Standalone pack</p>
+          <h3>Know Yourself</h3>
+          <p class="deck-summary">60 self-reflection cards. Buy on its own or add to any order.</p>
+        </div>
+        <div class="deck-card-foot">
+          <p class="deck-price">$15 AUD</p>
+          <a class="btn" href="#checkout" data-standalone-pack="know">Buy on its own</a>
+        </div>
+      </article>
+      <article class="deck-card" style="--deck:#0284C7">
+        <div class="deck-card-body">
+          <p class="deck-kicker">Standalone pack</p>
+          <h3>Friends Conversation Cards</h3>
+          <p class="deck-summary">Sister deck for friends. Buy it on its own as a standalone purchase.</p>
+        </div>
+        <div class="deck-card-foot">
+          <p class="deck-price">$15 AUD</p>
+          <a class="btn" href="https://friendsconversationcards.com" target="_blank" rel="noopener noreferrer">Buy on its own</a>
+        </div>
+      </article>
     </div>
   </div>
 </div></section>
@@ -679,7 +721,7 @@
       </article>
       <article class="card faq-item">
         <h3>How much do Couples Love Cards cost?</h3>
-        <p>All prices are in Australian dollars, with no bundle discounts. Your deck is $40 AUD and includes over 60 personalised cards, including 15 Role Play cards and over 24 Spicy Thoughts bonus cards. Double the love is $60 AUD and includes over 120 personalised cards, including 30 Role Play cards and an extra 24 Spicy Thoughts bonus cards. Double up for only an extra $20. Soulmate Pack (24 cards) and Let's Dig Deeper Pack (32 cards) are $15 AUD each — buy on its own or add to any order. Sexy Card Deck (18+) is $15 AUD a pack — buy on its own or add to any order. Know Yourself is $15 AUD — buy on its own or add to any order. Friends Conversation Cards is a standalone sister deck you can buy on its own.</p>
+        <p>All prices are in Australian dollars, with no bundle discounts. Your deck is $40 AUD and includes over 60 personalised cards, including 15 Role Play cards and over 24 Spicy Thoughts bonus cards. Double the love is $60 AUD and includes over 120 personalised cards, including 30 Role Play cards and an extra 24 Spicy Thoughts bonus cards. Double up for only an extra $20. Soulmate Pack (24 cards) and Let's Dig Deeper Pack (32 cards) are $15 AUD each — buy on its own or add to any order. Sexy Card Deck (18+) is $15 AUD a pack — buy on its own or add to any order. Know Yourself is $15 AUD — buy on its own or add to any order. Friends Conversation Cards is a $15 AUD standalone sister deck you can buy on its own.</p>
       </article>
       <article class="card faq-item">
         <h3>How do I print the cards, and can I review them on my phone?</h3>
@@ -737,33 +779,49 @@
         </div>
         <p id="checkout-tier-selected" class="tier-selected">Your deck ($40) is selected. Over 60 personalised cards.</p>
         <p class="hint">Tap a selected $40 or $60 deck again to leave it off and buy a $15 pack on its own.</p>
-        <div class="addon-packs" aria-label="$15 packs">
-          <button type="button" class="addon-card soulmate" data-action="addon" data-addon="soulmate" aria-pressed="false">
-            <span class="addon-check" aria-hidden="true"></span>
-            <span class="addon-copy">
-              <span class="addon-head"><strong>Soulmate Pack</strong><span class="addon-badge soulmate">$15</span></span>
-              <p>24 personalised soulmate cards — 3 printable A4 sheets plus a Soulmate section you can also review on your phone as a card deck. $15 each — buy on its own or add to any order.</p>
+        <div class="addon-packs deck-grid" aria-label="$15 packs">
+          <button type="button" class="addon-card deck-card soulmate" data-action="addon" data-addon="soulmate" aria-pressed="false" style="--deck:#9D174D">
+            <span class="deck-card-body">
+              <span class="deck-kicker">Standalone pack</span>
+              <span class="deck-title">Soulmate Pack</span>
+              <span class="deck-summary">24 personalised soulmate cards. Buy on its own or add to any order.</span>
+            </span>
+            <span class="deck-card-foot">
+              <span class="deck-price">$15 AUD</span>
+              <span class="deck-cta">Select pack</span>
             </span>
           </button>
-          <button type="button" class="addon-card dig" data-action="addon" data-addon="dig" aria-pressed="false">
-            <span class="addon-check" aria-hidden="true"></span>
-            <span class="addon-copy">
-              <span class="addon-head"><strong>Let's Dig Deeper Pack</strong><span class="addon-badge dig">$15</span></span>
-              <p>32 short, punchy one-question deep conversation cards across Past, About You, Emotion, Life, Love, Us &amp; Future — 4 printable A4 sheets plus a Let's Dig Deeper section you can also review on your phone as a card deck. $15 each — buy on its own or add to any order.</p>
+          <button type="button" class="addon-card deck-card dig" data-action="addon" data-addon="dig" aria-pressed="false" style="--deck:#7C3AED">
+            <span class="deck-card-body">
+              <span class="deck-kicker">Standalone pack</span>
+              <span class="deck-title">Let's Dig Deeper Pack</span>
+              <span class="deck-summary">32 deep conversation cards. Buy on its own or add to any order.</span>
+            </span>
+            <span class="deck-card-foot">
+              <span class="deck-price">$15 AUD</span>
+              <span class="deck-cta">Select pack</span>
             </span>
           </button>
-          <button type="button" class="addon-card sexy" data-action="addon" data-addon="sexy" aria-pressed="false">
-            <span class="addon-check" aria-hidden="true"></span>
-            <span class="addon-copy">
-              <span class="addon-head"><strong>Sexy Card Deck (18+)</strong><span class="addon-badge sexy">$15</span></span>
-              <p>Adult card pack for ages 18+. $15 AUD a pack — buy on its own or add to any order. Public wording stays milder until you opt in on the Sexy Card Deck page.</p>
+          <button type="button" class="addon-card deck-card sexy" data-action="addon" data-addon="sexy" aria-pressed="false" style="--deck:#9D174D">
+            <span class="deck-card-body">
+              <span class="deck-kicker">Standalone pack</span>
+              <span class="deck-title">Sexy Card Deck (18+)</span>
+              <span class="deck-summary">Adult card pack. Buy on its own or add to any order.</span>
+            </span>
+            <span class="deck-card-foot">
+              <span class="deck-price">$15 AUD</span>
+              <span class="deck-cta">Select pack</span>
             </span>
           </button>
-          <button type="button" class="addon-card know" data-action="addon" data-addon="know" aria-pressed="false">
-            <span class="addon-check" aria-hidden="true"></span>
-            <span class="addon-copy">
-              <span class="addon-head"><strong>Know Yourself</strong><span class="addon-badge know">$15</span></span>
-              <p>60 self-reflection and inner-clarity conversation cards for solo use, as a couple, or with friends. $15 AUD — buy on its own or add to any order. Printables &amp; swipeable mobile card deck app. Personalised printable card decks that you can also review on your phone as a card deck.</p>
+          <button type="button" class="addon-card deck-card know" data-action="addon" data-addon="know" aria-pressed="false" style="--deck:#EA580C">
+            <span class="deck-card-body">
+              <span class="deck-kicker">Standalone pack</span>
+              <span class="deck-title">Know Yourself</span>
+              <span class="deck-summary">60 self-reflection cards. Buy on its own or add to any order.</span>
+            </span>
+            <span class="deck-card-foot">
+              <span class="deck-price">$15 AUD</span>
+              <span class="deck-cta">Select pack</span>
             </span>
           </button>
         </div>
@@ -1053,70 +1111,20 @@
   <div class="wrap">
     <p class="friends-kicker">Sister deck</p>
     <h2 id="friends-conversation-title">Friends Conversation Cards</h2>
-    <p class="lead">Friends Conversation Cards is a standalone sister deck you can buy on its own. Use it for good laughs, drinks nights, catching up, and going deeper with friends. Pull a card, pass it around the group, and let the conversation do the rest.</p>
-    <div class="friends-occasions" aria-label="When to use Friends Conversation Cards">
-      <span>Good laughs</span>
-      <span>Drinks nights</span>
-      <span>Catching up</span>
-      <span>Going deeper</span>
-    </div>
-    <div class="showcase-pills" role="tablist" aria-label="Friends Conversation Card examples">
-      <button type="button" role="tab" id="friends-tab-laughs" data-pill="laughs" data-friends-jump="0" aria-selected="true" aria-controls="friends-slide-0">Good laughs</button>
-      <button type="button" role="tab" id="friends-tab-drinks" data-pill="drinks" data-friends-jump="2" aria-selected="false" aria-controls="friends-slide-2">Drinks</button>
-      <button type="button" role="tab" id="friends-tab-catch" data-pill="catch" data-friends-jump="3" aria-selected="false" aria-controls="friends-slide-3">Catching up</button>
-      <button type="button" role="tab" id="friends-tab-deeper" data-pill="deeper" data-friends-jump="4" aria-selected="false" aria-controls="friends-slide-4">Going deeper</button>
-    </div>
-    <div class="showcase-frame">
-      <button type="button" class="showcase-nav showcase-nav-prev" id="friends-prev" aria-label="Previous Friends Conversation Card">&#8249;</button>
-      <div class="showcase-view" id="friends-view" tabindex="0" aria-roledescription="carousel" aria-label="Sample Friends Conversation Cards">
-        <div class="showcase-track" id="friends-track">
-          <div class="showcase-slide is-on" id="friends-slide-0" role="tabpanel" aria-labelledby="friends-tab-laughs">
-            <article class="pcard" data-kind="regular" data-friends="laughs" style="--c1:#EA580C;--c2:#EA580C;background:#FFFFFF">
-              <div class="ptop"><span class="pmark" aria-hidden="true">&#10022;</span><span class="pcat">Good laughs</span><span class="pnum">#1</span></div>
-              <h3 class="pttl">The Inside Joke</h3>
-              <p class="pbody">What is the story this group still laughs about, and who tells it best?</p>
-            </article>
-          </div>
-          <div class="showcase-slide" id="friends-slide-1" role="tabpanel" aria-labelledby="friends-tab-laughs">
-            <article class="pcard" data-kind="regular" data-friends="laughs" style="--c1:#E83E8C;--c2:#E83E8C;background:#FFFFFF">
-              <div class="ptop"><span class="pmark" aria-hidden="true">&#10022;</span><span class="pcat">Good laughs</span><span class="pnum">#2</span></div>
-              <h3 class="pttl">Worst Impression</h3>
-              <p class="pbody">If you had to do an impression of someone in this group right now, who would it be, and what would you say?</p>
-            </article>
-          </div>
-          <div class="showcase-slide" id="friends-slide-2" role="tabpanel" aria-labelledby="friends-tab-drinks">
-            <article class="pcard" data-kind="regular" data-friends="drinks" style="--c1:#0284C7;--c2:#0284C7;background:#FFFFFF">
-              <div class="ptop"><span class="pmark" aria-hidden="true">&#10022;</span><span class="pcat">Drinks</span><span class="pnum">#3</span></div>
-              <h3 class="pttl">First Round</h3>
-              <p class="pbody">What drink tastes like a good night with friends, and where were you the last time you had it?</p>
-            </article>
-          </div>
-          <div class="showcase-slide" id="friends-slide-3" role="tabpanel" aria-labelledby="friends-tab-catch">
-            <article class="pcard" data-kind="regular" data-friends="catch" style="--c1:#16A34A;--c2:#16A34A;background:#FFFFFF">
-              <div class="ptop"><span class="pmark" aria-hidden="true">&#10022;</span><span class="pcat">Catching up</span><span class="pnum">#4</span></div>
-              <h3 class="pttl">Since Last Time</h3>
-              <p class="pbody">What is something that happened since we last caught up that you have not told this group yet?</p>
-            </article>
-          </div>
-          <div class="showcase-slide" id="friends-slide-4" role="tabpanel" aria-labelledby="friends-tab-deeper">
-            <article class="pcard" data-kind="regular" data-friends="deeper" style="--c1:#7C3AED;--c2:#7C3AED;background:#FFFFFF">
-              <div class="ptop"><span class="pmark" aria-hidden="true">&#10022;</span><span class="pcat">Going deeper</span><span class="pnum">#5</span></div>
-              <h3 class="pttl">The Unasked Question</h3>
-              <p class="pbody">What is a question you wish a friend would ask you, and how would you start to answer it?</p>
-            </article>
-          </div>
-          <div class="showcase-slide" id="friends-slide-5" role="tabpanel" aria-labelledby="friends-tab-deeper">
-            <article class="pcard" data-kind="regular" data-friends="deeper" style="--c1:#D61F26;--c2:#D61F26;background:#FFFFFF">
-              <div class="ptop"><span class="pmark" aria-hidden="true">&#10022;</span><span class="pcat">Going deeper</span><span class="pnum">#6</span></div>
-              <h3 class="pttl">Said Out Loud</h3>
-              <p class="pbody">What is something you are proud of lately that you rarely say out loud?</p>
-            </article>
-          </div>
-        </div>
+    <p class="lead">Friends Conversation Cards is a $15 AUD standalone sister deck you can buy on its own. Use it for good laughs, drinks nights, catching up, and going deeper with friends. Pull a card, pass it around the group, and let the conversation do the rest.</p>
+    <div class="deck-card deck-card-single" style="--deck:#0284C7;margin-bottom:28px">
+      <div class="deck-card-body">
+        <p class="deck-kicker">Standalone pack</p>
+        <h3>Friends Conversation Cards</h3>
+        <p class="deck-summary">Sister deck for friends. Buy it on its own as a standalone purchase.</p>
       </div>
-      <button type="button" class="showcase-nav showcase-nav-next" id="friends-next" aria-label="Next Friends Conversation Card">&#8250;</button>
+      <div class="deck-card-foot">
+        <p class="deck-price">$15 AUD</p>
+        <a class="btn" href="https://friendsconversationcards.com" target="_blank" rel="noopener noreferrer">Buy on its own</a>
+      </div>
     </div>
-    <p id="friends-status" class="showcase-status" aria-live="polite">Good laughs &middot; 1 of 6</p>
+    <p class="lead">Choose 2 categories to preview. Each chosen category reveals 1 sample card.</p>
+    <div id="friends-sample-preview"></div>
     <div class="friends-cta">
       <a class="btn" href="https://friendsconversationcards.com" target="_blank" rel="noopener noreferrer">Buy Friends Conversation Cards on its own</a>
     </div>
@@ -1148,6 +1156,7 @@
 </footer>
 <script src="/know-yourself-cards.js"></script>
 <script src="/know-yourself-deck.js"></script>
+<script src="/category-preview.js"></script>
 <script>
 (function () {
   var LABELS = ["Names & Tier", "Your Story", "Love Languages", "Role Play", "Spicy Thoughts", "Preview & Print"];
@@ -1785,6 +1794,8 @@
       var key = btn.getAttribute("data-addon");
       var on = key === "dig" ? state.includeDigDeeperPack === true : key === "sexy" ? state.includeSexyPack === true : key === "know" ? state.includeKnowYourselfPack === true : state.includeSoulmatePack === true;
       btn.setAttribute("aria-pressed", on ? "true" : "false");
+      var cta = btn.querySelector(".deck-cta");
+      if (cta) cta.textContent = on ? "Selected" : "Select pack";
     });
     var totalNum = orderTotal();
     var total = "$" + totalNum;
@@ -4342,68 +4353,35 @@
 </script>
 <script>
 (function () {
-  var track = document.getElementById("friends-track");
-  var view = document.getElementById("friends-view");
-  if (!track || !view) return;
-  var slides = track.querySelectorAll(".showcase-slide");
-  var pills = document.querySelectorAll("#friends-conversation .showcase-pills button");
-  var labels = ["Good laughs", "Good laughs", "Drinks", "Catching up", "Going deeper", "Going deeper"];
-  var pillFor = ["laughs", "laughs", "drinks", "catch", "deeper", "deeper"];
-  var index = 0;
-  var holdUntil = 0;
-
-  function paint() {
-    var currentPill = pillFor[index];
-    Array.prototype.forEach.call(pills, function (btn) {
-      var on = btn.getAttribute("data-pill") === currentPill;
-      btn.setAttribute("aria-selected", on ? "true" : "false");
-      btn.tabIndex = on ? 0 : -1;
-    });
-    Array.prototype.forEach.call(slides, function (slide, i) {
-      slide.classList.toggle("is-on", i === index);
-    });
-    var status = document.getElementById("friends-status");
-    if (status) status.textContent = labels[index] + " \u00b7 " + (index + 1) + " of " + slides.length;
-  }
-  function go(i, smooth) {
-    var n = slides.length;
-    if (!n) return;
-    index = ((i % n) + n) % n;
-    paint();
-    var slide = slides[index];
-    var left = slide.getBoundingClientRect().left - view.getBoundingClientRect().left + view.scrollLeft;
-    left = left - (view.clientWidth - slide.clientWidth) / 2;
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    holdUntil = Date.now() + (smooth && !reduce ? 700 : 80);
-    view.scrollTo({ left: Math.max(0, left), behavior: smooth && !reduce ? "smooth" : "auto" });
-  }
-  function syncFromScroll() {
-    if (Date.now() < holdUntil) return;
-    var mid = view.getBoundingClientRect().left + view.clientWidth / 2;
-    var best = 0;
-    var bestDist = Infinity;
-    for (var i = 0; i < slides.length; i++) {
-      var rect = slides[i].getBoundingClientRect();
-      var dist = Math.abs(rect.left + rect.width / 2 - mid);
-      if (dist < bestDist) { bestDist = dist; best = i; }
+  var root = document.getElementById("friends-sample-preview");
+  if (!root || !window.CategoryPreview) return;
+  var samples = {
+    laughs: { colour: "#EA580C", cat: "Good laughs", n: 1, title: "The Inside Joke", body: "What is the story this group still laughs about, and who tells it best?" },
+    drinks: { colour: "#0284C7", cat: "Drinks", n: 3, title: "First Round", body: "What drink tastes like a good night with friends, and where were you the last time you had it?" },
+    catch: { colour: "#16A34A", cat: "Catching up", n: 4, title: "Since Last Time", body: "What is something that happened since we last caught up that you have not told this group yet?" },
+    deeper: { colour: "#7C3AED", cat: "Going deeper", n: 5, title: "The Unasked Question", body: "What is a question you wish a friend would ask you, and how would you start to answer it?" }
+  };
+  window.CategoryPreview.mount({
+    root: root,
+    storageKey: "clc_preview_friends",
+    categories: [
+      { id: "laughs", name: "Good laughs", colour: "#EA580C" },
+      { id: "drinks", name: "Drinks", colour: "#0284C7" },
+      { id: "catch", name: "Catching up", colour: "#16A34A" },
+      { id: "deeper", name: "Going deeper", colour: "#7C3AED" }
+    ],
+    unlockHref: "https://friendsconversationcards.com",
+    unlockExternal: true,
+    renderCard: function (cat) {
+      var card = samples[cat.id];
+      if (!card) return "";
+      return '<article class="pcard" style="--c1:' + card.colour + ';--c2:' + card.colour + ';background:#FFFFFF">' +
+        '<div class="ptop"><span class="pmark" aria-hidden="true">&#10022;</span><span class="pcat">' + card.cat + '</span><span class="pnum">#' + card.n + '</span></div>' +
+        '<h3 class="pttl">' + card.title + '</h3>' +
+        '<p class="pbody">' + card.body + '</p>' +
+        '</article>';
     }
-    if (best !== index) { index = best; paint(); }
-  }
-  document.getElementById("friends-prev").addEventListener("click", function () { go(index - 1, true); });
-  document.getElementById("friends-next").addEventListener("click", function () { go(index + 1, true); });
-  Array.prototype.forEach.call(pills, function (btn) {
-    btn.addEventListener("click", function () {
-      go(parseInt(btn.getAttribute("data-friends-jump"), 10) || 0, true);
-    });
   });
-  view.addEventListener("scroll", syncFromScroll, { passive: true });
-  view.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowRight") { e.preventDefault(); go(index + 1, true); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); go(index - 1, true); }
-  });
-  window.addEventListener("resize", function () { go(index, false); });
-  paint();
-  go(0, false);
 })();
 </script>
 </body>

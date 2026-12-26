@@ -23,6 +23,8 @@
 <meta name="twitter:description" content="Know Yourself is a $15 AUD standalone conversation card deck for self-reflection and inner clarity. Buy on its own or add to any order.">
 <meta name="twitter:image" content="https://www.coupleslovecards.com.au/og-image.png">
 <link rel="stylesheet" href="/know-yourself.css">
+<link rel="stylesheet" href="/category-preview.css">
+<link rel="stylesheet" href="/deck-card.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -176,13 +178,15 @@
     <div class="wrap">
       <h2 id="price-title">Simple AUD pricing</h2>
       <p class="lead">One deck. One price. Use it on its own, combine it with any other $15 pack, or add it to a $40 or $60 order.</p>
-      <div class="price-card">
-        <p class="amt">$15 AUD</p>
-        <p><strong>Know Yourself</strong></p>
-        <p>60 original cards across five categories. $15 AUD — buy on its own or add to any order. No bundle discount.</p>
-        <div class="cta-row" style="margin-top:18px">
+      <div class="deck-card deck-card-single" style="--deck:#EA580C">
+        <div class="deck-card-body">
+          <p class="deck-kicker">Standalone pack</p>
+          <h3>Know Yourself</h3>
+          <p class="deck-summary">60 original self-reflection cards. Buy on its own or add to any order.</p>
+        </div>
+        <div class="deck-card-foot">
+          <p class="deck-price">$15 AUD</p>
           <a class="btn" href="/?select=know#checkout">Buy on its own</a>
-          <a class="btn ghost" href="/#checkout">Add to any order</a>
         </div>
       </div>
     </div>
@@ -191,7 +195,7 @@
   <section class="alt" aria-labelledby="cats-title">
     <div class="wrap">
       <h2 id="cats-title">Five vivid categories</h2>
-      <p class="lead">Each category has 12 original cards. The public preview shows 3 sample cards from each category.</p>
+      <p class="lead">Each category has 12 original cards. Choose 2 categories to preview, with 1 sample card from each chosen category.</p>
       <div class="ky-cat-grid">
         <article class="card"><h3 style="color:#EA580C">Challenges &amp; Resilience</h3><p>How you handle pressure, setbacks, and change.</p></article>
         <article class="card"><h3 style="color:#0284C7">Values &amp; Priorities</h3><p>What actually drives your decisions.</p></article>
@@ -205,8 +209,8 @@
   <section id="samples" aria-labelledby="samples-title">
     <div class="wrap">
       <h2 id="samples-title">Sample cards</h2>
-      <p class="lead">Fifteen public samples, three from each category. The full 60-card deck unlocks after purchase, with printables and a swipeable mobile card deck app.</p>
-      <div class="ky-sample-grid" id="ky-sample-grid"></div>
+      <p class="lead">Choose 2 categories to preview. Each chosen category reveals 1 sample card. The full 60-card deck unlocks after purchase, with printables and a swipeable mobile card deck app.</p>
+      <div id="ky-sample-preview"></div>
     </div>
   </section>
 
@@ -250,22 +254,33 @@
   </div>
 </footer>
 <script src="/know-yourself-cards.js"></script>
+<script src="/category-preview.js"></script>
 <script>
 (function () {
-  var grid = document.getElementById("ky-sample-grid");
-  if (!grid || !window.KnowYourselfCards) return;
-  var html = "";
-  window.KnowYourselfCards.sampleCards().forEach(function (card) {
-    var cat = window.KnowYourselfCards.categoryById(card.cat);
-    html += '<article class="ky-sample-card" style="--ky:' + cat.colour + ';background:#FFFFFF">';
-    html += '<p class="ky-cat">' + cat.name + '</p>';
-    html += '<p class="ky-num">#' + card.n + '</p>';
-    html += '<h3>' + card.title + '</h3>';
-    html += '<p>' + card.prompt + '</p>';
-    html += '<p class="ky-follow">' + card.followUp + '</p>';
-    html += '</article>';
+  var root = document.getElementById("ky-sample-preview");
+  if (!root || !window.KnowYourselfCards || !window.CategoryPreview) return;
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  window.CategoryPreview.mount({
+    root: root,
+    storageKey: "clc_preview_know_yourself",
+    categories: window.KnowYourselfCards.CATEGORIES,
+    unlockHref: "/?select=know#checkout",
+    renderCard: function (cat) {
+      var card = window.KnowYourselfCards.sampleCardForCategory(cat.id);
+      if (!card) return "";
+      return '<article class="ky-sample-card" style="--ky:' + cat.colour + ';background:#FFFFFF">' +
+        '<p class="ky-cat">' + esc(cat.name) + '</p>' +
+        '<p class="ky-num">#' + card.n + '</p>' +
+        '<h3>' + esc(card.title) + '</h3>' +
+        '<p>' + esc(card.prompt) + '</p>' +
+        '<p class="ky-follow">' + esc(card.followUp) + '</p>' +
+        '</article>';
+    }
   });
-  grid.innerHTML = html;
 })();
 </script>
 </body>
