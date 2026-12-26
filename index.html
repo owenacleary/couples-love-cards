@@ -192,6 +192,7 @@
   .checkout-summary{margin:14px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff}
   .checkout-summary h4{margin:0 0 8px;color:var(--ink);font-size:1.05rem}
   .checkout-summary-row{display:flex;justify-content:space-between;gap:12px;margin:0 0 6px}
+  .checkout-summary-row[hidden],.checkout-empty[hidden],#builder-deck-title[hidden],#builder-deck-picks[hidden],#tier-selected[hidden]{display:none !important}
   .checkout-summary-row.total{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-weight:bold}
   .secure-addon{margin:10px 0 0;padding:12px 14px;background:#fff;border:1px solid #e6ebf1;border-radius:12px;color:#0a2540;font-weight:600;font-size:.95rem}
   .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
@@ -871,8 +872,8 @@
     </nav>
 
     <div class="qstep panel" data-panel="0">
-      <h3 tabindex="-1">Names &amp; Tier</h3>
-      <p class="hint">First names are enough. Regular cards use both full first names. Spicy Thoughts cards use initials only.</p>
+      <h3 tabindex="-1" id="names-step-title">Names &amp; Tier</h3>
+      <p class="hint" id="names-step-hint">First names are enough. Regular cards use both full first names. Spicy Thoughts cards use initials only.</p>
       <div class="field">
         <label for="f-email">Your email (for saving your progress and follow-up)</label>
         <div class="email-save">
@@ -919,8 +920,8 @@
           <input id="f-bdayPartner" type="date" data-field="bdayPartner">
         </div>
       </div>
-      <h4 class="group-title">Choose your deck</h4>
-      <div class="two-col">
+      <h4 class="group-title" id="builder-deck-title">Choose your deck</h4>
+      <div class="two-col" id="builder-deck-picks">
         <button type="button" class="price tier-pick best" data-action="tier" data-tier-pick="40" aria-pressed="true">
           <span class="amt">$40</span>
           <span class="tag">Your deck</span>
@@ -1728,6 +1729,16 @@
       if (selected) selected.textContent = line;
     });
     paintAddons();
+    paintBuilderDeckPicker();
+  }
+  function paintBuilderDeckPicker() {
+    var hide = state.unlocked === true && !hasCouplesDeck();
+    var title = document.getElementById("builder-deck-title");
+    var picks = document.getElementById("builder-deck-picks");
+    var selected = document.getElementById("tier-selected");
+    if (title) title.hidden = hide;
+    if (picks) picks.hidden = hide;
+    if (selected) selected.hidden = hide;
   }
   function orderTotal() {
     var total = 0;
@@ -1806,16 +1817,28 @@
     for (n = 0; n <= 5; n++) if (stepAllowed(n)) allowed.push(n);
     var pos = allowed.indexOf(state.step);
     var status = document.getElementById("step-status");
-    if (status) status.textContent = "Step " + (pos + 1) + " of " + allowed.length + " \u00b7 " + LABELS[state.step];
+    var labels = LABELS.slice();
+    if (!hasCouplesDeck()) labels[0] = "Names";
+    if (status) status.textContent = "Step " + (pos + 1) + " of " + allowed.length + " \u00b7 " + labels[state.step];
     document.querySelectorAll('[data-action="goto"]').forEach(function (btn) {
       var step = Number(btn.getAttribute("data-step"));
       var visible = stepAllowed(step);
+      var visibleIndex = allowed.indexOf(step);
       btn.hidden = !visible;
+      if (visible) btn.textContent = (visibleIndex + 1) + ". " + labels[step];
       var on = visible && step === state.step;
       btn.classList.toggle("on", on);
       if (on) btn.setAttribute("aria-current", "step");
       else btn.removeAttribute("aria-current");
     });
+    var namesTitle = document.getElementById("names-step-title");
+    var namesHint = document.getElementById("names-step-hint");
+    if (namesTitle) namesTitle.textContent = hasCouplesDeck() ? "Names & Tier" : "Names";
+    if (namesHint) {
+      namesHint.textContent = hasCouplesDeck()
+        ? "First names are enough. Regular cards use both full first names. Spicy Thoughts cards use initials only."
+        : "First names are enough. Cards use both first names.";
+    }
   }
   function paintUnlock() {
     var on = state.unlocked === true;
@@ -3642,6 +3665,7 @@
     else if (action === "back") { showStep(nextAllowedStep(state.step, -1), true); }
     else if (action === "goto") showStep(Number(el.getAttribute("data-step")), true);
     else if (action === "tier") {
+      if (state.unlocked === true && !hasCouplesDeck()) return;
       var pick = el.getAttribute("data-tier-pick") === "60" ? "60" : "40";
       if (state.unlocked !== true && state.tier === pick && hasAnyPack()) state.tier = "";
       else state.tier = pick;
