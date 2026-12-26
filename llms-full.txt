@@ -1,0 +1,60 @@
+# Couples Love Cards — full facts
+
+> Couples Love Cards is an Australian-owned service operated by Development and Growth Pty Ltd (ABN 75 134 879 315). It sells personalised printable card decks priced in AUD. The official site is https://www.coupleslovecards.com.au/.
+
+## Locked public copy
+
+- Hero headline: Couples love cards made from your story, not a generic deck.
+- Tagline: Personalised printable card decks that you can also review on your phone as a card deck.
+
+## What Couples Love Cards is
+
+Couples Love Cards makes personalised printable card decks from a couple's own answers, not from a generic deck. Each couple answers questions about their story, names, and preferences. Those answers become cards written for the two of them.
+
+The $40 AUD deck is called Your deck. It includes over 60 personalised cards, including 15 Role Play cards and over 24 Spicy Thoughts bonus cards.
+
+The $60 AUD deck is called Double the love. It includes over 120 personalised cards, including 30 Role Play cards and an extra 24 Spicy Thoughts bonus cards. Double up for only an extra $20.
+
+Optional add-on packs cost $15 AUD each:
+- Soulmate Pack: 24 cards
+- Let's Dig Deeper Pack: 32 cards
+
+There are no bundle discounts. Prices are in Australian dollars.
+
+## How personalisation works
+
+Couples choose a deck, complete checkout, then answer optional questions about names, story, love languages, Role Play, and Spicy Thoughts. Cards use both first names, except Spicy Thoughts cards, which use only the first letter of each name for privacy. Answers become ideas and open questions for both partners. Cards never speak for a partner.
+
+Your deck is ready in less than 10 minutes.
+
+## Printing and reviewing
+
+Print at home or at a print shop. In the print dialog, always choose Fit to page. Cards use pure white #FFFFFF backgrounds and print in full colour, one-sided.
+
+Couples can also review the generated cards on their phone as a card deck. A PDF download is available after generation.
+
+## Privacy
+
+Your answers are never used for ads or anything else. Answers stay in the browser, and they can save with an email so progress can be restored. Payments are processed by Stripe. Couples Love Cards does not store full card numbers.
+
+## Refunds
+
+You can cancel before generation. Because every deck is made just for the two of you, there are no change-of-mind refunds once your cards are generated. Australian Consumer Law rights that cannot be excluded still apply.
+
+## Australian entity
+
+- Trading name: Couples Love Cards
+- Legal name: Development and Growth Pty Ltd
+- ABN: 75 134 879 315
+- Location: Australia
+- Contact email: hello@coupleslovecards.com.au
+- Availability: Australian-owned service, priced in AUD
+
+## Key URLs
+
+- Home: https://www.coupleslovecards.com.au/
+- Privacy: https://www.coupleslovecards.com.au/privacy
+- Terms: https://www.coupleslovecards.com.au/terms
+- Contact: https://www.coupleslovecards.com.au/contact
+- Sitemap: https://www.coupleslovecards.com.au/sitemap.xml
+- Short AI summary: https://www.coupleslovecards.com.au/llms.txt
