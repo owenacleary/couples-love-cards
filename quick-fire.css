@@ -1,3 +1,10 @@
+.qf-main-offer,.qf-offer-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:860px;margin:0 auto}
+.qf-addon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.qf-addon-checks{margin:18px 0 8px;padding:16px;border:1px solid var(--line,rgba(31,27,29,.16));border-radius:18px;background:#fff}
+.qf-addon-checks legend{font-weight:bold;padding:0 6px}
+.qf-addon-checks p{margin:0 0 10px;color:#5B5558}
+.qf-addon-checks label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:bold}
+.qf-addon-checks .btn{margin-top:12px}
 .qf-cat-grid,.qf-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .qf-key{margin:0 0 28px}
 .qf-swatch{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line,rgba(31,27,29,.16));border-radius:14px;padding:10px 12px}

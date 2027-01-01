@@ -70,7 +70,7 @@
     function paintPrint() {
       var html = '<section class="qf-cover-sheet" aria-label="' + esc(pack.name) + ' cover and rules">';
       html += "<h3>" + esc(pack.name) + "</h3>";
-      html += "<p style=\"text-align:center\">What's Inside · 90 original cards across five categories</p>";
+      html += "<p style=\"text-align:center\">What's Inside · 60 original cards across five categories</p>";
       html += colourKey(api);
       html += "<h4>What's Inside</h4><ul>";
       api.CATEGORIES.forEach(function (cat) {
