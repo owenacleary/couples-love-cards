@@ -32,6 +32,21 @@ var WHOS_MOST_LIKELY_PACK = {
   amount: 1500
 };
 
+var QUICK_FIRE_1_PACK = {
+  name: "Quick Fire Pack 1 \u2014 90 Quick-Answer Cards",
+  amount: 1500
+};
+
+var QUICK_FIRE_2_PACK = {
+  name: "Quick Fire Pack 2 \u2014 90 Quick-Answer Cards",
+  amount: 1500
+};
+
+var QUICK_FIRE_3_PACK = {
+  name: "Quick Fire Pack 3 \u2014 90 Quick-Answer Cards",
+  amount: 1500
+};
+
 function send(res, status, body) {
   res.setHeader("Cache-Control", "no-store");
   res.status(status).json(body);
@@ -111,7 +126,7 @@ function lineItem(index, item) {
 }
 
 function hasOrder(opts) {
-  return !!(opts.tier === "40" || opts.tier === "60" || opts.includeSoulmatePack || opts.includeDigDeeperPack || opts.includeSexyPack || opts.includeKnowYourselfPack || opts.includeWhosMostLikelyPack);
+  return !!(opts.tier === "40" || opts.tier === "60" || opts.includeSoulmatePack || opts.includeDigDeeperPack || opts.includeSexyPack || opts.includeKnowYourselfPack || opts.includeWhosMostLikelyPack || opts.includeQuickFire1Pack || opts.includeQuickFire2Pack || opts.includeQuickFire3Pack);
 }
 
 function successQuery(opts) {
@@ -121,6 +136,9 @@ function successQuery(opts) {
   if (opts.includeSexyPack) parts.push("sexy=1");
   if (opts.includeKnowYourselfPack) parts.push("know=1");
   if (opts.includeWhosMostLikelyPack) parts.push("likely=1");
+  if (opts.includeQuickFire1Pack) parts.push("qf1=1");
+  if (opts.includeQuickFire2Pack) parts.push("qf2=1");
+  if (opts.includeQuickFire3Pack) parts.push("qf3=1");
   parts.push("session_id={CHECKOUT_SESSION_ID}");
   return parts.join("&");
 }
@@ -136,12 +154,18 @@ function buildSessionFields(opts) {
     ["metadata[sexyPack]", opts.includeSexyPack ? "true" : "false"],
     ["metadata[knowYourselfPack]", opts.includeKnowYourselfPack ? "true" : "false"],
     ["metadata[whosMostLikelyPack]", opts.includeWhosMostLikelyPack ? "true" : "false"],
+    ["metadata[quickFire1Pack]", opts.includeQuickFire1Pack ? "true" : "false"],
+    ["metadata[quickFire2Pack]", opts.includeQuickFire2Pack ? "true" : "false"],
+    ["metadata[quickFire3Pack]", opts.includeQuickFire3Pack ? "true" : "false"],
     ["payment_intent_data[metadata][tier]", opts.tier || "none"],
     ["payment_intent_data[metadata][soulmatePack]", opts.includeSoulmatePack ? "true" : "false"],
     ["payment_intent_data[metadata][digDeeperPack]", opts.includeDigDeeperPack ? "true" : "false"],
     ["payment_intent_data[metadata][sexyPack]", opts.includeSexyPack ? "true" : "false"],
     ["payment_intent_data[metadata][knowYourselfPack]", opts.includeKnowYourselfPack ? "true" : "false"],
-    ["payment_intent_data[metadata][whosMostLikelyPack]", opts.includeWhosMostLikelyPack ? "true" : "false"]
+    ["payment_intent_data[metadata][whosMostLikelyPack]", opts.includeWhosMostLikelyPack ? "true" : "false"],
+    ["payment_intent_data[metadata][quickFire1Pack]", opts.includeQuickFire1Pack ? "true" : "false"],
+    ["payment_intent_data[metadata][quickFire2Pack]", opts.includeQuickFire2Pack ? "true" : "false"],
+    ["payment_intent_data[metadata][quickFire3Pack]", opts.includeQuickFire3Pack ? "true" : "false"]
   ];
   var items = [];
   var deck = DECKS[opts.tier];
@@ -156,6 +180,9 @@ function buildSessionFields(opts) {
   if (opts.includeSexyPack) items.push(SEXY_PACK);
   if (opts.includeKnowYourselfPack) items.push(KNOW_YOURSELF_PACK);
   if (opts.includeWhosMostLikelyPack) items.push(WHOS_MOST_LIKELY_PACK);
+  if (opts.includeQuickFire1Pack) items.push(QUICK_FIRE_1_PACK);
+  if (opts.includeQuickFire2Pack) items.push(QUICK_FIRE_2_PACK);
+  if (opts.includeQuickFire3Pack) items.push(QUICK_FIRE_3_PACK);
   items.forEach(function (item, index) {
     fields = fields.concat(lineItem(index, item));
   });
@@ -184,13 +211,19 @@ function orderPayload(body) {
   var includeSexyPack = asBool(body && body.includeSexyPack);
   var includeKnowYourselfPack = asBool(body && body.includeKnowYourselfPack);
   var includeWhosMostLikelyPack = asBool(body && body.includeWhosMostLikelyPack);
+  var includeQuickFire1Pack = asBool(body && body.includeQuickFire1Pack);
+  var includeQuickFire2Pack = asBool(body && body.includeQuickFire2Pack);
+  var includeQuickFire3Pack = asBool(body && body.includeQuickFire3Pack);
   return {
     tier: tier,
     includeSoulmatePack: includeSoulmatePack,
     includeDigDeeperPack: includeDigDeeperPack,
     includeSexyPack: includeSexyPack,
     includeKnowYourselfPack: includeKnowYourselfPack,
-    includeWhosMostLikelyPack: includeWhosMostLikelyPack
+    includeWhosMostLikelyPack: includeWhosMostLikelyPack,
+    includeQuickFire1Pack: includeQuickFire1Pack,
+    includeQuickFire2Pack: includeQuickFire2Pack,
+    includeQuickFire3Pack: includeQuickFire3Pack
   };
 }
 
@@ -228,11 +261,17 @@ async function handler(req, res) {
       includeSexyPack: order.includeSexyPack,
       includeKnowYourselfPack: order.includeKnowYourselfPack,
       includeWhosMostLikelyPack: order.includeWhosMostLikelyPack,
+      includeQuickFire1Pack: order.includeQuickFire1Pack,
+      includeQuickFire2Pack: order.includeQuickFire2Pack,
+      includeQuickFire3Pack: order.includeQuickFire3Pack,
       soulmatePack: order.includeSoulmatePack ? "true" : "false",
       digDeeperPack: order.includeDigDeeperPack ? "true" : "false",
       sexyPack: order.includeSexyPack ? "true" : "false",
       knowYourselfPack: order.includeKnowYourselfPack ? "true" : "false",
-      whosMostLikelyPack: order.includeWhosMostLikelyPack ? "true" : "false"
+      whosMostLikelyPack: order.includeWhosMostLikelyPack ? "true" : "false",
+      quickFire1Pack: order.includeQuickFire1Pack ? "true" : "false",
+      quickFire2Pack: order.includeQuickFire2Pack ? "true" : "false",
+      quickFire3Pack: order.includeQuickFire3Pack ? "true" : "false"
     });
     return;
   }
@@ -252,6 +291,9 @@ async function handler(req, res) {
       includeSexyPack: order.includeSexyPack,
       includeKnowYourselfPack: order.includeKnowYourselfPack,
       includeWhosMostLikelyPack: order.includeWhosMostLikelyPack,
+      includeQuickFire1Pack: order.includeQuickFire1Pack,
+      includeQuickFire2Pack: order.includeQuickFire2Pack,
+      includeQuickFire3Pack: order.includeQuickFire3Pack,
       email: email
     }));
     var url = result.data && typeof result.data.url === "string" ? result.data.url : "";
@@ -266,7 +308,10 @@ async function handler(req, res) {
       digDeeperPack: order.includeDigDeeperPack ? "true" : "false",
       sexyPack: order.includeSexyPack ? "true" : "false",
       knowYourselfPack: order.includeKnowYourselfPack ? "true" : "false",
-      whosMostLikelyPack: order.includeWhosMostLikelyPack ? "true" : "false"
+      whosMostLikelyPack: order.includeWhosMostLikelyPack ? "true" : "false",
+      quickFire1Pack: order.includeQuickFire1Pack ? "true" : "false",
+      quickFire2Pack: order.includeQuickFire2Pack ? "true" : "false",
+      quickFire3Pack: order.includeQuickFire3Pack ? "true" : "false"
     });
   } catch (err) {
     if (res.headersSent) return;
@@ -285,3 +330,6 @@ module.exports.DIG_DEEPER_PACK = DIG_DEEPER_PACK;
 module.exports.SEXY_PACK = SEXY_PACK;
 module.exports.KNOW_YOURSELF_PACK = KNOW_YOURSELF_PACK;
 module.exports.WHOS_MOST_LIKELY_PACK = WHOS_MOST_LIKELY_PACK;
+module.exports.QUICK_FIRE_1_PACK = QUICK_FIRE_1_PACK;
+module.exports.QUICK_FIRE_2_PACK = QUICK_FIRE_2_PACK;
+module.exports.QUICK_FIRE_3_PACK = QUICK_FIRE_3_PACK;
